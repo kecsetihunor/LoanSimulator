@@ -6,6 +6,15 @@
   <app-loan-input 
     (schedulesGenerated)="onSchedulesGenerated($event)"
   ></app-loan-input>
+
+  <app-payment-summary-cards
+  [annuityPayment]="annuityPayment"
+  [annuityTotal]="annuityTotal"
+  [linearPayment]="linearPayment"
+  [linearTotal]="linearTotal"
+  [amount]="amount"
+></app-payment-summary-cards>
+
   
   <!-- Amortization Tables Side by Side -->
   <div class="row mt-4" *ngIf="annuitySchedule.length > 0">
