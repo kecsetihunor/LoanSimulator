@@ -1,206 +1,108 @@
-import { Injectable, Input, inject, LOCALE_ID} from '@angular/core';
-import pdfMake from 'pdfmake/build/pdfmake';
-import { CurrencyService } from '@core/services/currency.service';
-import { PaymentScheduleRow } from '@app/shared/models/loan.models';
+import { Injectable, LOCALE_ID, inject } from '@angular/core';
+import { LoanTerms, RepaymentType, Schedule } from '@core/loan/loan-engine';
+import { formatMonths } from '@app/shared/format/format';
+import { CurrencyService } from './currency.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+export interface PdfRequest {
+  terms: LoanTerms;
+  type: RepaymentType;
+  schedule: Schedule;
+}
 
+/** Builds and downloads the schedule as a PDF. */
+@Injectable({ providedIn: 'root' })
 export class DownloadPdfService {
+  private readonly currencies = inject(CurrencyService);
+  private readonly locale = inject(LOCALE_ID);
+  private pdfMake?: Promise<any>;
 
-  currencyService = inject(CurrencyService);
-  appLocale = inject(LOCALE_ID) as string;
+  async download(request: PdfRequest): Promise<void> {
+    const pdfMake = await (this.pdfMake ??= this.loadPdfMake());
+    const date = new Date().toISOString().split('T')[0];
+    await pdfMake.createPdf(this.definition(request)).download(`${request.type}-schedule-${date}.pdf`);
+  }
 
-  @Input() schedule: PaymentScheduleRow[] = [];
-  @Input() amount: number | null = null;
-  @Input() totalPeriod: number | null = null;
-  @Input() insuranceRate: number | null = null;
-  @Input() fixedRate: number | null = null;
-  @Input() variableRate: number | null = null;
-  @Input() fixedMonths: number | null = null;
-  @Input() scheduleType: string | null = null;
+  /** The PDF content; separate from download() so it can be tested. */
+  definition({ terms, type, schedule }: PdfRequest): any {
+    const symbol = this.currencies.selected().symbol;
+    const number = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const n = (value: number) => number.format(value);
+    const money = (value: number) => `${n(value)} ${symbol}`;
+    const percent = (value: number) => `${value.toLocaleString(this.locale)}%`;
+    const months = (value: number) => formatMonths(value, this.locale);
+    const hasInsurance = terms.insuranceRate != null;
+    const hasExtra = schedule.rows.some(r => r.extra > 0) || schedule.totals.extra > 0;
 
-  async downloadPdf(): Promise<void> {
-    // Lazy load fonts if not already loaded. Use dynamic import() (ES modules) so
-    // bundlers don't replace it with a runtime require that fails in the browser.
-    if (!(pdfMake as any).vfs) {
-      const pdfFontsModule = await import('pdfmake/build/vfs_fonts');
-      // vfs_fonts.js exports the vfs object (CommonJS). Depending on bundler
-      // it may be the module default or the module itself. Normalize both.
-      const vfs = (pdfFontsModule as any).default || (pdfFontsModule as any);
-      (pdfMake as any).vfs = vfs;
+    const details: [string, string][] = [
+      [$localize`:@@pdf.amount:Suma creditului`, money(terms.amount)],
+      [$localize`:@@pdf.period:Perioada`, months(terms.months)]
+    ];
+    if (terms.variable && terms.variable.fixedMonths < terms.months) {
+      details.push([$localize`:@@pdf.fixedRate:Dobândă fixă`, `${percent(terms.annualRate)} (${$localize`:@@pdf.firstMonths:primele ${months(terms.variable.fixedMonths)}:MONTHS:`})`]);
+      details.push([$localize`:@@pdf.variableRate:Dobândă variabilă`, `${percent(terms.variable.annualRate)} (${$localize`:@@pdf.restMonths:restul de ${months(terms.months - terms.variable.fixedMonths)}:MONTHS:`})`]);
+    } else {
+      details.push([$localize`:@@pdf.rate:Dobândă`, percent(terms.annualRate)]);
     }
-
-    const currency = this.currencyService.getSelectedCurrency();
-    const timestamp = new Date().toISOString().split('T')[0];
-    const filename = `${this.scheduleType}-schedule-${timestamp}.pdf`;
-    // Prepare number formatter based on the application's LOCALE_ID so PDF
-    // numbers match the app's language. Use non-breaking space for thousands.
-    const numberFormatter = new Intl.NumberFormat(this.appLocale || 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const formatNumber = (n: number) => numberFormatter.format(n);
-
-    // Prepare loan details
-    const detailsContent: any[] = [];
-    
-    if (this.amount !== null) {
-      detailsContent.push({
-        columns: [
-          {
-            text: $localize`Suma creditului:`,
-            width: '30%',
-            bold: true
-          },
-          {
-            // Format numbers using the app locale
-            text: `${formatNumber(this.amount!)} ${currency.symbol}`,
-            width: '70%'
-          }
-        ],
-        margin: [0, 5]
-      });
+    if (hasInsurance) {
+      details.push([$localize`:@@pdf.insurance:Asigurare de viață (lunar)`, percent(terms.insuranceRate!)]);
     }
-
-    if (this.totalPeriod !== null) {
-      detailsContent.push({
-        columns: [
-          { text: $localize`Perioada totală:`, width: '30%', bold: true },
-          { text: `${this.totalPeriod} luni`, width: '70%' }
-        ],
-        margin: [0, 5]
-      });
+    details.push([$localize`:@@pdf.type:Tip rate`, type === 'annuity' ? $localize`:@@type.annuity:Rate egale` : $localize`:@@type.linear:Rate descrescătoare`]);
+    if (hasExtra) {
+      details.push([$localize`:@@pdf.extra:Rambursare anticipată`, money(schedule.totals.extra)]);
     }
+    details.push(
+      [$localize`:@@summary.interest:Dobândă totală`, money(schedule.totals.interest)],
+      [$localize`:@@summary.total:Total de plată`, money(schedule.totals.paid)],
+      [$localize`:@@summary.apr:DAE estimată`, `${(schedule.totals.apr * 100).toLocaleString(this.locale, { maximumFractionDigits: 2 })}%`]
+    );
 
-    if (this.fixedRate !== null) {
-      if (this.fixedMonths !== null && this.variableRate !== null) {
-        detailsContent.push({
-          columns: [
-            { text: $localize`Dobândă fixă:`, width: '30%', bold: true },
-            { text: $localize`${this.fixedRate}% (primele ${this.fixedMonths} luni)`, width: '70%' }
-          ],
-          margin: [0, 5]
-        });
-        detailsContent.push({
-          columns: [
-            { text: $localize`Dobândă variabilă:`, width: '30%', bold: true },
-            { text: $localize`${this.variableRate}% (restul de ${this.totalPeriod! - this.fixedMonths!} luni)`, width: '70%' }
-          ],
-          margin: [0, 5]
-        });
-      } else {
-        detailsContent.push({
-          columns: [
-            { text: $localize`Dobândă:`, width: '30%', bold: true },
-            { text: `${this.fixedRate}%`, width: '70%' }
-          ],
-          margin: [0, 5]
-        });
-      }
-    }
+    const headers = [
+      $localize`:@@schedule.month:Luna`, $localize`:@@schedule.payment:Rată`, $localize`:@@schedule.principal:Principal`,
+      $localize`:@@schedule.interest:Dobândă`,
+      ...(hasInsurance ? [$localize`:@@schedule.insurance:Asigurare`] : []),
+      ...(hasExtra ? [$localize`:@@schedule.extra:Rambursare`] : []),
+      $localize`:@@schedule.balance:Sold rămas`
+    ];
+    const body = schedule.rows.map(row => [
+      String(row.month), n(row.payment), n(row.principal), n(row.interest),
+      ...(hasInsurance ? [n(row.insurance ?? 0)] : []),
+      ...(hasExtra ? [row.extra ? n(row.extra) : ''] : []),
+      n(row.remainingBalance)
+    ]);
 
-    if (this.insuranceRate !== null) {
-      detailsContent.push({
-        columns: [
-          { text: $localize`Asigurare de viață:`, width: '30%', bold: true },
-          { text: `${this.insuranceRate}%`, width: '70%' }
-        ],
-        margin: [0, 5]
-      });
-    }
-
-    detailsContent.push({
-      columns: [
-        { text: $localize`Tip rată:`, width: '30%', bold: true },
-        {
-          text: this.scheduleType === 'annuity'
-            ? $localize`Rate egale`
-            : $localize`Rate descrescătoare`,
-          width: '70%'
-        }
-      ],
-      margin: [0, 5]
-    });
-
-    // Prepare table headers and body
-    const tableHeaders = this.insuranceRate !== null
-      ? [
-        $localize`Lună`,
-        $localize`Plată`,
-        $localize`Principal`,
-        $localize`Dobândă`,
-        $localize`Asigurare`,
-        $localize`Sold rămas`
-      ]
-      : [
-        $localize`Lună`,
-        $localize`Plată`,
-        $localize`Principal`,
-        $localize`Dobândă`,
-        $localize`Sold rămas`
-      ];
-
-    const tableBody = this.schedule.map(row => {
-      const rowData = [
-        row.month.toString(),
-        formatNumber(row.payment),
-        formatNumber(row.principal),
-        formatNumber(row.interest)
-      ];
-      
-      if (this.insuranceRate !== null) {
-        rowData.push(formatNumber(row.insurance!));
-      }
-      
-      rowData.push(formatNumber(row.remainingBalance));
-      return rowData;
-    });
-
-    const docDefinition: any = {
+    return {
+      pageMargins: [40, 40, 40, 40],
       content: [
+        { text: $localize`:@@pdf.title:Detalii credit`, style: 'heading', margin: [0, 0, 0, 10] },
         {
-          text: $localize`Detalii credit`,
-          fontSize: 16,
-          bold: true,
-          color: '#6e6496',
-          margin: [0, 0, 0, 10]
+          table: { widths: ['40%', '60%'], body: details.map(([label, value]) => [{ text: label, color: '#737373' }, value]) },
+          layout: 'noBorders',
+          margin: [0, 0, 0, 20]
         },
-        ...detailsContent,
-        {
-          text: $localize`Scadențar credit`,
-          fontSize: 16,
-          bold: true,
-          color: '#6e6496',
-          margin: [0, 20, 0, 10]
-        },
+        { text: $localize`:@@calculator.scheduleTitle:Scadențar`, style: 'heading', margin: [0, 0, 0, 10] },
         {
           table: {
             headerRows: 1,
-            widths: this.insuranceRate !== null ? ['8%', '15%', '15%', '15%', '15%', '17%'] : ['10%', '18%', '18%', '18%', '18%', '18%'],
-            body: [tableHeaders, ...tableBody]
+            widths: headers.map((_, i) => i === 0 ? 'auto' : '*'),
+            body: [headers.map(text => ({ text, bold: true })), ...body.map(r => r.map((text, i) => ({ text, alignment: i === 0 ? 'left' : 'right' })))]
           },
           layout: {
-            fillColor: (rowIndex: number) => {
-              if (rowIndex === 0) return '#9370db'; // Header color
-              return rowIndex % 2 === 0 ? '#f9f9f9' : '#ffffff';
-            },
-            hLineColor: () => '#ddd',
-            vLineColor: () => '#ddd'
-          },
-          margin: [0, 0, 0, 20]
+            fillColor: (row: number) => row === 0 ? '#f5f5f5' : null,
+            hLineColor: () => '#e5e5e5',
+            vLineWidth: () => 0
+          }
         }
       ],
-      defaultStyle: {
-        font: 'Roboto'
-      },
-      styles: {
-        tableHeader: {
-          bold: true,
-          color: 'white',
-          alignment: 'center'
-        }
-      }
+      defaultStyle: { font: 'Roboto', fontSize: 9, color: '#171717' },
+      styles: { heading: { fontSize: 14, bold: true } }
     };
+  }
 
-    pdfMake.createPdf(docDefinition).download(filename);
+  /** pdfmake and its fonts are large, so they are only fetched when the first PDF is requested. */
+  private async loadPdfMake(): Promise<any> {
+    const [lib, fonts]: any[] = await Promise.all([import('pdfmake/build/pdfmake'), import('pdfmake/build/vfs_fonts')]);
+    const pdfMake = lib.default ?? lib;
+    pdfMake.addVirtualFileSystem(fonts.default ?? fonts);
+    return pdfMake;
   }
 }

@@ -1,29 +1,29 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
-import { SimpleCalculatorComponent } from '@features/simple-calculator/simple-calculator.component';
-import { AdvancedCalculatorComponent} from '@app/features/advanced-calculator/advanced-calculator.component';
-import { RepaymentCalculatorComponent } from '@features/repayment-calculator/repayment-calculator/repayment-calculator.component';
-import { AboutComponent } from './features/about/about.component';
+import { LoanStore } from '@core/loan/loan-store';
+import { CalculatorPage } from '@app/features/calculator/calculator.page';
 
 export const routes: Routes = [
-  { 
-    path: '', 
-    redirectTo: 'simple', 
-    pathMatch: 'full' 
-  },
-  {
-    path: 'simple',
-    component: SimpleCalculatorComponent
-  },
-  {
-    path: 'advanced',
-    component: AdvancedCalculatorComponent
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'calculator' },
+  { path: 'calculator', component: CalculatorPage, title: $localize`:@@title.calculator:Calculator de credit · Simulator credite` },
   {
     path: 'repayment',
-    component: RepaymentCalculatorComponent
+    loadComponent: () => import('@app/features/repayment/repayment.page').then(m => m.RepaymentPage),
+    title: $localize`:@@title.repayment:Rambursare anticipată · Simulator credite`
   },
-    {
+  {
     path: 'about',
-    component: AboutComponent
-  }
+    loadComponent: () => import('@app/features/about/about.page').then(m => m.AboutPage),
+    title: $localize`:@@title.about:Despre · Simulator credite`
+  },
+  // Addresses of the previous version.
+  { path: 'simple', redirectTo: 'calculator' },
+  {
+    path: 'advanced',
+    redirectTo: () => {
+      inject(LoanStore).update({ variable: true });
+      return 'calculator';
+    }
+  },
+  { path: '**', redirectTo: 'calculator' }
 ];

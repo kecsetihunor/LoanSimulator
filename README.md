@@ -24,37 +24,38 @@
 
 This project was created to learn and demonstrate:
 
-- **Angular 17+** standalone components and modern routing
-- **Professional UI/UX** design with custom dark theme
+- **Angular 22** standalone components, signals and zoneless change detection
+- **Clean, accessible UI** following the [shadcn/ui](https://ui.shadcn.com/) design language, in light and dark mode
 - **Internationalization (i18n)** with multiple languages
 - **Component architecture** and separation of concerns
-- **Real-time calculations** and data visualization
+- **Real-time calculations** backed by a single, well-tested loan engine
 
 ---
 
 ## ✨ Features
 
-### 💳 Loan Calculation
-- Calculate monthly payments with **fixed interest rate**
-- Compare **annuity** (equal payments) vs. **linear** (decreasing payments) methods
-- View total payback and total interest instantly
+### 💳 Loan Calculator
+- Monthly payment with a **fixed rate**, or **fixed then variable** (like most Romanian mortgages)
+- **Equal** (annuity) and **decreasing** (linear) payments side by side, with the cheaper one highlighted
+- Total interest, total to pay and **estimated APR (DAE)**
+- Optional **life insurance** as a monthly percentage of the remaining balance
 
-### 📊 Amortization Schedules
-- Detailed month-by-month breakdown
-- Payment, principal, interest, and remaining balance
-- Side-by-side comparison of both methods
-- Expandable tables showing all payments
+### 💸 Early Repayment
+- Pay extra after any month and compare: **shorter term** or **lower monthly payment**
+- Savings, before/after comparison and both schedules
 
-### 🎨 Modern UI
-- **Dark purple theme** (#9370db, #1a1a1a)
-- Collapsible sidebar navigation with Bootstrap icons
-- Responsive design for all devices
-- Smooth transitions and professional styling
+### 📊 Repayment Schedules
+- Monthly or yearly view, with rate changes and extra payments marked
+- **PDF export**
+
+### 🎨 UI
+- shadcn/ui-style components, Geist fonts, **light / dark / system** theme
+- Responsive layout with a slide-in menu on phones
+- Language, currency and theme menus in the header
 
 ### 🌐 Multi-language Support
-- English and Romanian (Română)
-- Built-in language switcher
-- Angular i18n implementation
+- Romanian (default) and English, each as its own build
+- The language menu keeps you on the same page
 
 ---
 
@@ -68,12 +69,15 @@ This project was created to learn and demonstrate:
 
 | Technology | Purpose |
 |:-----------|:--------|
-| **Angular 17+** | Frontend framework |
+| **Angular 22** | Frontend framework (standalone, signals, zoneless) |
 | **TypeScript** | Programming language |
-| **Bootstrap 5** | UI components & grid |
-| **Bootstrap Icons** | Icon library |
+| **Tailwind CSS 4** | Styling, with shadcn/ui design tokens |
+| **Angular CDK** | Accessible menus and focus trapping |
+| **Lucide** | Icons |
+| **Geist / Geist Mono** | Fonts |
+| **pdfmake** | PDF export (loaded on demand) |
 | **@angular/localize** | Internationalization |
-| **SCSS/CSS** | Custom styling |
+| **Vitest** | Unit tests |
 
 ---
 
@@ -81,15 +85,15 @@ This project was created to learn and demonstrate:
 
 ### Prerequisites
 
-node >= 18.x
-npm >= 9.x
+node ^22.22.3 or ^24.15
+npm >= 10.x
 
 ### Installation
 
 1. **Clone the repository**
 
 git clone https://github.com/kecsetihunor/LoanSimulator.git
-cd LoanSimulator/frontend
+cd LoanSimulator
 
 
 2. **Install dependencies**
@@ -97,9 +101,9 @@ cd LoanSimulator/frontend
 npm install
 
 
-3. **Run development server**
+3. **Run development server** (Romanian; add `--configuration=en` for English)
 
-ng serve
+npm start
 
 
 4. **Open in browser**
@@ -107,18 +111,20 @@ ng serve
 http://localhost:4200
 
 
+### Tests
+
+npm test
+
+
 ### Build for Production
 
 Build with all locales
-ng build --localize
+npm run build
 
-Serve built files
-cd dist/frontend/browser
-npx http-server -p 8080
+The output is in `dist/frontend/browser`: deploy the `ro` folder at the site root and the `en` folder under `/en/`, with unknown paths falling back to each folder's `index.html`.
 
-
-**English:** `http://localhost:8080/en-US/`  
-**Romanian:** `http://localhost:8080/ro/`
+**Romanian:** `https://your-site/`  
+**English:** `https://your-site/en/`
 
 ---
 
@@ -126,21 +132,22 @@ npx http-server -p 8080
 
 src/
 ├── app/
-│ ├── components/
-│ │ ├── layout/
-│ │ │ └── sidebar/ # Navigation sidebar
-│ │ ├── loan-input/ # Input form component
-│ │ └── amortization-schedule/ # Table component
-│ ├── pages/
-│ │ └── simple-calculator/ # Main calculator page
-│ ├── services/
-│ │ └── loan-calculator.service.ts # Calculation logic
+│ ├── core/
+│ │ ├── loan/ # Loan engine (all calculations) and shared loan state
+│ │ ├── services/ # Cookies, currency, PDF export
+│ │ └── settings/ # Theme and language
+│ ├── features/
+│ │ ├── calculator/ # Calculator page and the shared loan form
+│ │ ├── repayment/ # Early repayment page
+│ │ └── about/ # About page
+│ ├── layout/ # Header and cookie consent
+│ ├── shared/ # Formatting pipes and UI building blocks
 │ ├── app.component.ts # Root component
 │ ├── app.config.ts # App configuration
 │ └── app.routes.ts # Routing configuration
 ├── locale/
-│ └── messages.ro.xlf # Romanian translations
-├── styles.css # Global styles & theme
+│ └── messages.en.xlf # English translations
+├── styles.css # Tailwind setup and theme tokens
 └── index.html
 
 
@@ -151,9 +158,8 @@ src/
 This project demonstrates:
 
 - ✅ **Standalone components** (no NgModule)
-- ✅ **Reactive forms** and two-way data binding
+- ✅ **Signals** for state and two-way binding
 - ✅ **Service-based architecture** for business logic
-- ✅ **Component communication** with @Input/@Output
 - ✅ **Angular routing** and lazy loading
 - ✅ **i18n workflow** with extraction and compilation
 - ✅ **Custom theming** with CSS variables
@@ -165,12 +171,12 @@ This project demonstrates:
 
 Future features planned:
 
-- [ ] **Advanced Calculator** - Fixed + variable interest rates
+- [x] **Advanced Calculator** - Fixed + variable interest rates
 - [ ] **Loan Comparison** - Compare multiple loan scenarios
 - [ ] **Charts & Graphs** - Visual payment breakdowns
-- [ ] **PDF Export** - Download amortization schedules
-- [ ] **Currency Support** - Multiple currencies (EUR, RON, USD)
-- [ ] **Save Calculations** - Local storage persistence
+- [x] **PDF Export** - Download amortization schedules
+- [x] **Currency Support** - Multiple currencies (EUR, RON, USD)
+- [x] **Save Calculations** - Cookie persistence, with consent
 
 ---
 
