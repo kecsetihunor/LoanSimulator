@@ -228,7 +228,12 @@ export class RepaymentCalculatorComponent implements OnInit {
 
     //NEED TO TREAT 4 DIFFERENT CASES; simple-annuity, simpe-linear, advanced-annuity, advanced-linear
     let balance = this.amount! - this.earlyRepaymentAmount!;
-    const originalBalance = balance;
+
+    // Repaying the whole loan (or more) leaves nothing to schedule.
+    if (balance <= 0) {
+      return schedule;
+    }
+
     if (this.repaymentEffect === 'amount') {
       if (this.mode === 'simple') {
         schedule.push(...this.loanService.generateAmortizationSchedule(balance, this.totalPeriod!, this.fixedRate!, this.insuranceRate, this.loanType));
@@ -291,8 +296,7 @@ export class RepaymentCalculatorComponent implements OnInit {
                   remainingBalance: balance
                 });
               } else {
-                const principalPayment = originalBalance - schedule.reduce((sum, row) => sum + Math.round(row.principal * 100)/100, 0);
-                const interestPayment = balance * monthlyInterestRate;
+                const principalPayment = balance;
                 const monthlyPayment = principalPayment + interestPayment + insuranceCost
 
                 balance = 0;
@@ -365,8 +369,7 @@ export class RepaymentCalculatorComponent implements OnInit {
                   remainingBalance: balance
                 });
               } else {
-                const principalPayment = originalBalance - schedule.reduce((sum, row) => sum + Math.round(row.principal * 100)/100, 0);
-                const interestPayment = balance * monthlyInterestRate;
+                const principalPayment = balance;
                 const monthlyPayment = principalPayment + interestPayment + insuranceCost
 
                 balance = 0;
@@ -408,8 +411,7 @@ export class RepaymentCalculatorComponent implements OnInit {
                   });
 
                 } else {
-                  const principalPayment = originalBalance - schedule.reduce((sum, row) => sum + Math.round(row.principal * 100)/100, 0);
-                  const interestPayment = balance * monthlyInterestRate;
+                  const principalPayment = balance;
                   const monthlyPayment = principalPayment + interestPayment + insuranceCost
                   
                   balance = 0;
@@ -481,7 +483,7 @@ export class RepaymentCalculatorComponent implements OnInit {
   }
 
   private updateRepaymentResultText(): void {
-    if (!this.baseSchedule.length || !this.newSchedule.length) {
+    if (!this.baseSchedule.length) {
       this.totalSaved = 0;
       this.reducedMonths = 0;
       this.diffInstallment= 0;
@@ -528,35 +530,26 @@ export class RepaymentCalculatorComponent implements OnInit {
   }
 
   downloadOriginalSchedulePdf(): void {
-    this.downloadPdfService.schedule = this.baseSchedule;
-    this.downloadPdfService.amount = this.amount;
-    this.downloadPdfService.totalPeriod = this.totalPeriod;
-    this.downloadPdfService.fixedMonths = this.fixedMonths;
-    this.downloadPdfService.scheduleType = this.loanType;
-    this.downloadPdfService.insuranceRate = this.insuranceRate;
-
-    if (this.mode === 'advanced') {
-      this.downloadPdfService.fixedRate = this.fixedRate;
-      this.downloadPdfService.variableRate = this.variableRate;
-    }
-
-    this.downloadPdfService.downloadPdf();
+    this.downloadSchedulePdf(this.baseSchedule);
   }
 
   downloadAfterRepaymentSchedulePdf(): void {
-    this.downloadPdfService.schedule = this.newSchedule;
-    this.downloadPdfService.amount = this.amount;
-    this.downloadPdfService.totalPeriod = this.totalPeriod;
-    this.downloadPdfService.fixedMonths = this.fixedMonths;
-    this.downloadPdfService.scheduleType = this.loanType;
-    this.downloadPdfService.insuranceRate = this.insuranceRate;
+    this.downloadSchedulePdf(this.newSchedule);
+  }
 
-    if (this.mode === 'advanced') {
-      this.downloadPdfService.fixedRate = this.fixedRate;
-      this.downloadPdfService.variableRate = this.variableRate;
-    }
+  private downloadSchedulePdf(schedule: PaymentScheduleRow[]): void {
+    const isAdvanced = this.mode === 'advanced';
 
-    this.downloadPdfService.downloadPdf();
+    this.downloadPdfService.downloadPdf({
+      schedule,
+      scheduleType: this.loanType,
+      amount: this.amount,
+      totalPeriod: this.totalPeriod,
+      insuranceRate: this.insuranceRate,
+      fixedRate: this.fixedRate,
+      variableRate: isAdvanced ? this.variableRate : null,
+      fixedMonths: isAdvanced ? this.fixedMonths : null
+    });
   }
 
   isValid(): boolean {

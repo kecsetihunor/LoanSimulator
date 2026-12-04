@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideRouter } from '@angular/router';
 import { SidebarComponent } from './sidebar.component';
 
 describe('SidebarComponent', () => {
@@ -8,7 +9,8 @@ describe('SidebarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SidebarComponent]
+      imports: [SidebarComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
@@ -19,5 +21,25 @@ describe('SidebarComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+});
+
+describe('SidebarComponent language switch', () => {
+  function switchFrom(pathname: string, locale: string): string {
+    const document = { location: { pathname, href: '' } };
+    const sidebar = TestBed.runInInjectionContext(() => new SidebarComponent('ro', document as unknown as Document));
+    spyOn(console, 'log');
+
+    sidebar.switchLanguage(locale);
+
+    return document.location.href;
+  }
+
+  it('adds the /en prefix for English', () => {
+    expect(switchFrom('/repayment', 'en')).toBe('/en/repayment');
+  });
+
+  it('removes the prefix for Romanian', () => {
+    expect(switchFrom('/en/repayment', 'ro')).toBe('/repayment');
   });
 });

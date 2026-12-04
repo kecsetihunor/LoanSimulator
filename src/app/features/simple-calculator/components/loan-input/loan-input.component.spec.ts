@@ -1,22 +1,44 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { LoanInputComponent } from './loan-input.component';
 
 describe('LoanInputComponent', () => {
   let component: LoanInputComponent;
-  let fixture: ComponentFixture<LoanInputComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoanInputComponent]
-    })
-    .compileComponents();
+      imports: [LoanInputComponent],
+      providers: [provideNoopAnimations()]
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(LoanInputComponent);
+    const fixture = TestBed.createComponent(LoanInputComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('emits numbers, and null for empty fields', () => {
+    const emitted = jasmine.createSpy('inputChanged');
+    component.inputChanged.subscribe(emitted);
+
+    component.onAmountChange('1500.5');
+    expect(emitted.calls.mostRecent().args[0].amount).toBe(1500.5);
+
+    component.onAmountChange('');
+    expect(emitted.calls.mostRecent().args[0].amount).toBeNull();
+  });
+
+  it('limits the period to 480 months', () => {
+    component.onPeriodChange('600');
+
+    expect(component.period).toBe(480);
+  });
+
+  it('forgets the insurance rate when insurance is switched off', () => {
+    component.onInsuranceChange('0.03');
+    component.isInsuranceRateEnabled = false;
+
+    component.onLifeInsuranceToggle();
+
+    expect(component.insuranceRate).toBeNull();
   });
 });

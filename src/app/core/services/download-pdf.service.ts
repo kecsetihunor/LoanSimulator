@@ -1,7 +1,7 @@
-import { Injectable, Input, inject, LOCALE_ID} from '@angular/core';
+import { Injectable, inject, LOCALE_ID} from '@angular/core';
 import pdfMake from 'pdfmake/build/pdfmake';
 import { CurrencyService } from '@core/services/currency.service';
-import { PaymentScheduleRow } from '@app/shared/models/loan.models';
+import { SchedulePdfDetails } from '@app/shared/models/loan.models';
 
 @Injectable({
   providedIn: 'root'
@@ -12,16 +12,9 @@ export class DownloadPdfService {
   currencyService = inject(CurrencyService);
   appLocale = inject(LOCALE_ID) as string;
 
-  @Input() schedule: PaymentScheduleRow[] = [];
-  @Input() amount: number | null = null;
-  @Input() totalPeriod: number | null = null;
-  @Input() insuranceRate: number | null = null;
-  @Input() fixedRate: number | null = null;
-  @Input() variableRate: number | null = null;
-  @Input() fixedMonths: number | null = null;
-  @Input() scheduleType: string | null = null;
+  async downloadPdf(details: SchedulePdfDetails): Promise<void> {
+    const { schedule, scheduleType, amount, totalPeriod, insuranceRate, fixedRate, variableRate = null, fixedMonths = null } = details;
 
-  async downloadPdf(): Promise<void> {
     // Lazy load fonts if not already loaded. Use dynamic import() (ES modules) so
     // bundlers don't replace it with a runtime require that fails in the browser.
     if (!(pdfMake as any).vfs) {
@@ -34,7 +27,7 @@ export class DownloadPdfService {
 
     const currency = this.currencyService.getSelectedCurrency();
     const timestamp = new Date().toISOString().split('T')[0];
-    const filename = `${this.scheduleType}-schedule-${timestamp}.pdf`;
+    const filename = `${scheduleType}-schedule-${timestamp}.pdf`;
     // Prepare number formatter based on the application's LOCALE_ID so PDF
     // numbers match the app's language. Use non-breaking space for thousands.
     const numberFormatter = new Intl.NumberFormat(this.appLocale || 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -43,7 +36,7 @@ export class DownloadPdfService {
     // Prepare loan details
     const detailsContent: any[] = [];
     
-    if (this.amount !== null) {
+    if (amount !== null) {
       detailsContent.push({
         columns: [
           {
@@ -53,7 +46,7 @@ export class DownloadPdfService {
           },
           {
             // Format numbers using the app locale
-            text: `${formatNumber(this.amount!)} ${currency.symbol}`,
+            text: `${formatNumber(amount!)} ${currency.symbol}`,
             width: '70%'
           }
         ],
@@ -61,29 +54,29 @@ export class DownloadPdfService {
       });
     }
 
-    if (this.totalPeriod !== null) {
+    if (totalPeriod !== null) {
       detailsContent.push({
         columns: [
           { text: $localize`Perioada totală:`, width: '30%', bold: true },
-          { text: `${this.totalPeriod} luni`, width: '70%' }
+          { text: `${totalPeriod} luni`, width: '70%' }
         ],
         margin: [0, 5]
       });
     }
 
-    if (this.fixedRate !== null) {
-      if (this.fixedMonths !== null && this.variableRate !== null) {
+    if (fixedRate !== null) {
+      if (fixedMonths !== null && variableRate !== null) {
         detailsContent.push({
           columns: [
             { text: $localize`Dobândă fixă:`, width: '30%', bold: true },
-            { text: $localize`${this.fixedRate}% (primele ${this.fixedMonths} luni)`, width: '70%' }
+            { text: $localize`${fixedRate}% (primele ${fixedMonths} luni)`, width: '70%' }
           ],
           margin: [0, 5]
         });
         detailsContent.push({
           columns: [
             { text: $localize`Dobândă variabilă:`, width: '30%', bold: true },
-            { text: $localize`${this.variableRate}% (restul de ${this.totalPeriod! - this.fixedMonths!} luni)`, width: '70%' }
+            { text: $localize`${variableRate}% (restul de ${totalPeriod! - fixedMonths!} luni)`, width: '70%' }
           ],
           margin: [0, 5]
         });
@@ -91,18 +84,18 @@ export class DownloadPdfService {
         detailsContent.push({
           columns: [
             { text: $localize`Dobândă:`, width: '30%', bold: true },
-            { text: `${this.fixedRate}%`, width: '70%' }
+            { text: `${fixedRate}%`, width: '70%' }
           ],
           margin: [0, 5]
         });
       }
     }
 
-    if (this.insuranceRate !== null) {
+    if (insuranceRate !== null) {
       detailsContent.push({
         columns: [
           { text: $localize`Asigurare de viață:`, width: '30%', bold: true },
-          { text: `${this.insuranceRate}%`, width: '70%' }
+          { text: `${insuranceRate}%`, width: '70%' }
         ],
         margin: [0, 5]
       });
@@ -112,7 +105,7 @@ export class DownloadPdfService {
       columns: [
         { text: $localize`Tip rată:`, width: '30%', bold: true },
         {
-          text: this.scheduleType === 'annuity'
+          text: scheduleType === 'annuity'
             ? $localize`Rate egale`
             : $localize`Rate descrescătoare`,
           width: '70%'
@@ -122,7 +115,7 @@ export class DownloadPdfService {
     });
 
     // Prepare table headers and body
-    const tableHeaders = this.insuranceRate !== null
+    const tableHeaders = insuranceRate !== null
       ? [
         $localize`Lună`,
         $localize`Plată`,
@@ -139,7 +132,7 @@ export class DownloadPdfService {
         $localize`Sold rămas`
       ];
 
-    const tableBody = this.schedule.map(row => {
+    const tableBody = schedule.map(row => {
       const rowData = [
         row.month.toString(),
         formatNumber(row.payment),
@@ -147,7 +140,7 @@ export class DownloadPdfService {
         formatNumber(row.interest)
       ];
       
-      if (this.insuranceRate !== null) {
+      if (insuranceRate !== null) {
         rowData.push(formatNumber(row.insurance!));
       }
       
@@ -175,7 +168,7 @@ export class DownloadPdfService {
         {
           table: {
             headerRows: 1,
-            widths: this.insuranceRate !== null ? ['8%', '15%', '15%', '15%', '15%', '17%'] : ['10%', '18%', '18%', '18%', '18%', '18%'],
+            widths: insuranceRate !== null ? ['8%', '15%', '15%', '15%', '15%', '17%'] : ['10%', '18%', '18%', '18%', '18%'],
             body: [tableHeaders, ...tableBody]
           },
           layout: {

@@ -1,23 +1,33 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AdvancedLoanInputComponent } from './advanced-loan-input.component';
 
 describe('AdvancedLoanInputComponent', () => {
   let component: AdvancedLoanInputComponent;
-  let fixture: ComponentFixture<AdvancedLoanInputComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdvancedLoanInputComponent]
-    })
-    .compileComponents();
+      imports: [AdvancedLoanInputComponent],
+      providers: [provideNoopAnimations()]
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(AdvancedLoanInputComponent);
+    const fixture = TestBed.createComponent(AdvancedLoanInputComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('limits the period to 480 months', () => {
+    component.onTotalPeriodChange('600');
+
+    expect(component.totalPeriod).toBe(480);
+  });
+
+  it('keeps the fixed months within the total period', () => {
+    component.onTotalPeriodChange('120');
+    component.onFixedMonthsChange('200');
+    expect(component.fixedMonths).toBe(120);
+
+    component.onTotalPeriodChange('24');
+    expect(component.fixedMonths).toBe(24);
   });
 });
