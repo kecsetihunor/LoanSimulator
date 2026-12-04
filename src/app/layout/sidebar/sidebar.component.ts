@@ -1,4 +1,4 @@
-import { Component, LOCALE_ID, Inject, EventEmitter, Output, Input, inject, DOCUMENT } from '@angular/core';
+import { Component, LOCALE_ID, Inject, EventEmitter, Output, Input, inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CurrencyPickerComponent } from '@layout/currency/currency-picker/currency-picker.component';
@@ -14,6 +14,7 @@ interface MenuItem {
   standalone: true,
   imports: [CommonModule, RouterModule, CurrencyPickerComponent],
   templateUrl: './sidebar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./sidebar.component.css']
 })
 export class SidebarComponent {

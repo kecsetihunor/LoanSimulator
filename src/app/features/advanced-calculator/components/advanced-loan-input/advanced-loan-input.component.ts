@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -17,6 +17,7 @@ import { FormatCurrencyPipe } from '@app/pipes/format-currency.pipe';
     FormatCurrencyPipe
 ],
   templateUrl: './advanced-loan-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./advanced-loan-input.component.css']
 })
 export class AdvancedLoanInputComponent implements OnChanges {
