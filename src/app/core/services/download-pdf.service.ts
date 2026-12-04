@@ -12,18 +12,21 @@ export class DownloadPdfService {
   currencyService = inject(CurrencyService);
   appLocale = inject(LOCALE_ID) as string;
 
+  private fontsLoaded = false;
+
+  /** The embedded fonts are large, so they are only fetched when the first PDF is requested. */
+  private async loadFonts(): Promise<void> {
+    if (!this.fontsLoaded) {
+      const fonts: any = await import('pdfmake/build/vfs_fonts');
+      pdfMake.addVirtualFileSystem(fonts.default ?? fonts);
+      this.fontsLoaded = true;
+    }
+  }
+
   async downloadPdf(details: SchedulePdfDetails): Promise<void> {
     const { schedule, scheduleType, amount, totalPeriod, insuranceRate, fixedRate, variableRate = null, fixedMonths = null } = details;
 
-    // Lazy load fonts if not already loaded. Use dynamic import() (ES modules) so
-    // bundlers don't replace it with a runtime require that fails in the browser.
-    if (!(pdfMake as any).vfs) {
-      const pdfFontsModule = await import('pdfmake/build/vfs_fonts');
-      // vfs_fonts.js exports the vfs object (CommonJS). Depending on bundler
-      // it may be the module default or the module itself. Normalize both.
-      const vfs = (pdfFontsModule as any).default || (pdfFontsModule as any);
-      (pdfMake as any).vfs = vfs;
-    }
+    await this.loadFonts();
 
     const currency = this.currencyService.getSelectedCurrency();
     const timestamp = new Date().toISOString().split('T')[0];
@@ -194,6 +197,6 @@ export class DownloadPdfService {
       }
     };
 
-    pdfMake.createPdf(docDefinition).download(filename);
+    await pdfMake.createPdf(docDefinition).download(filename);
   }
 }

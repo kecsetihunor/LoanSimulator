@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AdvancedLoanInputComponent } from './advanced-loan-input.component';
 
 describe('AdvancedLoanInputComponent', () => {
@@ -7,8 +6,7 @@ describe('AdvancedLoanInputComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdvancedLoanInputComponent],
-      providers: [provideNoopAnimations()]
+      imports: [AdvancedLoanInputComponent]
     }).compileComponents();
 
     const fixture = TestBed.createComponent(AdvancedLoanInputComponent);
