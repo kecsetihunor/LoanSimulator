@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
 import { clearCookies } from '../../testing/clear-cookies';
 import { SimpleCalculatorComponent } from './simple-calculator.component';
@@ -12,8 +11,7 @@ describe('SimpleCalculatorComponent', () => {
   beforeEach(async () => {
     clearCookies();
     await TestBed.configureTestingModule({
-      imports: [SimpleCalculatorComponent],
-      providers: [provideNoopAnimations()]
+      imports: [SimpleCalculatorComponent]
     }).compileComponents();
 
     fixture = TestBed.createComponent(SimpleCalculatorComponent);

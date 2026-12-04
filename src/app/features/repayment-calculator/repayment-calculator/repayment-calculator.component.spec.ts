@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { PaymentScheduleRow, PaymentType } from '@shared/models/loan.models';
 import { RepaymentCalculatorComponent } from './repayment-calculator.component';
 
@@ -14,8 +13,7 @@ describe('RepaymentCalculatorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RepaymentCalculatorComponent],
-      providers: [provideNoopAnimations()]
+      imports: [RepaymentCalculatorComponent]
     }).compileComponents();
 
     fixture = TestBed.createComponent(RepaymentCalculatorComponent);

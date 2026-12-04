@@ -57,6 +57,18 @@ describe('DownloadPdfService', () => {
     expect(result.widths.length).toBe(6);
   });
 
+  it('renders a real PDF file, with and without insurance', async () => {
+    for (const insuranceRate of [null, 1]) {
+      const definition: any = await build(insuranceRate);
+      createPdf.mockRestore();
+
+      const bytes = await pdfMake.createPdf(definition).getBuffer();
+
+      expect(String.fromCharCode(...bytes.subarray(0, 5))).toBe('%PDF-');
+      createPdf = vi.spyOn(pdfMake, 'createPdf').mockReturnValue({ download } as any);
+    }
+  });
+
   it('shows a single rate for a fixed-rate loan', async () => {
     const content = text(await build(null, { fixedRate: 6 }));
 
