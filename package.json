@@ -15,24 +15,26 @@
     "@angular/compiler": "^22.3.2",
     "@angular/core": "^22.3.2",
     "@angular/forms": "^22.3.2",
-    "@angular/material": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
     "@angular/router": "^22.3.2",
-    "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@lucide/angular": "^1.87.0",
     "pdfmake": "^0.3.15",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "^0.16.3"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@angular/localize": "^22.3.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/pdfmake": "^0.3.5",
     "jsdom": "^31.0.1",
     "ng-extract-i18n-merge": "^3.5.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vitest": "^5.0.0"
   }

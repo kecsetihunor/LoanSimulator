@@ -1,0 +1,75 @@
+import { LOCALE_ID } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { DurationPipe, MoneyPipe, NumPipe, PercentPipe, formatDuration, formatMonths, formatYears, parseNumber } from './format';
+
+describe('parseNumber', () => {
+  it.each([
+    ['5,5', 5.5],
+    ['5.5', 5.5],
+    ['250000', 250000],
+    ['2.5', 2.5],
+    ['1 250,5', 1250.5],
+    ['1.250.000,50', 1250000.5],
+    ['1,250,000.50', 1250000.5],
+    ['0,03', 0.03],
+    ['-2', -2],
+    ['12.', 12]
+  ])('reads %s as %s', (text, expected) => {
+    expect(parseNumber(text)).toBe(expected);
+  });
+
+  it.each(['', '   ', 'abc', '.', '-', '1a', '5%'])('returns null for %j', text => {
+    expect(parseNumber(text)).toBeNull();
+  });
+});
+
+describe('durations in Romanian', () => {
+  it('uses the right plural for months', () => {
+    expect(formatMonths(1, 'ro')).toBe('1 lună');
+    expect(formatMonths(3, 'ro')).toBe('3 luni');
+    expect(formatMonths(20, 'ro')).toBe('20 de luni');
+    expect(formatMonths(0, 'ro')).toBe('0 luni');
+  });
+
+  it('uses the right plural for years', () => {
+    expect(formatYears(1, 'ro')).toBe('1 an');
+    expect(formatYears(10, 'ro')).toBe('10 ani');
+    expect(formatYears(25, 'ro')).toBe('25 de ani');
+  });
+
+  it('combines years and months', () => {
+    expect(formatDuration(7, 'ro')).toBe('7 luni');
+    expect(formatDuration(120, 'ro')).toBe('10 ani');
+    expect(formatDuration(126, 'ro')).toBe('10 ani și 6 luni');
+    expect(formatDuration(13, 'ro')).toBe('1 an și 1 lună');
+  });
+});
+
+describe('pipes', () => {
+  function pipe<T>(type: new () => T, locale: string): T {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: locale }] });
+    return TestBed.runInInjectionContext(() => new type());
+  }
+
+  it('formats money in the page locale with a non-breaking space before the symbol', () => {
+    expect(pipe(MoneyPipe, 'ro').transform(1234.5, { code: 'RON', symbol: 'lei' })).toBe('1.234,50 lei');
+    expect(pipe(MoneyPipe, 'en-US').transform(1234.5, { code: 'EUR', symbol: '€' })).toBe('1,234.50 €');
+  });
+
+  it('shows a dash for missing numbers', () => {
+    const money = pipe(MoneyPipe, 'ro');
+    expect(money.transform(null, { code: 'RON', symbol: 'lei' })).toBe('–');
+    expect(money.transform(Number.NaN, { code: 'RON', symbol: 'lei' })).toBe('–');
+  });
+
+  it('formats plain numbers and percentages', () => {
+    expect(pipe(NumPipe, 'en-US').transform(1000)).toBe('1,000.00');
+    expect(pipe(PercentPipe, 'en-US').transform(0.0645)).toBe('6.45%');
+  });
+
+  it('formats durations', () => {
+    expect(pipe(DurationPipe, 'ro').transform(300)).toBe('25 de ani');
+    expect(pipe(DurationPipe, 'ro').transform(null)).toBe('–');
+  });
+});
