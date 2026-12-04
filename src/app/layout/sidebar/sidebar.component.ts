@@ -1,5 +1,5 @@
-import { Component, LOCALE_ID, Inject, EventEmitter, Output, Input, inject } from '@angular/core';
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { Component, LOCALE_ID, Inject, EventEmitter, Output, Input, inject, DOCUMENT } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CurrencyPickerComponent } from '@layout/currency/currency-picker/currency-picker.component';
 import { CurrencyService, Currency } from '@core/services/currency.service';

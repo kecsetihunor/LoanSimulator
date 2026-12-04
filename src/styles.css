@@ -293,41 +293,41 @@ small {
 
 .mat-mdc-slide-toggle {
   /* Your existing color variables */
-  --mdc-switch-selected-track-color: #7952b3;
-  --mdc-switch-selected-hover-track-color: #7952b3;
-  --mdc-switch-selected-pressed-track-color: #7952b3;
-  --mdc-switch-selected-focus-track-color: #7952b3;
+  --mat-slide-toggle-selected-track-color: #7952b3;
+  --mat-slide-toggle-selected-hover-track-color: #7952b3;
+  --mat-slide-toggle-selected-pressed-track-color: #7952b3;
+  --mat-slide-toggle-selected-focus-track-color: #7952b3;
   
-  --mdc-switch-selected-handle-color: #9370db;
-  --mdc-switch-selected-hover-handle-color: #9370db;
-  --mdc-switch-selected-pressed-handle-color: #9370db;
-  --mdc-switch-selected-focus-handle-color: #9370db;
+  --mat-slide-toggle-selected-handle-color: #9370db;
+  --mat-slide-toggle-selected-hover-handle-color: #9370db;
+  --mat-slide-toggle-selected-pressed-handle-color: #9370db;
+  --mat-slide-toggle-selected-focus-handle-color: #9370db;
   
-  --mdc-switch-selected-hover-state-layer-color: #9370db;
-  --mdc-switch-selected-pressed-state-layer-color: #9370db;
-  --mdc-switch-selected-focus-state-layer-color: #9370db;
+  --mat-slide-toggle-selected-hover-state-layer-color: #9370db;
+  --mat-slide-toggle-selected-pressed-state-layer-color: #9370db;
+  --mat-slide-toggle-selected-focus-state-layer-color: #9370db;
   
-  --mdc-switch-unselected-track-color: #495057;
-  --mdc-switch-unselected-focus-track-color: #495057;
-  --mdc-switch-unselected-hover-track-color: #495057;
-  --mdc-switch-unselected-pressed-track-color: #495057;
+  --mat-slide-toggle-unselected-track-color: #495057;
+  --mat-slide-toggle-unselected-focus-track-color: #495057;
+  --mat-slide-toggle-unselected-hover-track-color: #495057;
+  --mat-slide-toggle-unselected-pressed-track-color: #495057;
   
-  --mdc-switch-unselected-handle-color: #ced4da;
-  --mdc-switch-unselected-focus-handle-color: #ced4da;
-  --mdc-switch-unselected-hover-handle-color: #ced4da;
-  --mdc-switch-unselected-pressed-handle-color: #ced4da;
+  --mat-slide-toggle-unselected-handle-color: #ced4da;
+  --mat-slide-toggle-unselected-focus-handle-color: #ced4da;
+  --mat-slide-toggle-unselected-hover-handle-color: #ced4da;
+  --mat-slide-toggle-unselected-pressed-handle-color: #ced4da;
   
-  --mdc-switch-unselected-focus-state-layer-color: #495057;
-  --mdc-switch-unselected-hover-state-layer-color: #495057;
-  --mdc-switch-unselected-pressed-state-layer-color: #495057;
+  --mat-slide-toggle-unselected-focus-state-layer-color: #495057;
+  --mat-slide-toggle-unselected-hover-state-layer-color: #495057;
+  --mat-slide-toggle-unselected-pressed-state-layer-color: #495057;
   
   /* Adjust handle size to match slider thumb (1.25rem = 20px) */
-  --mdc-switch-handle-height: 1rem;
-  --mdc-switch-handle-width: 1rem;
+  --mat-slide-toggle-handle-height: 1rem;
+  --mat-slide-toggle-handle-width: 1rem;
   
   /* Adjust track dimensions proportionally */
-  --mdc-switch-track-height: 0.75rem;
-  --mdc-switch-track-width: 2.25rem;
+  --mat-slide-toggle-track-height: 0.75rem;
+  --mat-slide-toggle-track-width: 2.25rem;
 }
 
 .mat-mdc-slide-toggle .mdc-switch__handle {
