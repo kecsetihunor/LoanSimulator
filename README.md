@@ -24,7 +24,7 @@
 
 This project was created to learn and demonstrate:
 
-- **Angular 17+** standalone components and modern routing
+- **Angular 22** standalone components and modern routing
 - **Professional UI/UX** design with custom dark theme
 - **Internationalization (i18n)** with multiple languages
 - **Component architecture** and separation of concerns
@@ -68,7 +68,7 @@ This project was created to learn and demonstrate:
 
 | Technology | Purpose |
 |:-----------|:--------|
-| **Angular 17+** | Frontend framework |
+| **Angular 22** | Frontend framework |
 | **TypeScript** | Programming language |
 | **Bootstrap 5** | UI components & grid |
 | **Bootstrap Icons** | Icon library |
@@ -81,8 +81,8 @@ This project was created to learn and demonstrate:
 
 ### Prerequisites
 
-node >= 18.x
-npm >= 9.x
+node ^22.22.3 or ^24.15
+npm >= 10.x
 
 ### Installation
 
