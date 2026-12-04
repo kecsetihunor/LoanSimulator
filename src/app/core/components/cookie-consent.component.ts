@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { CookieService } from '@core/services/cookie.service';
 
@@ -7,6 +7,7 @@ import { CookieService } from '@core/services/cookie.service';
   standalone: true,
   imports: [],
   templateUrl: './cookie-consent.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./cookie-consent.component.css']
 })
 export class CookieConsentComponent {

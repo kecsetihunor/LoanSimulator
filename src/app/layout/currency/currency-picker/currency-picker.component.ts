@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { CurrencyService, Currency } from '@core/services/currency.service';
 
@@ -7,6 +7,7 @@ import { CurrencyService, Currency } from '@core/services/currency.service';
   standalone: true,
   imports: [],
   templateUrl: './currency-picker.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './currency-picker.component.css'
 })
 

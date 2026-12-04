@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdvancedLoanInputComponent } from '@features/advanced-calculator/components/advanced-loan-input/advanced-loan-input.component';
 import { AmortizationScheduleComponent } from '@shared/components/amortization-schedule/amortization-schedule.component';
@@ -19,6 +19,7 @@ import { DownloadPdfService } from '@app/core/services/download-pdf.service';
     PaymentSummaryCardsComponent
   ],
   templateUrl: './advanced-calculator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./advanced-calculator.component.css']
 })
 export class AdvancedCalculatorComponent implements OnInit {

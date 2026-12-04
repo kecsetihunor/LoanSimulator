@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SidebarComponent } from '@layout/sidebar/sidebar.component';
 import { CookieConsentComponent } from '@core/components/cookie-consent.component'
@@ -10,6 +10,7 @@ import { Title } from '@angular/platform-browser';
   standalone: true,
   imports: [RouterModule, SidebarComponent, CommonModule, CookieConsentComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements AfterViewInit {

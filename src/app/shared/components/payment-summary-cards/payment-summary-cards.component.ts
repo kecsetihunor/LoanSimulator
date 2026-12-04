@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormatCurrencyPipe } from '@pipes/format-currency.pipe';
 
@@ -7,6 +7,7 @@ import { FormatCurrencyPipe } from '@pipes/format-currency.pipe';
   templateUrl: './payment-summary-cards.component.html',
   styleUrls: ['./payment-summary-cards.component.css'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, FormatCurrencyPipe]
 })
 

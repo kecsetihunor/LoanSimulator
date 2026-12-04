@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoanInputComponent } from '@features/simple-calculator/components/loan-input/loan-input.component';
 import { AmortizationScheduleComponent } from '@shared/components/amortization-schedule/amortization-schedule.component';
@@ -18,6 +18,7 @@ import { DownloadPdfService } from '@app/core/services/download-pdf.service';
     AmortizationScheduleComponent,
     PaymentSummaryCardsComponent
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './simple-calculator.component.html'
 })
 export class SimpleCalculatorComponent implements OnInit {

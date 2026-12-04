@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, inject, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { LoanCalculatorService } from '@core/services/loan-calculator.service';
 import { PaymentScheduleRow } from '@app/shared/models/loan.models';
@@ -32,6 +32,7 @@ type RepaymentEffect = 'amount' | 'period';
     FormatCurrencyPipe
 ],
   templateUrl: './repayment-calculator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './repayment-calculator.component.css',
 })
 export class RepaymentCalculatorComponent implements OnInit {
