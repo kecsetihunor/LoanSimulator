@@ -2,318 +2,437 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="ro" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="5838349189743847595" datatype="html">
-        <source> Folosim cookie-uri pentru a vă îmbunătăți experiența. Prin continuarea navigării, sunteți de acord cu utilizarea acestora. </source>
-      </trans-unit>
-      <trans-unit id="4490098994378329052" datatype="html">
-        <source>Arată-mi mai târziu</source>
-      </trans-unit>
-      <trans-unit id="8895823665164266337" datatype="html">
-        <source>Vezi pe GitHub</source>
-      </trans-unit>
-      <trans-unit id="8905995985388209337" datatype="html">
+      <trans-unit id="cookies.accept" datatype="html">
         <source>Accept</source>
       </trans-unit>
-      <trans-unit id="5875214134927582853" datatype="html">
-        <source>Suma creditului:</source>
+      <trans-unit id="cookies.label" datatype="html">
+        <source>Cookie-uri</source>
       </trans-unit>
-      <trans-unit id="5809459747683992538" datatype="html">
-        <source>Perioada totală:</source>
+      <trans-unit id="cookies.later" datatype="html">
+        <source>Nu acum</source>
       </trans-unit>
-      <trans-unit id="8154323512925004769" datatype="html">
-        <source>Dobândă fixă:</source>
+      <trans-unit id="cookies.text" datatype="html">
+        <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
       </trans-unit>
-      <trans-unit id="8171390049406786569" datatype="html">
-        <source>Rezultate de învățare</source>
+      <trans-unit id="nav.about" datatype="html">
+        <source>Despre</source>
       </trans-unit>
-      <trans-unit id="5729964298292097259" datatype="html">
-        <source>Dobândă variabilă:</source>
+      <trans-unit id="nav.calculator" datatype="html">
+        <source>Calculator</source>
       </trans-unit>
-      <trans-unit id="6235043665910191464" datatype="html">
-        <source>Dobândă:</source>
-      </trans-unit>
-      <trans-unit id="5844091863866022626" datatype="html">
-        <source>Asigurare de viață:</source>
-      </trans-unit>
-      <trans-unit id="8656886950022127012" datatype="html">
-        <source>Tip rată:</source>
-      </trans-unit>
-      <trans-unit id="8473878230390743315" datatype="html">
-        <source>Rate egale</source>
-      </trans-unit>
-      <trans-unit id="4465466786619650592" datatype="html">
-        <source>Rate descrescătoare</source>
-      </trans-unit>
-      <trans-unit id="4010148248073809313" datatype="html">
-        <source>Lună</source>
-      </trans-unit>
-      <trans-unit id="4845793289318766506" datatype="html">
-        <source>TypeScript</source>
-      </trans-unit>
-      <trans-unit id="4849742699094965730" datatype="html">
-        <source>Plată</source>
-      </trans-unit>
-      <trans-unit id="6327478626882902144" datatype="html">
-        <source>Design responsive</source>
-      </trans-unit>
-      <trans-unit id="6333053818705726495" datatype="html">
-        <source>Principal</source>
-      </trans-unit>
-      <trans-unit id="5965264261585528207" datatype="html">
-        <source>Dobândă</source>
-      </trans-unit>
-      <trans-unit id="6525114980449272203" datatype="html">
-        <source>Asigurare</source>
-      </trans-unit>
-      <trans-unit id="1343161183908985904" datatype="html">
-        <source>Sold rămas</source>
-      </trans-unit>
-      <trans-unit id="1179063985669151659" datatype="html">
-        <source>Detalii credit</source>
-      </trans-unit>
-      <trans-unit id="7678484546707541678" datatype="html">
-        <source>Scadențar credit</source>
-      </trans-unit>
-      <trans-unit id="2691648197539180620" datatype="html">
-        <source>Calculator avansat de credite</source>
-      </trans-unit>
-      <trans-unit id="2699237394997039329" datatype="html">
-        <source> Simulează credite cu perioadă fixă și variabilă, reflectând piața românească. Rate egale sau descrescătoare cu detalii avansate. </source>
-      </trans-unit>
-      <trans-unit id="1418333298894131402" datatype="html">
-        <source>Calculează plățile cu rate ale dobânzii fixe și variabile.</source>
-      </trans-unit>
-      <trans-unit id="1432139783670819497" datatype="html">
-        <source><x id="PH" equiv-text="variableRate"/>% (restul de <x id="PH_1" equiv-text="totalPeriod! - fixedMonths!"/> luni)</source>
-      </trans-unit>
-      <trans-unit id="5083278475412401034" datatype="html">
-        <source>Simulator credite</source>
-      </trans-unit>
-      <trans-unit id="5235787411505207903" datatype="html">
-        <source>Scadențar cu rate egale</source>
-      </trans-unit>
-      <trans-unit id="8753172155662195671" datatype="html">
-        <source>Scadențar cu rate descrescătoare</source>
-      </trans-unit>
-      <trans-unit id="4588260408795145490" datatype="html">
-        <source> Sumă totală: <x id="INTERPOLATION" equiv-text="{{ amount ? (amount | formatCurrency) : &apos;–&apos; }}"/> </source>
-      </trans-unit>
-      <trans-unit id="7452862223408201252" datatype="html">
-        <source>Sumă</source>
-      </trans-unit>
-      <trans-unit id="2962252082838092969" datatype="html">
-        <source>de ex. 10000.00</source>
-      </trans-unit>
-      <trans-unit id="4711706981465215953" datatype="html">
-        <source> Introduceți suma totală a creditului </source>
-      </trans-unit>
-      <trans-unit id="3776991586360757926" datatype="html">
-        <source> Vei reduce perioada creditului cu <x id="INTERPOLATION" equiv-text="{{ reducedMonths }}"/> luni. Vei economisi aproximativ <x id="INTERPOLATION_1" equiv-text="{{ totalSaved | formatCurrency}}"/> (dobândă + asigurare). </source>
-      </trans-unit>
-      <trans-unit id="3856057429607546822" datatype="html">
-        <source>Standalone components</source>
-      </trans-unit>
-      <trans-unit id="3906633764491110801" datatype="html">
-        <source> Perioadă totală: <x id="INTERPOLATION" equiv-text="{{ totalPeriod || 0 }}"/> luni </source>
-      </trans-unit>
-      <trans-unit id="703344878798737022" datatype="html">
-        <source>de ex. 12</source>
-      </trans-unit>
-      <trans-unit id="7195347096495457712" datatype="html">
-        <source>Avansat</source>
-      </trans-unit>
-      <trans-unit id="7230816500639337784" datatype="html">
-        <source> Durata totală a creditului (1-480 luni) </source>
-      </trans-unit>
-      <trans-unit id="4497678300734170634" datatype="html">
-        <source> Perioadă cu dobândă fixă: <x id="INTERPOLATION" equiv-text="{{ fixedMonths || 0 }}"/> luni </source>
-      </trans-unit>
-      <trans-unit id="5924760316364248659" datatype="html">
-        <source> Luni cu dobândă fixă </source>
-      </trans-unit>
-      <trans-unit id="2158669004903261612" datatype="html">
-        <source>Angular 17+</source>
-      </trans-unit>
-      <trans-unit id="2316106675552838913" datatype="html">
-        <source>de ex. 0.03</source>
-      </trans-unit>
-      <trans-unit id="2360325467305302863" datatype="html">
-        <source>Functionalități majore</source>
-      </trans-unit>
-      <trans-unit id="3974519110861976041" datatype="html">
-        <source> Dobândă asigurare de viață (de ex. 0.03). </source>
-      </trans-unit>
-      <trans-unit id="3359479033708132151" datatype="html">
-        <source>Dobândă fixă</source>
-      </trans-unit>
-      <trans-unit id="7579550189315904105" datatype="html">
-        <source> Dobândă pentru primele <x id="INTERPOLATION" equiv-text="{{ fixedMonths }}"/> luni </source>
-      </trans-unit>
-      <trans-unit id="2728815649002931408" datatype="html">
-        <source>Dobândă variabilă</source>
-      </trans-unit>
-      <trans-unit id="5911181620501298469" datatype="html">
-        <source> Dobândă pentru restul de <x id="INTERPOLATION" equiv-text="{{ totalPeriod! - fixedMonths! }}"/> luni </source>
-      </trans-unit>
-      <trans-unit id="771095539920646964" datatype="html">
-        <source> Vezi economiile atunci când rambursezi anticipat. Poți reduce perioada creditului sau valoarea ratei lunare, cu simulare transparentă. </source>
-      </trans-unit>
-      <trans-unit id="7799137937585197779" datatype="html">
-        <source>Scadențar:</source>
-      </trans-unit>
-      <trans-unit id="7935002856367671455" datatype="html">
-        <source>© 2025. Toate drepturile rezervate.</source>
-      </trans-unit>
-      <trans-unit id="4510505606313214357" datatype="html">
-        <source>Ambele</source>
-      </trans-unit>
-      <trans-unit id="1217982158425591250" datatype="html">
-        <source>Calculator de rambursare anticipată</source>
-      </trans-unit>
-      <trans-unit id="4869532470356053178" datatype="html">
-        <source>Calculează cât economisești la dobândă atunci când rambursezi creditul mai devreme.</source>
-      </trans-unit>
-      <trans-unit id="1632353900444915355" datatype="html">
-        <source>Tehnologii folosite</source>
-      </trans-unit>
-      <trans-unit id="1651694815350369857" datatype="html">
-        <source>Mod:</source>
-      </trans-unit>
-      <trans-unit id="1825639258384053380" datatype="html">
-        <source>Bootstrap 5</source>
-      </trans-unit>
-      <trans-unit id="4500373767059779213" datatype="html">
-        <source>Tip credit:</source>
-      </trans-unit>
-      <trans-unit id="2474780051231627363" datatype="html">
-        <source>Hunor Kecseti</source>
-      </trans-unit>
-      <trans-unit id="2499851113669369405" datatype="html">
-        <source> Sumă rambursată: <x id="INTERPOLATION" equiv-text="{{ earlyRepaymentAmount ? (earlyRepaymentAmount | formatCurrency) : &apos;–&apos; }}"/> </source>
-      </trans-unit>
-      <trans-unit id="25133285737591443" datatype="html">
-        <source>Prima plată - </source>
-      </trans-unit>
-      <trans-unit id="7519294067337753817" datatype="html">
-        <source>Felicitări!</source>
-      </trans-unit>
-      <trans-unit id="7558223298896961030" datatype="html">
-        <source> Cum aplici rambursarea: </source>
-      </trans-unit>
-      <trans-unit id="6111432939167467265" datatype="html">
-        <source> Simulator credite este o aplicație Angular modernă creată pentru simularea, compararea și gestionarea tuturor tipurilor de credite întâlnite pe piața românească.   Aplicația oferă utilizatorilor posibilitatea de a estima plăți lunare, costuri totale și economii posibile, atât pentru credite standard cât și pentru scenarii avansate, cu dobânzi variabile. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Proiectul evidențiază practici moderne de dezvoltare frontend și un design intuitiv, cu interfață dark, personalizează calculele astfel încât fiecare utilizator să poată lua decizii mai inteligente privind rambursarea anticipată sau alegerea tipului de credit potrivit.   Include vizualizări detaliate ale scadențarelor, export PDF, suport multilingv (română/engleză) și management complet al datelor de simulare. </source>
-      </trans-unit>
-      <trans-unit id="1594977695564223983" datatype="html">
-        <source> Reduce perioada </source>
-      </trans-unit>
-      <trans-unit id="1523613183788837651" datatype="html">
-        <source> Suma rambursată anticipat: </source>
-      </trans-unit>
-      <trans-unit id="1531245330698799839" datatype="html">
-        <source> Reduce rata lunară </source>
-      </trans-unit>
-      <trans-unit id="7095739901371495054" datatype="html">
-        <source>Înainte de rambursare</source>
-      </trans-unit>
-      <trans-unit id="8282621978178136042" datatype="html">
-        <source>Despre aplicație</source>
-      </trans-unit>
-      <trans-unit id="8337970274041702544" datatype="html">
-        <source>După rambursare</source>
-      </trans-unit>
-      <trans-unit id="6273627451917977693" datatype="html">
-        <source>Scadențar înainte de rambursare</source>
-      </trans-unit>
-      <trans-unit id="6284236085715501753" datatype="html">
-        <source> Ai rambursat creditul tău! </source>
-      </trans-unit>
-      <trans-unit id="8149160725215344999" datatype="html">
-        <source>Scadențar după rambursare</source>
-      </trans-unit>
-      <trans-unit id="2703105530390011109" datatype="html">
-        <source> Perioada totală: <x id="INTERPOLATION" equiv-text="{{ period || 0 }}"/> luni </source>
-      </trans-unit>
-      <trans-unit id="2991902376333845341" datatype="html">
-        <source>Dobândă creditului</source>
-      </trans-unit>
-      <trans-unit id="5290155479122604051" datatype="html">
-        <source>de ex. 5.5</source>
-      </trans-unit>
-      <trans-unit id="5320851384222421326" datatype="html">
-        <source>Arhitectură modernă</source>
-      </trans-unit>
-      <trans-unit id="5441869475371993295" datatype="html">
-        <source>Calculator credit simplu</source>
-      </trans-unit>
-      <trans-unit id="2997037799995387599" datatype="html">
-        <source> Dobândă anuală ca procent (de ex., 5.5). </source>
-      </trans-unit>
-      <trans-unit id="4097221005549041331" datatype="html">
-        <source>Calculator de credite</source>
-      </trans-unit>
-      <trans-unit id="4166704451582304647" datatype="html">
-        <source><x id="PH" equiv-text="fixedRate"/>% (primele <x id="PH_1" equiv-text="fixedMonths"/> luni)</source>
-      </trans-unit>
-      <trans-unit id="4199924659010123392" datatype="html">
-        <source>Calcul live &amp; servicii custom</source>
-      </trans-unit>
-      <trans-unit id="857165553728306828" datatype="html">
-        <source>Calculează plățile lunare cu o singură rată fixă a dobânzii.</source>
-      </trans-unit>
-      <trans-unit id="3399025409308126752" datatype="html">
-        <source>Calculator simplu</source>
-      </trans-unit>
-      <trans-unit id="3436254816661573840" datatype="html">
-        <source>SCSS/CSS</source>
-      </trans-unit>
-      <trans-unit id="4705514502893907635" datatype="html">
-        <source>Calculator avansat</source>
-      </trans-unit>
-      <trans-unit id="3282145801099580571" datatype="html">
+      <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>
-      <trans-unit id="4315211620301629613" datatype="html">
-        <source> Rata lunară va fi cu aproximativ <x id="INTERPOLATION" equiv-text="{{diffInstallment | formatCurrency}}"/> mai mică. Vei economisi aproximativ <x id="INTERPOLATION_1" equiv-text="{{ totalSaved | formatCurrency}}"/> (dobândă + asigurare). </source>
+      <trans-unit id="pdf.amount" datatype="html">
+        <source>Suma creditului</source>
       </trans-unit>
-      <trans-unit id="4338022632676445411" datatype="html">
-        <source>Sold</source>
+      <trans-unit id="effect.payment" datatype="html">
+        <source>Rata lunară</source>
       </trans-unit>
-      <trans-unit id="930592059351212024" datatype="html">
-        <source> Calculează rapid credite cu dobândă fixă. Permite alegerea între rate egale sau descrescătoare, cu tabel și simulare completă. </source>
+      <trans-unit id="effect.paymentHint" datatype="html">
+        <source>Termini la aceeași dată, dar cu o rată lunară mai mică.</source>
       </trans-unit>
-      <trans-unit id="944069891241198023" datatype="html">
+      <trans-unit id="effect.period" datatype="html">
+        <source>Perioada</source>
+      </trans-unit>
+      <trans-unit id="effect.periodHint" datatype="html">
+        <source>Plătești aceeași rată și termini mai devreme. De obicei economisești mai mult.</source>
+      </trans-unit>
+      <trans-unit id="empty.description" datatype="html">
+        <source>Ai nevoie de sumă, perioadă și dobândă. Câmpurile marcate cu roșu au o valoare în afara limitelor.</source>
+      </trans-unit>
+      <trans-unit id="empty.title" datatype="html">
+        <source>Completează detaliile creditului</source>
+      </trans-unit>
+      <trans-unit id="footer.note" datatype="html">
+        <source>Rezultate orientative, calculate în browserul tău.</source>
+      </trans-unit>
+      <trans-unit id="form.amount" datatype="html">
+        <source>Suma creditului</source>
+      </trans-unit>
+      <trans-unit id="form.amountError" datatype="html">
+        <source>Introdu o sumă mai mare decât 0.</source>
+      </trans-unit>
+      <trans-unit id="form.description" datatype="html">
+        <source>Rezultatele se actualizează pe măsură ce scrii.</source>
+      </trans-unit>
+      <trans-unit id="form.fixedMonths" datatype="html">
+        <source>Perioada cu dobândă fixă</source>
+      </trans-unit>
+      <trans-unit id="form.fixedMonthsError" datatype="html">
+        <source>Cel mult cât perioada creditului.</source>
+      </trans-unit>
+      <trans-unit id="form.fixedRate" datatype="html">
+        <source>Dobânda fixă</source>
+      </trans-unit>
+      <trans-unit id="form.rate" datatype="html">
+        <source>Dobânda</source>
+      </trans-unit>
+      <trans-unit id="form.rateError" datatype="html">
+        <source>Dobânda trebuie să fie între 0 și 100%.</source>
+      </trans-unit>
+      <trans-unit id="form.rateHint" datatype="html">
+        <source>Dobânda anuală, de exemplu 5,5.</source>
+      </trans-unit>
+      <trans-unit id="form.reset" datatype="html">
+        <source>Resetează</source>
+      </trans-unit>
+      <trans-unit id="form.title" datatype="html">
+        <source>Detalii credit</source>
+      </trans-unit>
+      <trans-unit id="form.variable" datatype="html">
+        <source>Dobândă variabilă după o perioadă fixă</source>
+      </trans-unit>
+      <trans-unit id="form.variableDescription" datatype="html">
+        <source>Ca la majoritatea creditelor ipotecare: fixă la început, apoi IRCC + marjă.</source>
+      </trans-unit>
+      <trans-unit id="form.variableRate" datatype="html">
+        <source>Dobânda variabilă</source>
+      </trans-unit>
+      <trans-unit id="form.variableRateHint" datatype="html">
+        <source>Estimarea ta pentru restul perioadei.</source>
+      </trans-unit>
+      <trans-unit id="header.closeMenu" datatype="html">
+        <source>Închide meniul</source>
+      </trans-unit>
+      <trans-unit id="header.currency" datatype="html">
+        <source>Monedă</source>
+      </trans-unit>
+      <trans-unit id="header.language" datatype="html">
+        <source>Limbă</source>
+      </trans-unit>
+      <trans-unit id="header.menu" datatype="html">
+        <source>Meniu</source>
+      </trans-unit>
+      <trans-unit id="header.nav" datatype="html">
+        <source>Pagini</source>
+      </trans-unit>
+      <trans-unit id="header.openMenu" datatype="html">
+        <source>Deschide meniul</source>
+      </trans-unit>
+      <trans-unit id="header.theme" datatype="html">
+        <source>Temă</source>
+      </trans-unit>
+      <trans-unit id="schedule.interest" datatype="html">
+        <source>Dobândă</source>
+      </trans-unit>
+      <trans-unit id="form.insurance" datatype="html">
+        <source>Asigurare de viață</source>
+      </trans-unit>
+      <trans-unit id="form.insuranceDescription" datatype="html">
+        <source>Procent lunar din soldul rămas, adăugat la rată.</source>
+      </trans-unit>
+      <trans-unit id="form.insuranceError" datatype="html">
+        <source>Introdu un procent între 0 și 5.</source>
+      </trans-unit>
+      <trans-unit id="form.insuranceHint" datatype="html">
+        <source>De exemplu 0,03 înseamnă 30 lei pe lună la un sold de 100.000 lei.</source>
+      </trans-unit>
+      <trans-unit id="form.insuranceRate" datatype="html">
+        <source>Asigurare lunară</source>
+      </trans-unit>
+      <trans-unit id="form.months" datatype="html">
+        <source>Perioada</source>
+      </trans-unit>
+      <trans-unit id="form.monthsError" datatype="html">
+        <source>Alege între 1 și 480 de luni (40 de ani).</source>
+      </trans-unit>
+      <trans-unit id="form.monthsSlider" datatype="html">
+        <source>Perioada în luni</source>
+      </trans-unit>
+      <trans-unit id="form.monthsSuffix" datatype="html">
+        <source>luni</source>
+      </trans-unit>
+      <trans-unit id="theme.dark" datatype="html">
+        <source>Întunecată</source>
+      </trans-unit>
+      <trans-unit id="theme.light" datatype="html">
+        <source>Luminoasă</source>
+      </trans-unit>
+      <trans-unit id="theme.system" datatype="html">
+        <source>Sistem</source>
+      </trans-unit>
+      <trans-unit id="title.about" datatype="html">
+        <source>Despre · Simulator credite</source>
+      </trans-unit>
+      <trans-unit id="title.calculator" datatype="html">
+        <source>Calculator de credit · Simulator credite</source>
+      </trans-unit>
+      <trans-unit id="title.repayment" datatype="html">
+        <source>Rambursare anticipată · Simulator credite</source>
+      </trans-unit>
+      <trans-unit id="type.annuity" datatype="html">
+        <source>Rate egale</source>
+      </trans-unit>
+      <trans-unit id="type.annuityDescription" datatype="html">
+        <source>Aceeași rată în fiecare lună (cât timp dobânda nu se schimbă).</source>
+      </trans-unit>
+      <trans-unit id="type.linear" datatype="html">
+        <source>Rate descrescătoare</source>
+      </trans-unit>
+      <trans-unit id="type.linearDescription" datatype="html">
+        <source>Rambursezi la fel din principal în fiecare lună, deci rata scade în timp.</source>
+      </trans-unit>
+      <trans-unit id="unit.month.few" datatype="html">
+        <source>luni</source>
+      </trans-unit>
+      <trans-unit id="unit.month.one" datatype="html">
+        <source>lună</source>
+      </trans-unit>
+      <trans-unit id="unit.month.other" datatype="html">
+        <source>de luni</source>
+      </trans-unit>
+      <trans-unit id="unit.year.few" datatype="html">
+        <source>ani</source>
+      </trans-unit>
+      <trans-unit id="unit.year.one" datatype="html">
+        <source>an</source>
+      </trans-unit>
+      <trans-unit id="unit.year.other" datatype="html">
+        <source>de ani</source>
+      </trans-unit>
+      <trans-unit id="unit.yearsAndMonths" datatype="html">
+        <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
+      </trans-unit>
+      <trans-unit id="schedule.month" datatype="html">
+        <source>Luna</source>
+      </trans-unit>
+      <trans-unit id="schedule.newRate" datatype="html">
+        <source>rată nouă</source>
+      </trans-unit>
+      <trans-unit id="schedule.payment" datatype="html">
+        <source>Rată</source>
+      </trans-unit>
+      <trans-unit id="schedule.principal" datatype="html">
+        <source>Principal</source>
+      </trans-unit>
+      <trans-unit id="pdf.period" datatype="html">
+        <source>Perioada</source>
+      </trans-unit>
+      <trans-unit id="pdf.rate" datatype="html">
+        <source>Dobândă</source>
+      </trans-unit>
+      <trans-unit id="pdf.restMonths" datatype="html">
+        <source>restul de <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></source>
+      </trans-unit>
+      <trans-unit id="schedule.insurance" datatype="html">
+        <source>Asigurare</source>
+      </trans-unit>
+      <trans-unit id="schedule.balance" datatype="html">
+        <source>Sold rămas</source>
+      </trans-unit>
+      <trans-unit id="schedule.byMonth" datatype="html">
+        <source>Lunar</source>
+      </trans-unit>
+      <trans-unit id="schedule.byYear" datatype="html">
+        <source>Anual</source>
+      </trans-unit>
+      <trans-unit id="schedule.currency" datatype="html">
+        <source>Sume în <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></source>
+      </trans-unit>
+      <trans-unit id="schedule.extra" datatype="html">
+        <source>Rambursare</source>
+      </trans-unit>
+      <trans-unit id="pdf.title" datatype="html">
+        <source>Detalii credit</source>
+      </trans-unit>
+      <trans-unit id="pdf.type" datatype="html">
+        <source>Tip rate</source>
+      </trans-unit>
+      <trans-unit id="app.name" datatype="html">
+        <source>Simulator credite</source>
+      </trans-unit>
+      <trans-unit id="pdf.firstMonths" datatype="html">
+        <source>primele <x id="MONTHS" equiv-text="months(terms.variable.fixedMonths)"/></source>
+      </trans-unit>
+      <trans-unit id="pdf.fixedRate" datatype="html">
+        <source>Dobândă fixă</source>
+      </trans-unit>
+      <trans-unit id="pdf.insurance" datatype="html">
+        <source>Asigurare de viață (lunar)</source>
+      </trans-unit>
+      <trans-unit id="pdf.variableRate" datatype="html">
+        <source>Dobândă variabilă</source>
+      </trans-unit>
+      <trans-unit id="calculator.cheaper" datatype="html">
+        <source>Mai ieftin</source>
+      </trans-unit>
+      <trans-unit id="calculator.description" datatype="html">
+        <source>Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.</source>
+      </trans-unit>
+      <trans-unit id="calculator.difference" datatype="html">
+        <source>Cu rate descrescătoare plătești în total cu <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;num&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ difference() | money: currency.selected() }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> mai puțin, dar prima rată este mai mare.</source>
+      </trans-unit>
+      <trans-unit id="calculator.firstPayment" datatype="html">
+        <source>Prima rată</source>
+      </trans-unit>
+      <trans-unit id="calculator.highestPayment" datatype="html">
+        <source>urcă până la <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.highestPayment | money: currency.selected() }}"/></source>
+      </trans-unit>
+      <trans-unit id="calculator.lastPayment" datatype="html">
+        <source>scade până la <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.lastPayment | money: currency.selected() }}"/></source>
+      </trans-unit>
+      <trans-unit id="calculator.samePayment" datatype="html">
+        <source>aceeași în fiecare lună</source>
+      </trans-unit>
+      <trans-unit id="calculator.scheduleTitle" datatype="html">
+        <source>Scadențar</source>
+      </trans-unit>
+      <trans-unit id="calculator.scheduleType" datatype="html">
+        <source>Tip de rate</source>
+      </trans-unit>
+      <trans-unit id="calculator.title" datatype="html">
+        <source>Calculator de credit</source>
+      </trans-unit>
+      <trans-unit id="about.themeText" datatype="html">
+        <source>Urmează automat setarea sistemului sau alege tu tema.</source>
+      </trans-unit>
+      <trans-unit id="about.themeTitle" datatype="html">
+        <source>Temă luminoasă sau întunecată</source>
+      </trans-unit>
+      <trans-unit id="about.title" datatype="html">
+        <source>Despre aplicație</source>
+      </trans-unit>
+      <trans-unit id="about.variableText" datatype="html">
+        <source>Ca la creditele ipotecare din România: rata se recalculează pe soldul rămas când se schimbă dobânda.</source>
+      </trans-unit>
+      <trans-unit id="about.variableTitle" datatype="html">
+        <source>Dobândă fixă, apoi variabilă</source>
+      </trans-unit>
+      <trans-unit id="about.calculatorText" datatype="html">
+        <source>Rata lunară, dobânda totală și DAE estimată, cu rate egale și descrescătoare puse față în față.</source>
+      </trans-unit>
+      <trans-unit id="about.calculatorTitle" datatype="html">
+        <source>Calculator de credit</source>
+      </trans-unit>
+      <trans-unit id="about.description" datatype="html">
+        <source>Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
+      </trans-unit>
+      <trans-unit id="about.disclaimer" datatype="html">
+        <source>Rezultatele sunt orientative. Pentru o ofertă exactă, întreabă banca.</source>
+      </trans-unit>
+      <trans-unit id="pdf.extra" datatype="html">
+        <source>Rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="schedule.showAll" datatype="html">
+        <source>Arată toate cele <x id="INTERPOLATION" equiv-text="{{ all().length }}"/> rânduri</source>
+      </trans-unit>
+      <trans-unit id="schedule.showLess" datatype="html">
         <source>Arată mai puțin</source>
       </trans-unit>
-      <trans-unit id="990341683702498937" datatype="html">
-        <source>Icons</source>
+      <trans-unit id="schedule.viewLabel" datatype="html">
+        <source>Afișare scadențar</source>
       </trans-unit>
-      <trans-unit id="pageTitle" datatype="html">
-        <source> Rambursare anticipată </source>
-        <note priority="1" from="description">Page title</note>
+      <trans-unit id="schedule.year" datatype="html">
+        <source>Anul</source>
       </trans-unit>
-      <trans-unit id="8580942993536224477" datatype="html">
-        <source>Arată tot</source>
+      <trans-unit id="summary.apr" datatype="html">
+        <source>DAE estimată</source>
       </trans-unit>
-      <trans-unit id="6572622110339427917" datatype="html">
-        <source>Internaționalizare completă (i18n)</source>
+      <trans-unit id="summary.aprHelp" datatype="html">
+        <source>Costul anual al dobânzii și asigurării, fără comisioanele băncii.</source>
       </trans-unit>
-      <trans-unit id="6577139673648346288" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Valoarea totală de rambursat:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      <trans-unit id="summary.insurance" datatype="html">
+        <source>Asigurare totală</source>
       </trans-unit>
-      <trans-unit id="681808795101979909" datatype="html">
-        <source>UI/UX profesional</source>
+      <trans-unit id="summary.interest" datatype="html">
+        <source>Dobândă totală</source>
       </trans-unit>
-      <trans-unit id="6833909010562837731" datatype="html">
-        <source>Simplu</source>
+      <trans-unit id="summary.total" datatype="html">
+        <source>Total de plată</source>
       </trans-unit>
-      <trans-unit id="4624782795409254308" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Dobândă totală:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      <trans-unit id="about.languagesText" datatype="html">
+        <source>Schimbă limba și moneda din meniu oricând; datele introduse rămân.</source>
       </trans-unit>
-      <trans-unit id="6097058403193629342" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Asigurare totală:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      <trans-unit id="about.languagesTitle" datatype="html">
+        <source>Română și engleză</source>
       </trans-unit>
-      <trans-unit id="914040915553963977" datatype="html">
-        <source>Economisești: </source>
+      <trans-unit id="about.methodAnnuity" datatype="html">
+        <source>Rate egale: rata (fără asigurare) se calculează cu formula anuității pe soldul și lunile rămase. Se recalculează doar când se schimbă dobânda sau când alegi o rată mai mică după o rambursare.</source>
+      </trans-unit>
+      <trans-unit id="about.methodInsurance" datatype="html">
+        <source>Asigurarea este un procent lunar din soldul rămas. DAE estimată include dobânda și asigurarea, dar nu comisioanele băncii, așa că DAE din oferta băncii poate fi mai mare.</source>
+      </trans-unit>
+      <trans-unit id="about.methodLinear" datatype="html">
+        <source>Rate descrescătoare: plătești aceeași parte din principal în fiecare lună, iar dobânda se calculează pe soldul rămas.</source>
+      </trans-unit>
+      <trans-unit id="about.methodTitle" datatype="html">
+        <source>Cum calculăm</source>
+      </trans-unit>
+      <trans-unit id="about.pdfText" datatype="html">
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul ca PDF.</source>
+      </trans-unit>
+      <trans-unit id="about.pdfTitle" datatype="html">
+        <source>Scadențar și PDF</source>
+      </trans-unit>
+      <trans-unit id="about.repaymentText" datatype="html">
+        <source>Plătește în plus în orice lună și compară: perioadă mai scurtă sau rată mai mică.</source>
+      </trans-unit>
+      <trans-unit id="about.repaymentTitle" datatype="html">
+        <source>Rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="repayment.after" datatype="html">
+        <source>Cu rambursare</source>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonth" datatype="html">
+        <source>După luna</source>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonthError" datatype="html">
+        <source>Alege o lună din perioada creditului.</source>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonthHint" datatype="html">
+        <source>0 înseamnă înainte de prima rată; 12 înseamnă după un an.</source>
+      </trans-unit>
+      <trans-unit id="repayment.amount" datatype="html">
+        <source>Suma rambursată</source>
+      </trans-unit>
+      <trans-unit id="repayment.before" datatype="html">
+        <source>Fără rambursare</source>
+      </trans-unit>
+      <trans-unit id="repayment.compare" datatype="html">
+        <source>Înainte și după</source>
+      </trans-unit>
+      <trans-unit id="repayment.description" datatype="html">
+        <source>Află cât economisești dacă plătești o parte din credit mai devreme și ce alegi: o perioadă mai scurtă sau o rată mai mică.</source>
+      </trans-unit>
+      <trans-unit id="repayment.duration" datatype="html">
+        <source>Durata</source>
+      </trans-unit>
+      <trans-unit id="repayment.effect" datatype="html">
+        <source>Ce vrei să reduci</source>
+      </trans-unit>
+      <trans-unit id="repayment.formDescription" datatype="html">
+        <source>Suma pe care o plătești în plus și momentul plății.</source>
+      </trans-unit>
+      <trans-unit id="repayment.formTitle" datatype="html">
+        <source>Rambursarea</source>
+      </trans-unit>
+      <trans-unit id="repayment.lower" datatype="html">
+        <source>Rata scade de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="repayment.monthlyPayment" datatype="html">
+        <source>Rata lunară</source>
+      </trans-unit>
+      <trans-unit id="repayment.paidOff" datatype="html">
+        <source>Creditul este achitat integral. Felicitări!</source>
+      </trans-unit>
+      <trans-unit id="repayment.saved" datatype="html">
+        <source>Economisești</source>
+      </trans-unit>
+      <trans-unit id="repayment.shorter" datatype="html">
+        <source>Termini cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme, cu aceeași rată.</source>
+      </trans-unit>
+      <trans-unit id="repayment.title" datatype="html">
+        <source>Rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="repayment.totalPaid" datatype="html">
+        <source>Total plătit (cu rambursarea)</source>
+      </trans-unit>
+      <trans-unit id="repayment.type" datatype="html">
+        <source>Tipul ratelor</source>
+      </trans-unit>
+      <trans-unit id="repayment.whichSchedule" datatype="html">
+        <source>Scadențar afișat</source>
       </trans-unit>
     </body>
   </file>

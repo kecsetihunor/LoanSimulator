@@ -28,8 +28,8 @@
             "outputPath": "dist/frontend",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "allowedCommonJsDependencies": ["pdfmake"],
             "polyfills": [
-              "zone.js",
               "@angular/localize/init"
             ],
             "tsConfig": "tsconfig.app.json",
@@ -40,18 +40,18 @@
               }
             ],
             "styles": [
-              "src/styles.css",
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "node_modules/bootstrap-icons/font/bootstrap-icons.css",
-              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css"
+              "node_modules/@fontsource-variable/geist/index.css",
+              "node_modules/@fontsource-variable/geist-mono/index.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "src/styles.css"
             ],
-            "scripts": [
-                "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"  
-              ]
+            "scripts": []
           },
           "configurations": {
             "ro": {
-              "localize": ["ro"],
+              "localize": [
+                "ro"
+              ],
               "baseHref": "/",
               "optimization": false,
               "extractLicenses": false,
@@ -59,19 +59,24 @@
             },
             "en": {
               "baseHref": "/en/",
-              "localize": ["en"],
+              "localize": [
+                "en"
+              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
             },
             "production": {
-              "localize": ["ro", "en"],
+              "localize": [
+                "ro",
+                "en"
+              ],
               "baseHref": "/",
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2.5mb",
-                  "maximumError": "2.75MB"
+                  "maximumWarning": "600kB",
+                  "maximumError": "1mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -91,13 +96,10 @@
               "optimization": false,
               "extractLicenses": false,
               "styles": [
-                "src/styles.css",
-                "node_modules/bootstrap/dist/css/bootstrap.min.css"
+                "src/styles.css"
               ],
               "scripts": [],
               "polyfills": [
-                "zone.js",
-                "zone.js/testing",
                 "@angular/localize/init"
               ]
             }

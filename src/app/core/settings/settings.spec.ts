@@ -1,0 +1,63 @@
+import { DOCUMENT, LOCALE_ID } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { LANGUAGES, LanguageService } from './language.service';
+import { ThemeService } from './theme.service';
+
+describe('LanguageService', () => {
+  function create(locale: string): LanguageService {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: locale }] });
+    return TestBed.inject(LanguageService);
+  }
+
+  it('knows the current language from the locale', () => {
+    expect(create('ro').current.code).toBe('ro');
+  });
+
+  it('picks English for any English locale', () => {
+    expect(create('en-US').current.code).toBe('en');
+  });
+
+  it('links to the same page in each build', () => {
+    const service = create('ro');
+    const [ro, en] = LANGUAGES;
+    expect(service.urlFor(en, '/repayment')).toBe('/en/repayment');
+    expect(service.urlFor(ro, '/repayment')).toBe('/repayment');
+    expect(service.urlFor(en, 'about')).toBe('/en/about');
+  });
+});
+
+describe('ThemeService', () => {
+  afterEach(() => {
+    localStorage.removeItem('theme');
+    TestBed.inject(DOCUMENT).documentElement.classList.remove('dark');
+  });
+
+  it('follows the system by default', () => {
+    expect(TestBed.inject(ThemeService).mode()).toBe('system');
+  });
+
+  it('applies and remembers the chosen theme', () => {
+    const theme = TestBed.inject(ThemeService);
+    const root = TestBed.inject(DOCUMENT).documentElement;
+
+    theme.mode.set('dark');
+    TestBed.tick();
+    expect(root.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('theme')).toBe('dark');
+
+    theme.mode.set('light');
+    TestBed.tick();
+    expect(root.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('theme')).toBe('light');
+  });
+
+  it('restores the saved theme', () => {
+    localStorage.setItem('theme', 'dark');
+    expect(TestBed.inject(ThemeService).mode()).toBe('dark');
+  });
+
+  it('ignores an unknown saved value', () => {
+    localStorage.setItem('theme', 'purple');
+    expect(TestBed.inject(ThemeService).mode()).toBe('system');
+  });
+});
