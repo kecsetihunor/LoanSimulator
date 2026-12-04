@@ -1,3 +1,5 @@
+import type { Mock } from "vitest";
+import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import pdfMake from 'pdfmake/build/pdfmake';
 import { SchedulePdfDetails } from '@shared/models/loan.models';
@@ -6,13 +8,14 @@ import { DownloadPdfService } from './download-pdf.service';
 
 describe('DownloadPdfService', () => {
   let service: DownloadPdfService;
-  let download: jasmine.Spy;
-  let createPdf: jasmine.Spy;
+  let download: Mock;
+  let createPdf: Mock;
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'en-US' }] });
     service = TestBed.inject(DownloadPdfService);
-    download = jasmine.createSpy('download');
-    createPdf = spyOn(pdfMake, 'createPdf').and.returnValue({ download } as any);
+    download = vi.fn().mockName('download');
+    createPdf = vi.spyOn(pdfMake, 'createPdf').mockReturnValue({ download } as any);
   });
 
   async function build(insuranceRate: number | null, extra: Partial<SchedulePdfDetails> = {}) {
@@ -25,7 +28,7 @@ describe('DownloadPdfService', () => {
       fixedRate: 0,
       ...extra
     });
-    return createPdf.calls.mostRecent().args[0];
+    return vi.mocked(createPdf).mock.lastCall![0];
   }
 
   const table = (doc: any) => doc.content.find((block: any) => block.table).table;
@@ -34,7 +37,7 @@ describe('DownloadPdfService', () => {
   it('downloads a file named after the schedule type', async () => {
     await build(null);
 
-    expect(download).toHaveBeenCalledWith(jasmine.stringMatching(/^annuity-schedule-\d{4}-\d{2}-\d{2}\.pdf$/));
+    expect(download).toHaveBeenCalledWith(expect.stringMatching(/^annuity-schedule-\d{4}-\d{2}-\d{2}\.pdf$/));
   });
 
   it('has a header row and one row per month', async () => {

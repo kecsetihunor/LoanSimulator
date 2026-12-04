@@ -12,7 +12,7 @@ describe('SidebarComponent', () => {
       imports: [SidebarComponent],
       providers: [provideRouter([])]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(SidebarComponent);
     component = fixture.componentInstance;
@@ -28,7 +28,7 @@ describe('SidebarComponent language switch', () => {
   function switchFrom(pathname: string, locale: string): string {
     const document = { location: { pathname, href: '' } };
     const sidebar = TestBed.runInInjectionContext(() => new SidebarComponent('ro', document as unknown as Document));
-    spyOn(console, 'log');
+    vi.spyOn(console, 'log').mockReturnValue(undefined);
 
     sidebar.switchLanguage(locale);
 

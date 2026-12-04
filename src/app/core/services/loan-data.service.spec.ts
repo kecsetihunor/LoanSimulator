@@ -16,11 +16,11 @@ describe('LoanDataService and CookieService', () => {
 
   it('remembers consent', () => {
     const cookies = TestBed.inject(CookieService);
-    expect(cookies.hasConsent()).toBeFalse();
+    expect(cookies.hasConsent()).toBe(false);
 
     cookies.giveConsent();
 
-    expect(cookies.hasConsent()).toBeTrue();
+    expect(cookies.hasConsent()).toBe(true);
   });
 
   it('merges partial updates', () => {
@@ -29,7 +29,7 @@ describe('LoanDataService and CookieService', () => {
     service.updateLoanData({ amount: 1000 });
     service.updateLoanData({ period: 12 });
 
-    expect(current(service)).toEqual(jasmine.objectContaining({ amount: 1000, period: 12, rate: null }));
+    expect(current(service)).toEqual(expect.objectContaining({ amount: 1000, period: 12, rate: null }));
   });
 
   it('does not save loan data without consent', () => {
@@ -44,6 +44,6 @@ describe('LoanDataService and CookieService', () => {
 
     TestBed.resetTestingModule();
 
-    expect(current(TestBed.inject(LoanDataService))).toEqual(jasmine.objectContaining({ amount: 1000, period: 12 }));
+    expect(current(TestBed.inject(LoanDataService))).toEqual(expect.objectContaining({ amount: 1000, period: 12 }));
   });
 });

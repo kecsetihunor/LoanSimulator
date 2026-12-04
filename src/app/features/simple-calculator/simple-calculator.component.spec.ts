@@ -57,7 +57,7 @@ describe('SimpleCalculatorComponent', () => {
 
   it('passes the loan details to the PDF', () => {
     const pdf = TestBed.inject(DownloadPdfService);
-    const download = spyOn(pdf, 'downloadPdf').and.resolveTo();
+    const download = vi.spyOn(pdf, 'downloadPdf').mockResolvedValue();
     component.onInputChanged(loan);
 
     component.downloadPdf(component.annuitySchedule, 'annuity');

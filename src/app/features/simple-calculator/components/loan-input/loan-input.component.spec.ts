@@ -17,14 +17,14 @@ describe('LoanInputComponent', () => {
   });
 
   it('emits numbers, and null for empty fields', () => {
-    const emitted = jasmine.createSpy('inputChanged');
+    const emitted = vi.fn().mockName('inputChanged');
     component.inputChanged.subscribe(emitted);
 
     component.onAmountChange('1500.5');
-    expect(emitted.calls.mostRecent().args[0].amount).toBe(1500.5);
+    expect(vi.mocked(emitted).mock.lastCall![0].amount).toBe(1500.5);
 
     component.onAmountChange('');
-    expect(emitted.calls.mostRecent().args[0].amount).toBeNull();
+    expect(vi.mocked(emitted).mock.lastCall![0].amount).toBeNull();
   });
 
   it('limits the period to 480 months', () => {

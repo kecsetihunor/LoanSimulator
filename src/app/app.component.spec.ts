@@ -21,8 +21,8 @@ describe('AppComponent', () => {
 
     app.onClick();
 
-    expect(app.sidebarOpen).toBeTrue();
-    expect(app.sidebarCollapsed).toBeFalse();
+    expect(app.sidebarOpen).toBe(true);
+    expect(app.sidebarCollapsed).toBe(false);
   });
 
   it('closes the mobile sidebar when it is collapsed from inside', () => {
@@ -31,7 +31,7 @@ describe('AppComponent', () => {
 
     app.onSidebarToggle(true);
 
-    expect(app.sidebarCollapsed).toBeTrue();
-    expect(app.sidebarOpen).toBeFalse();
+    expect(app.sidebarCollapsed).toBe(true);
+    expect(app.sidebarOpen).toBe(false);
   });
 });
