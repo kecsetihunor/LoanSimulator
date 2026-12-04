@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -10,13 +10,12 @@ import { FormatCurrencyPipe } from '@app/pipes/format-currency.pipe';
   selector: 'app-advanced-loan-input',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     MatSlideToggleModule,
     MatButtonToggleModule,
     MatExpansionModule,
     FormatCurrencyPipe
-  ],
+],
   templateUrl: './advanced-loan-input.component.html',
   styleUrls: ['./advanced-loan-input.component.css']
 })

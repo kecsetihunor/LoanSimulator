@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { CurrencyService, Currency } from '@core/services/currency.service';
 
 @Component({
   selector: 'app-currency-picker',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './currency-picker.component.html',
   styleUrl: './currency-picker.component.css'
 })

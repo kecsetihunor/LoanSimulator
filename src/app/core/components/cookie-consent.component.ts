@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { CookieService } from '@core/services/cookie.service';
 
 @Component({
   selector: 'app-cookie-consent',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './cookie-consent.component.html',
   styleUrls: ['./cookie-consent.component.css']
 })

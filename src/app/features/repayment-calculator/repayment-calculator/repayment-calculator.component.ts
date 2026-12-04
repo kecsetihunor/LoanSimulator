@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { LoanCalculatorService } from '@core/services/loan-calculator.service';
 import { PaymentScheduleRow } from '@app/shared/models/loan.models';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -23,7 +23,6 @@ type RepaymentEffect = 'amount' | 'period';
   standalone: true,
   imports: [
     MatButtonToggleModule,
-    CommonModule,
     FormsModule,
     LoanInputComponent,
     AdvancedLoanInputComponent,
@@ -31,7 +30,7 @@ type RepaymentEffect = 'amount' | 'period';
     PaymentSummaryCardsComponent,
     MatExpansionModule,
     FormatCurrencyPipe
-  ],
+],
   templateUrl: './repayment-calculator.component.html',
   styleUrl: './repayment-calculator.component.css',
 })
