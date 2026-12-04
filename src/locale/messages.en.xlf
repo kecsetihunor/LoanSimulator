@@ -112,7 +112,7 @@
       </trans-unit>
       <trans-unit id="1432139783670819497" datatype="html">
         <source><x id="PH" equiv-text="variableRate"/>% (restul de <x id="PH_1" equiv-text="totalPeriod! - fixedMonths!"/> luni)</source>
-        <target state="new"><x id="PH" equiv-text="this.variableRate"/>% (remaining <x id="PH_1" equiv-text="this.totalPeriod! - this.fixedMonths!"/> months)</target>
+        <target><x id="PH" equiv-text="variableRate"/>% (remaining <x id="PH_1" equiv-text="totalPeriod! - fixedMonths!"/> months)</target>
       </trans-unit>
       <trans-unit id="5083278475412401034" datatype="html">
         <source>Simulator credite</source>
@@ -336,7 +336,7 @@
       </trans-unit>
       <trans-unit id="4166704451582304647" datatype="html">
         <source><x id="PH" equiv-text="fixedRate"/>% (primele <x id="PH_1" equiv-text="fixedMonths"/> luni)</source>
-        <target state="new"><x id="PH" equiv-text="this.fixedRate"/>% (first <x id="PH_1" equiv-text="this.fixedMonths"/> months)</target>
+        <target><x id="PH" equiv-text="fixedRate"/>% (first <x id="PH_1" equiv-text="fixedMonths"/> months)</target>
       </trans-unit>
       <trans-unit id="4199924659010123392" datatype="html">
         <source>Calcul live &amp; servicii custom</source>
