@@ -41,3 +41,15 @@ export interface LoanData {
   variableRate: number | null;
   insuranceRate: number | null;
 }
+
+/** Everything printed in a schedule PDF. Leave variableRate and fixedMonths out for a single-rate loan. */
+export interface SchedulePdfDetails {
+  schedule: PaymentScheduleRow[];
+  scheduleType: PaymentType;
+  amount: number | null;
+  totalPeriod: number | null;
+  insuranceRate: number | null;
+  fixedRate: number | null;
+  variableRate?: number | null;
+  fixedMonths?: number | null;
+}

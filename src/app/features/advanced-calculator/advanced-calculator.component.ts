@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdvancedLoanInputComponent } from '@features/advanced-calculator/components/advanced-loan-input/advanced-loan-input.component';
 import { AmortizationScheduleComponent } from '@shared/components/amortization-schedule/amortization-schedule.component';
-import { PaymentScheduleRow } from '@shared/models/loan.models';
+import { PaymentScheduleRow, PaymentType } from '@shared/models/loan.models';
 import { PaymentSummaryCardsComponent } from '@shared/components/payment-summary-cards/payment-summary-cards.component';
 import { LoanDataService } from '@core/services/loan-data.service';
 import { LoanCalculatorService } from '@core/services/loan-calculator.service';
@@ -199,15 +199,16 @@ export class AdvancedCalculatorComponent implements OnInit {
     }
   }
 
-  downloadPdf(schedule: PaymentScheduleRow[], type: string) {
-    this.downloadPdfService.schedule = schedule;
-    this.downloadPdfService.amount = this.amount;
-    this.downloadPdfService.totalPeriod = this.totalPeriod;
-    this.downloadPdfService.fixedMonths = this.fixedMonths;
-    this.downloadPdfService.fixedRate = this.fixedRate;
-    this.downloadPdfService.variableRate = this.variableRate;
-    this.downloadPdfService.insuranceRate = this.insuranceRate;
-    this.downloadPdfService.scheduleType = type;
-    this.downloadPdfService.downloadPdf();
+  downloadPdf(schedule: PaymentScheduleRow[], type: PaymentType) {
+    this.downloadPdfService.downloadPdf({
+      schedule,
+      scheduleType: type,
+      amount: this.amount,
+      totalPeriod: this.totalPeriod,
+      insuranceRate: this.insuranceRate,
+      fixedRate: this.fixedRate,
+      variableRate: this.variableRate,
+      fixedMonths: this.fixedMonths
+    });
   }
 }

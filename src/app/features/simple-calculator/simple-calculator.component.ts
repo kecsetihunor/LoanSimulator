@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoanInputComponent } from '@features/simple-calculator/components/loan-input/loan-input.component';
 import { AmortizationScheduleComponent } from '@shared/components/amortization-schedule/amortization-schedule.component';
-import { PaymentScheduleRow } from '@shared/models/loan.models';
+import { PaymentScheduleRow, PaymentType } from '@shared/models/loan.models';
 import { PaymentSummaryCardsComponent } from '@shared/components/payment-summary-cards/payment-summary-cards.component';
 import { LoanDataService } from '@core/services/loan-data.service';
 import { LoanCalculatorService } from '@core/services/loan-calculator.service';
@@ -174,12 +174,14 @@ export class SimpleCalculatorComponent implements OnInit {
     }
   }
 
-  downloadPdf(schedule: PaymentScheduleRow[], type: string) {
-    this.downloadPdfService.schedule = schedule;
-    this.downloadPdfService.amount = this.amount;
-    this.downloadPdfService.totalPeriod = this.period;
-    this.downloadPdfService.insuranceRate = this.insuranceRate;
-    this.downloadPdfService.scheduleType = type;
-    this.downloadPdfService.downloadPdf();
+  downloadPdf(schedule: PaymentScheduleRow[], type: PaymentType) {
+    this.downloadPdfService.downloadPdf({
+      schedule,
+      scheduleType: type,
+      amount: this.amount,
+      totalPeriod: this.period,
+      insuranceRate: this.insuranceRate,
+      fixedRate: this.rate
+    });
   }
 }
