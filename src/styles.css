@@ -374,6 +374,11 @@ small {
   line-height: 1.5 !important; /* override 40px from Material */
 }
 
+/* Selected option: Material's newer default is translucent and unreadable on the dark page */
+.schedule-toggle-group .mat-button-toggle-appearance-standard.mat-button-toggle-checked {
+  background-color: #e0e0e0;
+}
+
 /* Optional: span inside */
 .schedule-toggle-group .schedule-toggle-text {
   display: inline-flex;
