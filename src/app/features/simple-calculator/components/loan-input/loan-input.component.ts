@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -12,13 +12,12 @@ import { FormatCurrencyPipe } from '@app/pipes/format-currency.pipe';
   styleUrls: ['./loan-input.component.css'],
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     MatButtonToggleModule,
     MatSlideToggleModule,
     MatExpansionModule,
     FormatCurrencyPipe
-  ]
+]
 })
 export class LoanInputComponent implements OnChanges {
 

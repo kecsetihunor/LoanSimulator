@@ -1,78 +1,100 @@
 <nav class="sidebar" [ngClass]="{ 'collapsed': collapsed }" [class.collapsed]="collapsed" [class.show]="mobileShow">
   <!-- Header -->
   <div class="sidebar-header">
-    <div class="brand" *ngIf="!collapsed">
-      <h3 class="mb-0">
-        <span class="menu-icon me-3"><i class="bi bi-bank"></i></span>
-  <span class="menu-label" *ngIf="!collapsed" i18n>Simulator credite</span>
-      </h3>
-    </div>
-    <div class="brand-collapsed" *ngIf="collapsed">
-      <h3 class="mb-0"><i class="bi bi-bank"></i></h3>
-    </div>
+    @if (!collapsed) {
+      <div class="brand">
+        <h3 class="mb-0">
+          <span class="menu-icon me-3"><i class="bi bi-bank"></i></span>
+          @if (!collapsed) {
+            <span class="menu-label" i18n>Simulator credite</span>
+          }
+        </h3>
+      </div>
+    }
+    @if (collapsed) {
+      <div class="brand-collapsed">
+        <h3 class="mb-0"><i class="bi bi-bank"></i></h3>
+      </div>
+    }
   </div>
 
   <!-- Top controls for small screens (currency + language) -->
-  <div class="sidebar-top-controls d-block d-md-none" *ngIf="!collapsed">
-    <div class="currency-selector-top">
-      <app-currency-picker></app-currency-picker>
-    </div>
-    <div class="language-selector-top">
-      <div class="dropdown">
-        <button 
-          class="btn btn-sm btn-outline-light dropdown-toggle w-100" 
-          type="button" 
-          data-bs-toggle="dropdown"
-        >
-          <span *ngFor="let loc of locales">
-            <span *ngIf="loc.code === currentLocale">
-              {{ loc.flag }} {{ loc.label }}
-            </span>
-          </span>
-        </button>
-        <ul class="dropdown-menu w-100">
-          <li *ngFor="let loc of locales">
-            <button
-              class="dropdown-item btn btn-link text-start"
-              [class.active]="loc.code === currentLocale"
-              (click)="switchLanguage(loc.code)"
-              type="button"
-            >
-              {{ loc.flag }} {{ loc.label }}
-            </button>
-          </li>
-        </ul>
+  @if (!collapsed) {
+    <div class="sidebar-top-controls d-block d-md-none">
+      <div class="currency-selector-top">
+        <app-currency-picker></app-currency-picker>
       </div>
-    </div>
+      <div class="language-selector-top">
+        <div class="dropdown">
+          <button
+            class="btn btn-sm btn-outline-light dropdown-toggle w-100"
+            type="button"
+            data-bs-toggle="dropdown"
+            >
+            @for (loc of locales; track loc) {
+              <span>
+                @if (loc.code === currentLocale) {
+                  <span>
+                    {{ loc.flag }} {{ loc.label }}
+                  </span>
+                }
+              </span>
+            }
+          </button>
+          <ul class="dropdown-menu w-100">
+            @for (loc of locales; track loc) {
+              <li>
+                <button
+                  class="dropdown-item btn btn-link text-start"
+                  [class.active]="loc.code === currentLocale"
+                  (click)="switchLanguage(loc.code)"
+                  type="button"
+                  >
+                  {{ loc.flag }} {{ loc.label }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
       <button class="toggle-btn-top" (click)="toggleSidebar()" type="button">
         <i class="bi" [ngClass]="collapsed ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
-    </button>
-  </div>
+      </button>
+    </div>
+  }
 
   <!-- Menu Items -->
   <ul class="sidebar-menu">
     <li>
       <a routerLink="/simple" routerLinkActive="active" class="menu-item">
         <span class="menu-icon"><i class="bi bi-calculator"></i></span>
-        <span class="menu-label" *ngIf="!collapsed" i18n>Calculator simplu</span>
+        @if (!collapsed) {
+          <span class="menu-label" i18n>Calculator simplu</span>
+        }
       </a>
     </li>
     <li>
       <a routerLink="/advanced" routerLinkActive="active" class="menu-item">
         <span class="menu-icon"><i class="bi bi-lightning"></i></span>
-        <span class="menu-label" *ngIf="!collapsed" i18n>Calculator avansat</span>
+        @if (!collapsed) {
+          <span class="menu-label" i18n>Calculator avansat</span>
+        }
       </a>
     </li>
     <li>
       <a routerLink="/repayment" routerLinkActive="active" class="menu-item">
         <span class="menu-icon"><i class="bi bi-cash-coin"></i></span>
-        <span class="menu-label" *ngIf="!collapsed" i18n>Rambursare anticipată</span>
+        @if (!collapsed) {
+          <span class="menu-label" i18n>Rambursare anticipată</span>
+        }
       </a>
     </li>
     <li>
       <a routerLink="/about" routerLinkActive="active" class="menu-item">
         <span class="menu-icon"><i class="bi bi-file-earmark-person"></i></span>
-        <span class="menu-label" *ngIf="!collapsed" i18n>Despre aplicație</span>
+        @if (!collapsed) {
+          <span class="menu-label" i18n>Despre aplicație</span>
+        }
       </a>
     </li>
   </ul>
@@ -83,66 +105,86 @@
       <i class="bi" [ngClass]="collapsed ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
     </button>
 
-    <div class="currency-selector" *ngIf="!collapsed">
-      <div class="dropdown dropup">
-      <app-currency-picker></app-currency-picker>
+    @if (!collapsed) {
+      <div class="currency-selector">
+        <div class="dropdown dropup">
+          <app-currency-picker></app-currency-picker>
+        </div>
       </div>
-    </div>
+    }
 
     <!-- Collapsed: show currency code only -->
-    <div class="currency-code-collapsed" *ngIf="collapsed">
+    @if (collapsed) {
+      <div class="currency-code-collapsed">
         <span>
-      {{ selectedCurrency?.code }}
-      </span>
-    </div>
-    
+          {{ selectedCurrency?.code }}
+        </span>
+      </div>
+    }
 
-    <div class="language-selector" *ngIf="!collapsed">
-      <div class="dropdown dropup">
-        <button 
-          class="btn btn-sm btn-outline-light dropdown-toggle w-100" 
-          type="button" 
-          data-bs-toggle="dropdown"
-        >
-          <span *ngFor="let loc of locales">
-            <span *ngIf="loc.code === currentLocale">
-              {{ loc.flag }} {{ loc.label }}
-            </span>
-          </span>
-        </button>
-        <ul class="dropdown-menu w-100">
-          <li *ngFor="let loc of locales">
-            <button
-              class="dropdown-item btn btn-link text-start"
-              [class.active]="loc.code === currentLocale"
-              (click)="switchLanguage(loc.code)"
-              type="button"
+
+    @if (!collapsed) {
+      <div class="language-selector">
+        <div class="dropdown dropup">
+          <button
+            class="btn btn-sm btn-outline-light dropdown-toggle w-100"
+            type="button"
+            data-bs-toggle="dropdown"
             >
-              {{ loc.flag }} {{ loc.label }}
-            </button>
-          </li>
-        </ul>
+            @for (loc of locales; track loc) {
+              <span>
+                @if (loc.code === currentLocale) {
+                  <span>
+                    {{ loc.flag }} {{ loc.label }}
+                  </span>
+                }
+              </span>
+            }
+          </button>
+          <ul class="dropdown-menu w-100">
+            @for (loc of locales; track loc) {
+              <li>
+                <button
+                  class="dropdown-item btn btn-link text-start"
+                  [class.active]="loc.code === currentLocale"
+                  (click)="switchLanguage(loc.code)"
+                  type="button"
+                  >
+                  {{ loc.flag }} {{ loc.label }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="language-selector-collapsed text-center" *ngIf="collapsed">
-      <div class="dropdown dropup">
-        <button class="btn btn-sm btn-link text-white" data-bs-toggle="dropdown">
-          <span *ngFor="let loc of locales">
-            <span *ngIf="loc.code === currentLocale">{{ loc.flag }}</span>
-          </span>
-        </button>
-        <ul class="dropdown-menu">
-          <li *ngFor="let loc of locales">
-            <button
-              class="dropdown-item btn btn-link text-start"
-              (click)="switchLanguage(loc.code)"
-              type="button"
-            >
-              {{ loc.flag }} {{ loc.label }}
-            </button>
-          </li>
-        </ul>
+    }
+    @if (collapsed) {
+      <div class="language-selector-collapsed text-center">
+        <div class="dropdown dropup">
+          <button class="btn btn-sm btn-link text-white" data-bs-toggle="dropdown">
+            @for (loc of locales; track loc) {
+              <span>
+                @if (loc.code === currentLocale) {
+                  <span>{{ loc.flag }}</span>
+                }
+              </span>
+            }
+          </button>
+          <ul class="dropdown-menu">
+            @for (loc of locales; track loc) {
+              <li>
+                <button
+                  class="dropdown-item btn btn-link text-start"
+                  (click)="switchLanguage(loc.code)"
+                  type="button"
+                  >
+                  {{ loc.flag }} {{ loc.label }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
       </div>
-    </div>
+    }
   </div>
 </nav>
