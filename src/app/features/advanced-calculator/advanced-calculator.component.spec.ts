@@ -38,11 +38,11 @@ describe('AdvancedCalculatorComponent', () => {
 
   it('passes all loan details to the PDF', () => {
     const pdf = TestBed.inject(DownloadPdfService);
-    const download = spyOn(pdf, 'downloadPdf').and.resolveTo();
+    const download = vi.spyOn(pdf, 'downloadPdf').mockResolvedValue();
     component.onInputChanged(loan);
 
     component.downloadPdf(component.linearSchedule, 'linear');
 
-    expect(download).toHaveBeenCalledWith(jasmine.objectContaining({ fixedRate: 12, variableRate: 24, fixedMonths: 6 }));
+    expect(download).toHaveBeenCalledWith(expect.objectContaining({ fixedRate: 12, variableRate: 24, fixedMonths: 6 }));
   });
 });

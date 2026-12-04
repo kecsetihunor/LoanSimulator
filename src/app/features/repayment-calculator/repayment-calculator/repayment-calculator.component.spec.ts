@@ -38,7 +38,19 @@ describe('RepaymentCalculatorComponent', () => {
 
   // Snapshot of the results the app produces today for 100,000 over 120 months,
   // 6% fixed (36 months), 8% variable, 0.03% insurance, 20,000 repaid at the start.
-  const snapshot: [Mode, PaymentType, Effect, number, number, number, number, number, number, number, number][] = [
+  const snapshot: [
+    Mode,
+    PaymentType,
+    Effect,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number
+  ][] = [
     // mode, type, effect, months, first payment, total, interest, insurance, saved, base total, reduced months
     ['simple', 'annuity', 'period', 90, 1134.21, 100611.12, 19444.46, 1166.67, 14606.95, 135218.08, 30],
     ['simple', 'annuity', 'amount', 120, 912.16, 108174.46, 26579.68, 1594.78, 7043.62, 135218.08, 0],
@@ -116,15 +128,15 @@ describe('RepaymentCalculatorComponent', () => {
   });
 
   it('passes the rate to the PDF, with variable details only in advanced mode', () => {
-    const download = spyOn(component.downloadPdfService, 'downloadPdf').and.resolveTo();
+    const download = vi.spyOn(component.downloadPdfService, 'downloadPdf').mockResolvedValue();
 
     repay('simple', 'annuity', 'period');
     component.downloadOriginalSchedulePdf();
-    expect(download).toHaveBeenCalledWith(jasmine.objectContaining({ fixedRate: 6, variableRate: null, fixedMonths: null }));
+    expect(download).toHaveBeenCalledWith(expect.objectContaining({ fixedRate: 6, variableRate: null, fixedMonths: null }));
 
     repay('advanced', 'linear', 'period');
     component.downloadAfterRepaymentSchedulePdf();
-    expect(download).toHaveBeenCalledWith(jasmine.objectContaining({
+    expect(download).toHaveBeenCalledWith(expect.objectContaining({
       schedule: component.newSchedule, scheduleType: 'linear', fixedRate: 6, variableRate: 8, fixedMonths: 36
     }));
   });
