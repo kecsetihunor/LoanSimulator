@@ -7,6 +7,8 @@ import { clearCookies } from '@app/testing/clear-cookies';
 import { AboutPage } from './about/about.page';
 import { CalculatorPage } from './calculator/calculator.page';
 import { RepaymentPage } from './repayment/repayment.page';
+import { OffersPage } from './offers/offers.page';
+import { OfferStore } from '@core/loan/offer-store';
 
 // Collapses ordinary whitespace only, so the non-breaking space in amounts stays.
 const text = (el: Element) => el.textContent!.replace(/[ \t\r\n]+/g, ' ').trim();
@@ -170,6 +172,57 @@ describe('RepaymentPage', () => {
     expect(lines).toHaveLength(2);
     expect(el.querySelector('app-balance-chart svg')!.getAttribute('aria-label')).toBe('Soldul rămas: fără rambursare 300 luni, cu rambursare 257 luni.');
     expect(button('Comparație')).toBeUndefined();
+  });
+});
+
+describe('OffersPage', () => {
+  beforeEach(() => clearCookies());
+
+  it('names the cheapest offer for the whole loan and what it saves', async () => {
+    const { el } = await render(OffersPage);
+    const verdict = text(el.querySelector('[data-test="verdict"]')!);
+    expect(verdict).toContain('Cea mai ieftină până la final: Oferta 2. Față de Oferta 1 economisești');
+    expect(el.querySelectorAll('[data-test="details"] tbody tr')).toHaveLength(7);
+    expect([...el.querySelectorAll('[data-test="chart"] p.font-medium')].map(text)).toEqual(['3 ani', '5 ani', '10 ani', 'Tot creditul']);
+  });
+
+  it('can pick another offer when the loan is kept a shorter time', async () => {
+    const { el, settle, button } = await render(OffersPage);
+    button('3 ani').click();
+    await settle();
+    expect(text(el.querySelector('[data-test="verdict"]')!)).toContain('dacă păstrezi creditul 3 ani: Oferta 1.');
+  });
+
+  it('adds and removes offers between two and four', async () => {
+    const { el, settle, button } = await render(OffersPage);
+    const offers = TestBed.inject(OfferStore);
+    button('Adaugă o ofertă').click();
+    await settle();
+    expect(el.querySelectorAll('[data-test^="offer-"]')).toHaveLength(3);
+    // The new, empty offer is left out of the results until it has a rate.
+    expect(text(el.querySelector('[data-test="details"] thead')!)).not.toContain('Oferta 3');
+    offers.update(offers.offers()[2].id, { rate: 4, name: 'Banca X' });
+    await settle();
+    expect(text(el.querySelector('[data-test="verdict"]')!)).toContain('Banca X');
+    button('Adaugă o ofertă').click();
+    await settle();
+    expect(button('Adaugă o ofertă')).toBeUndefined();
+    for (let i = 0; i < 2; i++) {
+      [...el.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Șterge oferta')!.click();
+      await settle();
+    }
+    expect(el.querySelectorAll('[data-test^="offer-"]')).toHaveLength(2);
+    expect([...el.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === 'Șterge oferta')).toBe(false);
+  });
+
+  it('asks for the variable rate when the fixed period is shorter than the loan', async () => {
+    const { el, settle } = await render(OffersPage);
+    const offers = TestBed.inject(OfferStore);
+    offers.update(offers.offers()[1].id, { fixedMonths: 60 });
+    await settle();
+    expect(text(el.querySelector('[data-test="offer-1"]')!)).toContain('Dobânda variabilă');
+    expect(el.querySelector('[data-test="incomplete"]')).not.toBeNull();
+    offers.reset();
   });
 });
 

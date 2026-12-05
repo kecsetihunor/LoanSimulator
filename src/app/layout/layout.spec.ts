@@ -29,7 +29,7 @@ describe('HeaderComponent', () => {
   it('links to every page', async () => {
     const { el } = await setup();
     const nav = el.querySelector('nav')!;
-    expect([...nav.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual(['/calculator', '/repayment', '/about']);
+    expect([...nav.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual(['/calculator', '/repayment', '/offers', '/about']);
     expect(nav.querySelector('[aria-current="page"]')!.textContent!.trim()).toBe('Rambursare anticipată');
   });
 

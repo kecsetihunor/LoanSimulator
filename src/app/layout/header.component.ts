@@ -194,6 +194,7 @@ export class HeaderComponent {
   protected readonly links: NavLink[] = [
     { path: '/calculator', label: $localize`:@@nav.calculator:Calculator` },
     { path: '/repayment', label: $localize`:@@nav.repayment:Rambursare anticipată` },
+    { path: '/offers', label: $localize`:@@nav.offers:Compară oferte` },
     { path: '/about', label: $localize`:@@nav.about:Despre` }
   ];
 
