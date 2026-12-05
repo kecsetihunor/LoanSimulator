@@ -8,6 +8,7 @@ export interface Currency {
 export const CURRENCIES: Currency[] = [
   { code: 'RON', symbol: 'lei' },
   { code: 'EUR', symbol: '€' },
+  { code: 'HUF', symbol: 'Ft' },
   { code: 'USD', symbol: '$' },
   { code: 'GBP', symbol: '£' }
 ];

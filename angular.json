@@ -18,6 +18,10 @@
           "en": {
             "translation": "src/locale/messages.en.xlf",
             "baseHref": "/en/"
+          },
+          "hu": {
+            "translation": "src/locale/messages.hu.xlf",
+            "baseHref": "/hu/"
           }
         }
       },
@@ -28,7 +32,9 @@
             "outputPath": "dist/frontend",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "allowedCommonJsDependencies": ["pdfmake"],
+            "allowedCommonJsDependencies": [
+              "pdfmake"
+            ],
             "polyfills": [
               "@angular/localize/init"
             ],
@@ -69,7 +75,8 @@
             "production": {
               "localize": [
                 "ro",
-                "en"
+                "en",
+                "hu"
               ],
               "baseHref": "/",
               "budgets": [
@@ -102,6 +109,15 @@
               "polyfills": [
                 "@angular/localize/init"
               ]
+            },
+            "hu": {
+              "baseHref": "/hu/",
+              "localize": [
+                "hu"
+              ],
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -120,6 +136,9 @@
             },
             "development": {
               "buildTarget": "frontend:build:development"
+            },
+            "hu": {
+              "buildTarget": "frontend:build:hu"
             }
           },
           "defaultConfiguration": "ro"
@@ -131,7 +150,8 @@
             "format": "xlf",
             "outputPath": "src/locale",
             "targetFiles": [
-              "messages.en.xlf"
+              "messages.en.xlf",
+              "messages.hu.xlf"
             ]
           }
         },
