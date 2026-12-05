@@ -80,6 +80,9 @@
       <trans-unit id="offers.detailsTitle" datatype="html">
         <source>Detalii</source>
       </trans-unit>
+      <trans-unit id="offers.excluded" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> nu apare în comparație. De completat sau corectat: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</source>
+      </trans-unit>
       <trans-unit id="offers.feeError" datatype="html">
         <source>Introdu o sumă de cel puțin 0.</source>
       </trans-unit>
@@ -113,6 +116,9 @@
       <trans-unit id="offers.lowest" datatype="html">
         <source>cel mai mic</source>
       </trans-unit>
+      <trans-unit id="offers.missing" datatype="html">
+        <source>Obligatoriu ca să apară în rezultat.</source>
+      </trans-unit>
       <trans-unit id="offers.monthlyFee" datatype="html">
         <source>Comision lunar</source>
       </trans-unit>
@@ -124,6 +130,9 @@
       </trans-unit>
       <trans-unit id="offers.remove" datatype="html">
         <source>Șterge oferta</source>
+      </trans-unit>
+      <trans-unit id="offers.requiredLegend" datatype="html">
+        <source>câmp obligatoriu</source>
       </trans-unit>
       <trans-unit id="offers.resultTitle" datatype="html">
         <source>Rezultat</source>

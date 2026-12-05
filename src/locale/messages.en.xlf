@@ -106,6 +106,10 @@
         <source>Detalii</source>
         <target>Details</target>
       </trans-unit>
+      <trans-unit id="offers.excluded" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> nu apare în comparație. De completat sau corectat: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</source>
+        <target><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> is not in the comparison. Fill in or correct: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</target>
+      </trans-unit>
       <trans-unit id="offers.feeError" datatype="html">
         <source>Introdu o sumă de cel puțin 0.</source>
         <target>Enter an amount of at least 0.</target>
@@ -150,6 +154,10 @@
         <source>cel mai mic</source>
         <target>the lowest</target>
       </trans-unit>
+      <trans-unit id="offers.missing" datatype="html">
+        <source>Obligatoriu ca să apară în rezultat.</source>
+        <target>Required to appear in the result.</target>
+      </trans-unit>
       <trans-unit id="offers.monthlyFee" datatype="html">
         <source>Comision lunar</source>
         <target>Monthly fee</target>
@@ -165,6 +173,10 @@
       <trans-unit id="offers.remove" datatype="html">
         <source>Șterge oferta</source>
         <target>Remove offer</target>
+      </trans-unit>
+      <trans-unit id="offers.requiredLegend" datatype="html">
+        <source>câmp obligatoriu</source>
+        <target>required field</target>
       </trans-unit>
       <trans-unit id="offers.resultTitle" datatype="html">
         <source>Rezultat</source>

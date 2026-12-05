@@ -71,6 +71,21 @@ describe('NumberFieldComponent', () => {
     expect(host.value()).toBe(141083.16);
   });
 
+  it('marks a required field and says why while it is empty', async () => {
+    const fixture = TestBed.createComponent(NumberFieldComponent);
+    fixture.componentRef.setInput('label', 'Rate');
+    fixture.componentRef.setInput('required', true);
+    fixture.componentRef.setInput('missing', 'Needed');
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('label')!.textContent).toBe('Rate*');
+    expect(el.querySelector('input')!.getAttribute('aria-required')).toBe('true');
+    expect(el.querySelector('.hint')!.textContent).toBe('Needed');
+    fixture.componentRef.setInput('value', 5);
+    await fixture.whenStable();
+    expect(el.querySelector('.hint')).toBeNull();
+  });
+
   it('shows the error instead of the hint when invalid', async () => {
     const { fixture, host, input } = await setup();
     host.invalid.set(true);

@@ -224,10 +224,14 @@ describe('OffersPage', () => {
     await settle();
     expect(text(second())).toContain('Perioada cu dobândă fixă');
     expect(offers.offers()[1].fixedMonths).toBe(36);
+    const excluded = () => el.querySelector('[data-test="excluded"]');
+    expect(text(excluded()!)).toBe('Oferta 2 nu apare în comparație. De completat sau corectat: Dobânda variabilă.');
+    expect(text(second())).toContain('Obligatoriu ca să apară în rezultat.');
     // Incomplete until the variable rate is typed.
     expect(el.querySelector('[data-test="incomplete"]')).not.toBeNull();
     offers.update(offers.offers()[1].id, { variableRate: 7 });
     await settle();
+    expect(excluded()).toBeNull();
     expect(el.querySelector('[data-test="incomplete"]')).toBeNull();
     offers.update(offers.offers()[1].id, { fixedMonths: 400 });
     await settle();
