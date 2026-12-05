@@ -75,6 +75,33 @@ describe('LoanStore', () => {
     expect(store.extraPayments()).toBeNull();
   });
 
+  it('round-trips the loan and the repayment through a shared link', () => {
+    const store = TestBed.inject(LoanStore);
+    store.update({ amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
+    store.updateRepayment({ type: 'linear', amount: 50000, afterMonth: 2, effect: 'payment' });
+    const params = store.linkParams(true);
+    expect(params.toString()).toBe('a=141083.16&n=68&r=4.64&i=0.03&s=2026-03&t=d&x=50000&m=2&e=r');
+
+    store.reset();
+    expect(store.applyLink(params)).toBe(true);
+    expect(store.loan()).toEqual({ ...DEFAULT_LOAN, amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
+    expect(store.repayment()).toEqual({ type: 'linear', amount: 50000, afterMonth: 2, effect: 'payment' });
+  });
+
+  it('leaves the repayment alone for a calculator link and ignores links without a loan', () => {
+    const store = TestBed.inject(LoanStore);
+    store.update({ variable: true, fixedMonths: 60, variableRate: 7 });
+    const params = store.linkParams(false);
+    expect(params.has('x')).toBe(false);
+    store.reset();
+    store.applyLink(params);
+    expect(store.loan()).toMatchObject({ variable: true, fixedMonths: 60, variableRate: 7, insurance: false });
+    expect(store.repayment()).toEqual(DEFAULT_REPAYMENT);
+    expect(store.applyLink(new URLSearchParams('utm_source=x'))).toBe(false);
+    expect(store.applyLink(new URLSearchParams('a=1&n=2&r=3&s=nonsense'))).toBe(true);
+    expect(store.loan().startMonth).toBe(DEFAULT_LOAN.startMonth);
+  });
+
   it('resets both forms', () => {
     const store = create();
     store.update({ amount: 1, variable: true });
@@ -111,7 +138,8 @@ describe('LoanStore', () => {
       cookies.giveConsent();
       cookies.setCookie('loanData', JSON.stringify({ amount: 50000, period: 60, rate: 7, fixedPeriod: 12, variableRate: 8, insuranceRate: 0.05 }), 1);
       expect(create().loan()).toEqual({
-        amount: 50000, months: 60, rate: 7, variable: true, fixedMonths: 12, variableRate: 8, insurance: true, insuranceRate: 0.05
+        amount: 50000, months: 60, rate: 7, variable: true, fixedMonths: 12, variableRate: 8, insurance: true, insuranceRate: 0.05,
+        startMonth: DEFAULT_LOAN.startMonth
       });
     });
 

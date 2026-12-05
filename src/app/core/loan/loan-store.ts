@@ -1,5 +1,6 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { CookieService } from '@core/services/cookie.service';
+import { START_MONTH, nextMonth } from '@app/shared/format/format';
 import { ExtraPayment, LoanTerms, RepaymentEffect, RepaymentType, validateTerms } from './loan-engine';
 
 /** What the visitor typed. Numbers are null while a field is empty or unreadable. */
@@ -12,6 +13,8 @@ export interface LoanForm {
   variableRate: number | null;
   insurance: boolean;
   insuranceRate: number | null;
+  /** Month of the first payment, "2027-01"; only used to show dates. */
+  startMonth: string;
 }
 
 export interface RepaymentForm {
@@ -30,7 +33,8 @@ export const DEFAULT_LOAN: LoanForm = {
   fixedMonths: 36,
   variableRate: 6.5,
   insurance: false,
-  insuranceRate: 0.03
+  insuranceRate: 0.03,
+  startMonth: nextMonth()
 };
 
 export const DEFAULT_REPAYMENT: RepaymentForm = {
@@ -112,6 +116,52 @@ export class LoanStore {
     this.repayment.update(current => ({ ...current, ...changes }));
   }
 
+  /** The loan (and, for the repayment page, the repayment) as query parameters for a shareable link. */
+  linkParams(withRepayment: boolean): URLSearchParams {
+    const f = this.loan();
+    const params = new URLSearchParams();
+    const set = (key: string, value: number | string | null) => { if (value !== null) params.set(key, String(value)); };
+    set('a', f.amount);
+    set('n', f.months);
+    set('r', f.rate);
+    if (f.variable) { set('f', f.fixedMonths); set('v', f.variableRate); }
+    if (f.insurance) set('i', f.insuranceRate);
+    set('s', f.startMonth);
+    if (withRepayment) {
+      const r = this.repayment();
+      params.set('t', r.type === 'annuity' ? 'e' : 'd');
+      set('x', r.amount);
+      set('m', r.afterMonth);
+      params.set('e', r.effect === 'period' ? 'p' : 'r');
+    }
+    return params;
+  }
+
+  /** Fills the forms from a shared link; returns whether it held a loan. */
+  applyLink(params: URLSearchParams): boolean {
+    const num = (key: string) => {
+      const value = params.get(key);
+      return value !== null && value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+    };
+    if (num('a') === null || num('n') === null || num('r') === null) return false;
+    this.loan.set({
+      amount: num('a'), months: num('n'), rate: num('r'),
+      variable: num('f') !== null && num('v') !== null,
+      fixedMonths: num('f') ?? DEFAULT_LOAN.fixedMonths, variableRate: num('v') ?? DEFAULT_LOAN.variableRate,
+      insurance: num('i') !== null, insuranceRate: num('i') ?? DEFAULT_LOAN.insuranceRate,
+      startMonth: month(params.get('s'))
+    });
+    if (params.has('x')) {
+      this.repayment.set({
+        type: params.get('t') === 'd' ? 'linear' : 'annuity',
+        amount: num('x'),
+        afterMonth: num('m') ?? DEFAULT_REPAYMENT.afterMonth,
+        effect: params.get('e') === 'r' ? 'payment' : 'period'
+      });
+    }
+    return true;
+  }
+
   reset(): void {
     this.loan.set({ ...DEFAULT_LOAN });
     this.repayment.set({ ...DEFAULT_REPAYMENT });
@@ -128,7 +178,8 @@ export class LoanStore {
           amount: num(saved.amount), months: num(saved.months), rate: num(saved.rate),
           variable: saved.variable === true, fixedMonths: num(saved.fixedMonths) ?? DEFAULT_LOAN.fixedMonths,
           variableRate: num(saved.variableRate) ?? DEFAULT_LOAN.variableRate,
-          insurance: saved.insurance === true, insuranceRate: num(saved.insuranceRate) ?? DEFAULT_LOAN.insuranceRate
+          insurance: saved.insurance === true, insuranceRate: num(saved.insuranceRate) ?? DEFAULT_LOAN.insuranceRate,
+          startMonth: month(saved.startMonth)
         };
       }
       // Cookie written by the previous version of the app.
@@ -138,10 +189,15 @@ export class LoanStore {
         fixedMonths: num(saved.fixedPeriod) ?? DEFAULT_LOAN.fixedMonths,
         variableRate: num(saved.variableRate) ?? DEFAULT_LOAN.variableRate,
         insurance: num(saved.insuranceRate) !== null,
-        insuranceRate: num(saved.insuranceRate) ?? DEFAULT_LOAN.insuranceRate
+        insuranceRate: num(saved.insuranceRate) ?? DEFAULT_LOAN.insuranceRate,
+        startMonth: DEFAULT_LOAN.startMonth
       };
     } catch {
       return { ...DEFAULT_LOAN };
     }
   }
+}
+
+function month(value: unknown): string {
+  return typeof value === 'string' && START_MONTH.test(value) ? value : DEFAULT_LOAN.startMonth;
 }

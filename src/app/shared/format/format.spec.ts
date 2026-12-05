@@ -1,6 +1,6 @@
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { DurationPipe, MoneyPipe, NumPipe, PercentPipe, formatDuration, formatMonths, formatYears, parseNumber } from './format';
+import { DurationPipe, MoneyPipe, NumPipe, PercentPipe, formatDuration, formatLoanYear, formatMonths, formatPaymentMonth, formatYears, nextMonth, parseNumber } from './format';
 
 describe('parseNumber', () => {
   it.each([
@@ -36,6 +36,24 @@ describe('parseNumber with a locale', () => {
     ['5.500', 'en-US', 5.5]
   ])('reads %s in %s as %s', (text, locale, expected) => {
     expect(parseNumber(text, locale)).toBe(expected);
+  });
+});
+
+describe('payment dates', () => {
+  it('counts from the first payment', () => {
+    expect(formatPaymentMonth('2027-01', 1, 'ro')).toBe('ian. 2027');
+    expect(formatPaymentMonth('2027-01', 12, 'ro', 'long')).toBe('decembrie 2027');
+    expect(formatPaymentMonth('2026-11', 3, 'en-US')).toBe('Jan 2027');
+  });
+
+  it('names the calendar years of a loan year', () => {
+    expect(formatLoanYear('2027-01', 1)).toBe('2027');
+    expect(formatLoanYear('2026-07', 2)).toBe('2027–2028');
+  });
+
+  it('starts next month by default', () => {
+    expect(nextMonth(new Date(2026, 11, 5))).toBe('2027-01');
+    expect(nextMonth(new Date(2026, 4, 31))).toBe('2026-06');
   });
 });
 

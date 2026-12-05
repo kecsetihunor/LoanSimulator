@@ -126,6 +126,18 @@
         <source>Resetează</source>
         <target>Reset</target>
       </trans-unit>
+      <trans-unit id="form.start" datatype="html">
+        <source>Prima rată</source>
+        <target>First payment</target>
+      </trans-unit>
+      <trans-unit id="form.startMonth" datatype="html">
+        <source>Luna primei rate</source>
+        <target>Month of the first payment</target>
+      </trans-unit>
+      <trans-unit id="form.startYear" datatype="html">
+        <source>Anul primei rate</source>
+        <target>Year of the first payment</target>
+      </trans-unit>
       <trans-unit id="form.title" datatype="html">
         <source>Detalii credit</source>
         <target>Loan details</target>
@@ -197,6 +209,10 @@
       <trans-unit id="form.insuranceRate" datatype="html">
         <source>Asigurare lunară</source>
         <target>Monthly insurance</target>
+      </trans-unit>
+      <trans-unit id="form.lastPayment" datatype="html">
+        <source>Ultima rată: <x id="INTERPOLATION" equiv-text="{{ last }}"/></source>
+        <target>Last payment: <x id="INTERPOLATION" equiv-text="{{ last }}"/></target>
       </trans-unit>
       <trans-unit id="form.months" datatype="html">
         <source>Perioada</source>
@@ -286,6 +302,10 @@
         <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
         <target><x id="YEARS" equiv-text="y"/> and <x id="MONTHS" equiv-text="m"/></target>
       </trans-unit>
+      <trans-unit id="schedule.lastPayment" datatype="html">
+        <source>ultima rată în <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></source>
+        <target>last payment in <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></target>
+      </trans-unit>
       <trans-unit id="schedule.month" datatype="html">
         <source>Luna</source>
         <target>Month</target>
@@ -337,6 +357,10 @@
       <trans-unit id="schedule.currency" datatype="html">
         <source>Sume în <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></source>
         <target>Amounts in <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></target>
+      </trans-unit>
+      <trans-unit id="schedule.date" datatype="html">
+        <source>Data</source>
+        <target>Date</target>
       </trans-unit>
       <trans-unit id="schedule.extra" datatype="html">
         <source>Rambursare</source>
@@ -478,6 +502,18 @@
         <source>Anul</source>
         <target>Year</target>
       </trans-unit>
+      <trans-unit id="share.copied" datatype="html">
+        <source>Link copiat</source>
+        <target>Link copied</target>
+      </trans-unit>
+      <trans-unit id="share.copy" datatype="html">
+        <source>Copiază linkul</source>
+        <target>Copy link</target>
+      </trans-unit>
+      <trans-unit id="share.manual" datatype="html">
+        <source>Copiază linkul de aici:</source>
+        <target>Copy the link from here:</target>
+      </trans-unit>
       <trans-unit id="summary.apr" datatype="html">
         <source>DAE estimată</source>
         <target>Estimated APR</target>
@@ -542,6 +578,10 @@
         <source>Cu rambursare</source>
         <target>With repayment</target>
       </trans-unit>
+      <trans-unit id="repayment.afterDate" datatype="html">
+        <source>După rata din <x id="DATE" equiv-text="date"/>. 0 înseamnă înainte de prima rată.</source>
+        <target>After the payment of <x id="DATE" equiv-text="date"/>. 0 means before the first payment.</target>
+      </trans-unit>
       <trans-unit id="repayment.afterMonth" datatype="html">
         <source>După luna</source>
         <target>After month</target>
@@ -561,6 +601,10 @@
       <trans-unit id="repayment.before" datatype="html">
         <source>Fără rambursare</source>
         <target>Without repayment</target>
+      </trans-unit>
+      <trans-unit id="repayment.beforeFirst" datatype="html">
+        <source>Înainte de prima rată (<x id="DATE" equiv-text="date"/>).</source>
+        <target>Before the first payment (<x id="DATE" equiv-text="date"/>).</target>
       </trans-unit>
       <trans-unit id="repayment.chartDescription" datatype="html">
         <source>Cât mai datorezi, lună de lună, fără și cu rambursare.</source>

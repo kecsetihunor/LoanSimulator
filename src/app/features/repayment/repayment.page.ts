@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
 import { LucideFileDown, LucidePiggyBank } from '@lucide/angular';
 import { RepaymentEffect, RepaymentType, compareRepayment } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
-import { DurationPipe, MoneyPipe, PercentPipe } from '@app/shared/format/format';
+import { DurationPipe, MoneyPipe, PercentPipe, formatPaymentMonth } from '@app/shared/format/format';
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
@@ -12,6 +12,7 @@ import { BalanceChartComponent } from '@app/shared/ui/balance-chart.component';
 import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
 import { LoanFormComponent } from '../calculator/loan-form.component';
+import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
 
 type Which = 'before' | 'after';
 
@@ -20,12 +21,14 @@ type Which = 'before' | 'after';
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
-    EmptyStateComponent, BalanceChartComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
+    EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
   template: `
     <app-page-header
       i18n-title="@@repayment.title" title="Rambursare anticipată"
       i18n-description="@@repayment.description"
-      description="Află cât economisești dacă plătești o parte din credit mai devreme și ce alegi: o perioadă mai scurtă sau o rată mai mică." />
+      description="Află cât economisești dacă plătești o parte din credit mai devreme și ce alegi: o perioadă mai scurtă sau o rată mai mică.">
+      <app-share-button [withRepayment]="true" />
+    </app-page-header>
 
     <!-- Order: the loan, then the repayment, then the result. Desktop: both forms on the left, the result on the right. -->
     <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
@@ -55,7 +58,7 @@ type Which = 'before' | 'after';
               [integer]="true"
               [invalid]="afterMonthInvalid()"
               i18n-error="@@repayment.afterMonthError" error="Alege o lună din perioada creditului."
-              i18n-hint="@@repayment.afterMonthHint" hint="0 înseamnă înainte de prima rată; 12 înseamnă după un an."
+              [hint]="afterMonthHint()"
               placeholder="12" />
             <div class="grid gap-2">
               <span class="label" i18n="@@repayment.effect">Ce vrei să reduci</span>
@@ -163,7 +166,7 @@ type Which = 'before' | 'after';
                 </div>
               </div>
               <div class="card-content">
-                <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" />
+                <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" [start]="store.loan().startMonth" />
               </div>
             </section>
           }
@@ -179,6 +182,7 @@ export class RepaymentPage {
   protected readonly store = inject(LoanStore);
   protected readonly currency = inject(CurrencyService);
   private readonly pdf = inject(DownloadPdfService);
+  private readonly locale = inject(LOCALE_ID);
   protected readonly repayment = this.store.repayment;
   protected readonly which = signal<Which>('after');
 
@@ -199,6 +203,19 @@ export class RepaymentPage {
 
   protected readonly insurance = computed(() => this.store.terms()?.insuranceRate != null);
 
+  /** The chosen month as a date once it is valid, otherwise how the number works. */
+  protected readonly afterMonthHint = computed(() => {
+    const month = this.repayment().afterMonth;
+    const start = this.store.loan().startMonth;
+    if (month === null || this.afterMonthInvalid()) {
+      return $localize`:@@repayment.afterMonthHint:0 înseamnă înainte de prima rată; 12 înseamnă după un an.`;
+    }
+    const date = formatPaymentMonth(start, Math.max(month, 1), this.locale, 'long');
+    return month === 0
+      ? $localize`:@@repayment.beforeFirst:Înainte de prima rată (${date}:DATE:).`
+      : $localize`:@@repayment.afterDate:După rata din ${date}:DATE:. 0 înseamnă înainte de prima rată.`;
+  });
+
   protected readonly afterMonthInvalid = computed(() => {
     const month = this.repayment().afterMonth;
     const months = this.store.loan().months;
@@ -217,7 +234,8 @@ export class RepaymentPage {
     this.pdf.download({
       terms: this.store.terms()!,
       type: this.repayment().type,
-      schedule: which === 'after' ? result.after : result.before
+      schedule: which === 'after' ? result.after : result.before,
+      start: this.store.loan().startMonth
     });
   }
 }

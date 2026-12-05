@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from '@angular/core';
 import { LucideRotateCcw } from '@lucide/angular';
 import { LoanField, LoanForm, LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
-import { DurationPipe } from '@app/shared/format/format';
+import { DurationPipe, formatPaymentMonth } from '@app/shared/format/format';
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
 import { SwitchComponent } from '@app/shared/ui/switch.component';
 
@@ -47,6 +47,27 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
                  i18n-aria-label="@@form.monthsSlider" aria-label="Perioada în luni"
                  [value]="loan().months ?? 12"
                  (input)="set('months', +$any($event.target).value)" />
+        </div>
+
+        <div class="grid gap-2">
+          <span class="label" i18n="@@form.start">Prima rată</span>
+          <div class="grid grid-cols-[minmax(0,1fr)_7rem] gap-2">
+            <select class="input" i18n-aria-label="@@form.startMonth" aria-label="Luna primei rate"
+                    [value]="startParts().month" (change)="setStart(+$any($event.target).value, startParts().year)">
+              @for (name of monthNames; track $index) {
+                <option [value]="$index + 1" [selected]="$index + 1 === startParts().month">{{ name }}</option>
+              }
+            </select>
+            <select class="input num" i18n-aria-label="@@form.startYear" aria-label="Anul primei rate"
+                    [value]="startParts().year" (change)="setStart(startParts().month, +$any($event.target).value)">
+              @for (year of years(); track year) {
+                <option [value]="year" [selected]="year === startParts().year">{{ year }}</option>
+              }
+            </select>
+          </div>
+          @if (lastPayment(); as last) {
+            <p class="hint" i18n="@@form.lastPayment">Ultima rată: {{ last }}</p>
+          }
         </div>
 
         <app-number-field
@@ -113,6 +134,33 @@ export class LoanFormComponent {
   protected readonly loan = this.store.loan;
   private readonly invalidFields = this.store.invalid;
   private readonly locale = inject(LOCALE_ID);
+
+  /** Month names in the page's language, January first. */
+  protected readonly monthNames = Array.from({ length: 12 }, (_, i) =>
+    new Intl.DateTimeFormat(this.locale, { month: 'long' }).format(new Date(2000, i, 1)));
+
+  protected readonly startParts = computed(() => {
+    const [year, month] = this.loan().startMonth.split('-').map(Number);
+    return { year, month };
+  });
+
+  /** Thirty years back (for loans already running) to five ahead. */
+  protected readonly years = computed(() => {
+    const now = new Date().getFullYear();
+    const chosen = this.startParts().year;
+    const from = Math.min(now - 30, chosen);
+    const to = Math.max(now + 5, chosen);
+    return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  });
+
+  protected readonly lastPayment = computed(() => {
+    const months = this.loan().months;
+    return months && months > 0 && months <= 480 ? formatPaymentMonth(this.loan().startMonth, months, this.locale, 'long') : null;
+  });
+
+  protected setStart(month: number, year: number): void {
+    this.store.update({ startMonth: `${year}-${String(month).padStart(2, '0')}` });
+  }
 
   protected readonly rateLabel = $localize`:@@form.rate:Dobânda`;
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;

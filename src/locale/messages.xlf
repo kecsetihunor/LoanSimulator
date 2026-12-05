@@ -95,6 +95,15 @@
       <trans-unit id="form.reset" datatype="html">
         <source>Resetează</source>
       </trans-unit>
+      <trans-unit id="form.start" datatype="html">
+        <source>Prima rată</source>
+      </trans-unit>
+      <trans-unit id="form.startMonth" datatype="html">
+        <source>Luna primei rate</source>
+      </trans-unit>
+      <trans-unit id="form.startYear" datatype="html">
+        <source>Anul primei rate</source>
+      </trans-unit>
       <trans-unit id="form.title" datatype="html">
         <source>Detalii credit</source>
       </trans-unit>
@@ -148,6 +157,9 @@
       </trans-unit>
       <trans-unit id="form.insuranceRate" datatype="html">
         <source>Asigurare lunară</source>
+      </trans-unit>
+      <trans-unit id="form.lastPayment" datatype="html">
+        <source>Ultima rată: <x id="INTERPOLATION" equiv-text="{{ last }}"/></source>
       </trans-unit>
       <trans-unit id="form.months" datatype="html">
         <source>Perioada</source>
@@ -215,6 +227,9 @@
       <trans-unit id="unit.yearsAndMonths" datatype="html">
         <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
       </trans-unit>
+      <trans-unit id="schedule.lastPayment" datatype="html">
+        <source>ultima rată în <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></source>
+      </trans-unit>
       <trans-unit id="schedule.month" datatype="html">
         <source>Luna</source>
       </trans-unit>
@@ -253,6 +268,9 @@
       </trans-unit>
       <trans-unit id="schedule.currency" datatype="html">
         <source>Sume în <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></source>
+      </trans-unit>
+      <trans-unit id="schedule.date" datatype="html">
+        <source>Data</source>
       </trans-unit>
       <trans-unit id="schedule.extra" datatype="html">
         <source>Rambursare</source>
@@ -359,6 +377,15 @@
       <trans-unit id="schedule.year" datatype="html">
         <source>Anul</source>
       </trans-unit>
+      <trans-unit id="share.copied" datatype="html">
+        <source>Link copiat</source>
+      </trans-unit>
+      <trans-unit id="share.copy" datatype="html">
+        <source>Copiază linkul</source>
+      </trans-unit>
+      <trans-unit id="share.manual" datatype="html">
+        <source>Copiază linkul de aici:</source>
+      </trans-unit>
       <trans-unit id="summary.apr" datatype="html">
         <source>DAE estimată</source>
       </trans-unit>
@@ -407,6 +434,9 @@
       <trans-unit id="repayment.after" datatype="html">
         <source>Cu rambursare</source>
       </trans-unit>
+      <trans-unit id="repayment.afterDate" datatype="html">
+        <source>După rata din <x id="DATE" equiv-text="date"/>. 0 înseamnă înainte de prima rată.</source>
+      </trans-unit>
       <trans-unit id="repayment.afterMonth" datatype="html">
         <source>După luna</source>
       </trans-unit>
@@ -421,6 +451,9 @@
       </trans-unit>
       <trans-unit id="repayment.before" datatype="html">
         <source>Fără rambursare</source>
+      </trans-unit>
+      <trans-unit id="repayment.beforeFirst" datatype="html">
+        <source>Înainte de prima rată (<x id="DATE" equiv-text="date"/>).</source>
       </trans-unit>
       <trans-unit id="repayment.chartDescription" datatype="html">
         <source>Cât mai datorezi, lună de lună, fără și cu rambursare.</source>
