@@ -19,7 +19,7 @@ async function render<T>(page: new (...args: any[]) => T) {
   const el: HTMLElement = fixture.nativeElement;
   const store = TestBed.inject(LoanStore);
   const settle = () => fixture.whenStable();
-  const button = (label: string) => [...el.querySelectorAll('button')].find(b => text(b) === label)!;
+  const button = (label: string) => [...el.querySelectorAll('button')].find(b => (b.getAttribute('aria-label') ?? text(b)) === label)!;
   return { fixture, el, store, settle, button, download };
 }
 
@@ -47,6 +47,16 @@ describe('CalculatorPage', () => {
     button('Rate descrescătoare').click();
     await settle();
     expect(firstRow()).toContain('1.979,17');
+  });
+
+  it('compares both schedules in one table, without the PDF button', async () => {
+    const { el, settle, button } = await render(CalculatorPage);
+    button('Comparație').click();
+    await settle();
+    expect(el.querySelector('app-compare-table')).not.toBeNull();
+    expect(el.querySelector('app-schedule-table')).toBeNull();
+    expect(button('PDF')).toBeUndefined();
+    expect(text(el.querySelector('app-compare-table tbody tr')!)).toContain('+443,95');
   });
 
   it('updates the results when the form changes', async () => {

@@ -2,6 +2,24 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="ro" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="compare.annuity" datatype="html">
+        <source>Egale</source>
+      </trans-unit>
+      <trans-unit id="compare.breakEven" datatype="html">
+        <source>Ratele descrescătoare sunt mai mari la început. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât cu rate egale; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="compare.cumulative" datatype="html">
+        <source>Diferență cumulată</source>
+      </trans-unit>
+      <trans-unit id="compare.cumulativeHelp" datatype="html">
+        <source>Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.</source>
+      </trans-unit>
+      <trans-unit id="compare.difference" datatype="html">
+        <source>Diferență</source>
+      </trans-unit>
+      <trans-unit id="compare.linear" datatype="html">
+        <source>Descrescătoare</source>
+      </trans-unit>
       <trans-unit id="cookies.accept" datatype="html">
         <source>Accept</source>
       </trans-unit>
@@ -256,6 +274,9 @@
       </trans-unit>
       <trans-unit id="calculator.cheaper" datatype="html">
         <source>Mai ieftin</source>
+      </trans-unit>
+      <trans-unit id="calculator.compare" datatype="html">
+        <source>Comparație</source>
       </trans-unit>
       <trans-unit id="calculator.description" datatype="html">
         <source>Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.</source>
