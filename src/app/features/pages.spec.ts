@@ -137,27 +137,12 @@ describe('RepaymentPage', () => {
     expect(titles.indexOf('Detalii credit')).toBeLessThan(titles.indexOf('Rambursarea'));
   });
 
-  it('compares the schedules without and with the repayment', async () => {
-    const { el, settle, button } = await render(RepaymentPage);
-    button('Comparație').click();
-    await settle();
-    expect(button('PDF')).toBeUndefined();
-    const table = el.querySelector('app-compare-table')!;
-    expect([...table.querySelectorAll('thead th')].map(text)).toContain('Rambursare');
-    const note = text(table.querySelector('[data-test="break-even"]')!);
-    expect(note).toContain('Rambursarea înseamnă o plată în plus acum');
-    expect(note).toMatch(/la final economisești 47.540,55.lei/);
-  });
-
-  it('shows a repayment made before the first payment as month 0', async () => {
-    const { el, store, settle, button } = await render(RepaymentPage);
-    store.updateRepayment({ afterMonth: 0, amount: 10000 });
-    button('Comparație').click();
-    await settle();
-    const first = [...el.querySelectorAll('app-compare-table tbody tr')][0].querySelectorAll('td');
-    expect(text(first[0])).toBe('0');
-    expect(text(first[3])).toBe('10.000,00');
-    expect(text(first[4])).toBe('+10.000,00');
+  it('draws the balance without and with the repayment', async () => {
+    const { el, button } = await render(RepaymentPage);
+    const lines = el.querySelectorAll('app-balance-chart polyline');
+    expect(lines).toHaveLength(2);
+    expect(el.querySelector('app-balance-chart svg')!.getAttribute('aria-label')).toBe('Soldul rămas: fără rambursare 300 luni, cu rambursare 257 luni.');
+    expect(button('Comparație')).toBeUndefined();
   });
 });
 

@@ -8,29 +8,17 @@
       <trans-unit id="compare.breakEven" datatype="html">
         <source>Ratele descrescătoare sunt mai mari la început. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât cu rate egale; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
       </trans-unit>
-      <trans-unit id="compare.breakEvenRepayment" datatype="html">
-        <source>Rambursarea înseamnă o plată în plus acum. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât fără ea; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
-      </trans-unit>
       <trans-unit id="compare.cumulative" datatype="html">
         <source>Diferență cumulată</source>
       </trans-unit>
       <trans-unit id="compare.cumulativeHelp" datatype="html">
         <source>Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.</source>
       </trans-unit>
-      <trans-unit id="compare.cumulativeHelpRepayment" datatype="html">
-        <source>Cât ai plătit în plus (+) sau în minus (−) cu rambursarea, de la început până la acest rând.</source>
-      </trans-unit>
       <trans-unit id="compare.difference" datatype="html">
         <source>Diferență</source>
       </trans-unit>
       <trans-unit id="compare.linear" datatype="html">
         <source>Descrescătoare</source>
-      </trans-unit>
-      <trans-unit id="compare.with" datatype="html">
-        <source>Cu</source>
-      </trans-unit>
-      <trans-unit id="compare.without" datatype="html">
-        <source>Fără</source>
       </trans-unit>
       <trans-unit id="cookies.accept" datatype="html">
         <source>Accept</source>
@@ -320,6 +308,12 @@
       <trans-unit id="calculator.title" datatype="html">
         <source>Calculator de credit</source>
       </trans-unit>
+      <trans-unit id="chart.balanceLabel" datatype="html">
+        <source>Soldul rămas: fără rambursare <x id="before" equiv-text="this.before().rows.length"/> luni, cu rambursare <x id="after" equiv-text="this.after().rows.length"/> luni.</source>
+      </trans-unit>
+      <trans-unit id="chart.years" datatype="html">
+        <source>ani</source>
+      </trans-unit>
       <trans-unit id="about.themeText" datatype="html">
         <source>Urmează automat setarea sistemului sau alege tu tema.</source>
       </trans-unit>
@@ -424,6 +418,12 @@
       </trans-unit>
       <trans-unit id="repayment.before" datatype="html">
         <source>Fără rambursare</source>
+      </trans-unit>
+      <trans-unit id="repayment.chartDescription" datatype="html">
+        <source>Cât mai datorezi, lună de lună, fără și cu rambursare.</source>
+      </trans-unit>
+      <trans-unit id="repayment.chartTitle" datatype="html">
+        <source>Cum scade datoria</source>
       </trans-unit>
       <trans-unit id="repayment.compare" datatype="html">
         <source>Înainte și după</source>

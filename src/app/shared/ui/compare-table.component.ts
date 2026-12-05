@@ -1,34 +1,27 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { Schedule } from '@core/loan/loan-engine';
+import { ScheduleRow } from '@core/loan/loan-engine';
 import { CurrencyService } from '@core/services/currency.service';
 import { MoneyPipe, NumPipe } from '../format/format';
 import { SegmentedComponent, SegmentOption } from './segmented.component';
 
 export interface CompareRow {
-  /** Month (0 = before the first payment) or year. */
   label: number;
-  /** Regular payments of the two schedules. */
-  first: number;
-  second: number;
-  /** Early repayment in the second schedule. */
-  extra: number;
-  /** Second minus first, early repayments included: positive while the second schedule costs more. */
+  annuity: number;
+  linear: number;
+  /** Decreasing minus equal payment: positive while decreasing payments cost more. */
   difference: number;
   /** Running total of `difference` up to and including this row. */
   cumulative: number;
   /** Insurance included in each payment (0 without insurance). */
-  firstInsurance: number;
-  secondInsurance: number;
-  firstBalance: number;
-  secondBalance: number;
+  annuityInsurance: number;
+  linearInsurance: number;
+  annuityBalance: number;
+  linearBalance: number;
 }
-
-/** What is compared, which picks the explanations: equal vs decreasing payments, or without vs with an early repayment. */
-export type CompareKind = 'type' | 'repayment';
 
 type View = 'months' | 'years';
 
-/** Two schedules in one table, row by row, so they can be compared without switching. */
+/** Equal and decreasing payments in one table, row by row, so they can be compared without switching. */
 @Component({
   selector: 'app-compare-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,11 +39,7 @@ type View = 'months' | 'years';
 
     @if (breakEven(); as month) {
       <p class="mb-3 rounded-lg border bg-muted/50 px-3 py-2 text-sm" data-test="break-even">
-        @if (kind() === 'type') {
-          <ng-container i18n="@@compare.breakEven">Ratele descrescătoare sunt mai mari la început. Din luna {{ month }}, ai plătit în total mai puțin decât cu rate egale; la final economisești {{ saving() | money: currency.selected() }}.</ng-container>
-        } @else {
-          <ng-container i18n="@@compare.breakEvenRepayment">Rambursarea înseamnă o plată în plus acum. Din luna {{ month }}, ai plătit în total mai puțin decât fără ea; la final economisești {{ saving() | money: currency.selected() }}.</ng-container>
-        }
+        <ng-container i18n="@@compare.breakEven">Ratele descrescătoare sunt mai mari la început. Din luna {{ month }}, ai plătit în total mai puțin decât cu rate egale; la final economisești {{ saving() | money: currency.selected() }}.</ng-container>
       </p>
     }
 
@@ -59,45 +48,40 @@ type View = 'months' | 'years';
         <thead class="bg-muted/60 [&_th]:h-10 [&_th]:px-3 [&_th]:font-medium [&_th]:whitespace-nowrap [&_th]:text-muted-foreground">
           <tr class="border-b">
             <th class="sticky left-0 bg-muted text-left" rowspan="2">{{ view() === 'months' ? monthLabel : yearLabel }}</th>
-            <th class="text-center" colspan="2" i18n="@@schedule.payment">Rată</th>
-            @if (hasExtra()) {
-              <th class="text-right" rowspan="2" i18n="@@schedule.extra">Rambursare</th>
-            }
-            <th class="text-right" rowspan="2" i18n="@@compare.difference">Diferență</th>
-            <th class="text-right" rowspan="2" [title]="cumulativeHelp()" i18n="@@compare.cumulative">Diferență cumulată</th>
+            <th class="text-center" colspan="3" i18n="@@schedule.payment">Rată</th>
+            <th class="text-right" rowspan="2" i18n="@@compare.cumulative" i18n-title="@@compare.cumulativeHelp"
+                title="Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.">Diferență cumulată</th>
             @if (hasInsurance()) {
               <th class="text-center" colspan="2" i18n="@@schedule.insurance">Asigurare</th>
             }
             <th class="text-center" colspan="2" i18n="@@schedule.balance">Sold rămas</th>
           </tr>
           <tr class="border-b">
-            <th class="text-right">{{ firstLabel() }}</th>
-            <th class="text-right">{{ secondLabel() }}</th>
+            <th class="text-right" i18n="@@compare.annuity">Egale</th>
+            <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
+            <th class="text-right" i18n="@@compare.difference">Diferență</th>
             @if (hasInsurance()) {
-              <th class="text-right">{{ firstLabel() }}</th>
-              <th class="text-right">{{ secondLabel() }}</th>
+              <th class="text-right" i18n="@@compare.annuity">Egale</th>
+              <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
             }
-            <th class="text-right">{{ firstLabel() }}</th>
-            <th class="text-right">{{ secondLabel() }}</th>
+            <th class="text-right" i18n="@@compare.annuity">Egale</th>
+            <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
           </tr>
         </thead>
         <tbody class="[&_td]:px-3 [&_td]:py-2 [&_td]:whitespace-nowrap">
           @for (row of visible(); track row.label) {
             <tr class="border-b transition-colors last:border-0 hover:bg-muted/50">
               <td class="num sticky left-0 bg-card">{{ row.label }}</td>
-              <td class="num text-right">{{ row.first | num }}</td>
-              <td class="num text-right">{{ row.second | num }}</td>
-              @if (hasExtra()) {
-                <td class="num text-right">{{ row.extra > 0.005 ? (row.extra | num) : '' }}</td>
-              }
+              <td class="num text-right">{{ row.annuity | num }}</td>
+              <td class="num text-right">{{ row.linear | num }}</td>
               <td class="num text-right" [class]="tone(row.difference)">{{ signed(row.difference) }}</td>
               <td class="num text-right font-medium" [class]="tone(row.cumulative)">{{ signed(row.cumulative) }}</td>
               @if (hasInsurance()) {
-                <td class="num text-right">{{ row.firstInsurance | num }}</td>
-                <td class="num text-right">{{ row.secondInsurance | num }}</td>
+                <td class="num text-right">{{ row.annuityInsurance | num }}</td>
+                <td class="num text-right">{{ row.linearInsurance | num }}</td>
               }
-              <td class="num text-right text-muted-foreground">{{ row.firstBalance | num }}</td>
-              <td class="num text-right text-muted-foreground">{{ row.secondBalance | num }}</td>
+              <td class="num text-right text-muted-foreground">{{ row.annuityBalance | num }}</td>
+              <td class="num text-right text-muted-foreground">{{ row.linearBalance | num }}</td>
             </tr>
           }
         </tbody>
@@ -121,19 +105,11 @@ export class CompareTableComponent {
   protected readonly currency = inject(CurrencyService);
   private readonly num = new NumPipe();
 
-  readonly first = input.required<Schedule>();
-  readonly second = input.required<Schedule>();
-  /** Column labels of the two schedules, e.g. "Egale" and "Descrescătoare". */
-  readonly firstLabel = input.required<string>();
-  readonly secondLabel = input.required<string>();
-  readonly kind = input<CompareKind>('type');
+  readonly annuity = input.required<ScheduleRow[]>();
+  readonly linear = input.required<ScheduleRow[]>();
 
   protected readonly preview = 12;
-  protected readonly hasInsurance = computed(() => [...this.first().rows, ...this.second().rows].some(r => r.insurance !== null));
-  protected readonly hasExtra = computed(() => this.monthly().some(r => r.extra > 0.005));
-  protected readonly cumulativeHelp = computed(() => this.kind() === 'type'
-    ? $localize`:@@compare.cumulativeHelp:Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.`
-    : $localize`:@@compare.cumulativeHelpRepayment:Cât ai plătit în plus (+) sau în minus (−) cu rambursarea, de la început până la acest rând.`);
+  protected readonly hasInsurance = computed(() => [...this.annuity(), ...this.linear()].some(r => r.insurance !== null));
   protected readonly view = signal<View>('months');
   protected readonly expanded = signal(false);
   protected readonly monthLabel = $localize`:@@schedule.month:Luna`;
@@ -143,34 +119,20 @@ export class CompareTableComponent {
     { value: 'years', label: $localize`:@@schedule.byYear:Anual` }
   ];
 
-  /** One row per month, with the running difference; month 0 holds an early repayment made before the first payment. */
+  /** One row per month, with the running difference. */
   readonly monthly = computed<CompareRow[]>(() => {
-    const a = this.first().rows;
-    const b = this.second().rows;
+    const a = this.annuity();
+    const l = this.linear();
     const rows: CompareRow[] = [];
-    // A repayment before the first payment is only in the totals, not in any row.
-    const upfront = (s: Schedule) => s.totals.extra - s.rows.reduce((sum, r) => sum + r.extra, 0);
-    const firstUpfront = upfront(this.first());
-    const secondUpfront = upfront(this.second());
     let cumulative = 0;
-    if (a.length && Math.abs(secondUpfront - firstUpfront) > 0.005) {
-      const amount = a[0].remainingBalance + a[0].principal + a[0].extra + firstUpfront;
-      cumulative = secondUpfront - firstUpfront;
+    for (let i = 0; i < Math.max(a.length, l.length); i++) {
+      const annuity = a[i]?.payment ?? 0;
+      const linear = l[i]?.payment ?? 0;
+      cumulative += linear - annuity;
       rows.push({
-        label: 0, first: 0, second: 0, extra: secondUpfront, difference: cumulative, cumulative,
-        firstInsurance: 0, secondInsurance: 0, firstBalance: amount - firstUpfront, secondBalance: amount - secondUpfront
-      });
-    }
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      const first = a[i]?.payment ?? 0;
-      const second = b[i]?.payment ?? 0;
-      const extra = b[i]?.extra ?? 0;
-      const difference = second + extra - first - (a[i]?.extra ?? 0);
-      cumulative += difference;
-      rows.push({
-        label: i + 1, first, second, extra, difference, cumulative,
-        firstInsurance: a[i]?.insurance ?? 0, secondInsurance: b[i]?.insurance ?? 0,
-        firstBalance: a[i]?.remainingBalance ?? 0, secondBalance: b[i]?.remainingBalance ?? 0
+        label: i + 1, annuity, linear, difference: linear - annuity, cumulative,
+        annuityInsurance: a[i]?.insurance ?? 0, linearInsurance: l[i]?.insurance ?? 0,
+        annuityBalance: a[i]?.remainingBalance ?? 0, linearBalance: l[i]?.remainingBalance ?? 0
       });
     }
     return rows;
@@ -181,18 +143,17 @@ export class CompareTableComponent {
     if (this.view() === 'months') return monthly;
     const years: CompareRow[] = [];
     for (const row of monthly) {
-      const label = Math.max(1, Math.ceil(row.label / 12));
+      const label = Math.ceil(row.label / 12);
       const year = years.at(-1);
       if (year && year.label === label) {
-        year.first += row.first;
-        year.second += row.second;
-        year.extra += row.extra;
+        year.annuity += row.annuity;
+        year.linear += row.linear;
         year.difference += row.difference;
-        year.firstInsurance += row.firstInsurance;
-        year.secondInsurance += row.secondInsurance;
+        year.annuityInsurance += row.annuityInsurance;
+        year.linearInsurance += row.linearInsurance;
         year.cumulative = row.cumulative;
-        year.firstBalance = row.firstBalance;
-        year.secondBalance = row.secondBalance;
+        year.annuityBalance = row.annuityBalance;
+        year.linearBalance = row.linearBalance;
       } else {
         years.push({ ...row, label });
       }
@@ -202,11 +163,10 @@ export class CompareTableComponent {
 
   protected readonly visible = computed(() => this.expanded() ? this.all() : this.all().slice(0, this.preview));
 
-  /** First month after which the second schedule has cost less in total, if it starts out costing more and ever does. */
+  /** First month after which decreasing payments have cost less in total, if they ever do. */
   readonly breakEven = computed<number | null>(() => {
     const rows = this.monthly();
-    const start = rows.find(r => Math.abs(r.difference) > 0.005);
-    if (!start || start.difference < 0) return null;
+    if (!rows.length || rows[0].difference <= 0.005) return null;
     return rows.find(r => r.cumulative < -0.005)?.label ?? null;
   });
 
@@ -218,7 +178,7 @@ export class CompareTableComponent {
     return (value > 0 ? '+' : '−') + this.num.transform(Math.abs(value));
   }
 
-  /** Amber while the second schedule costs more, green once it costs less. */
+  /** Amber while decreasing payments cost more, green once they cost less. */
   protected tone(value: number): string {
     return value > 0.005 ? 'text-amber-600 dark:text-amber-400' : value < -0.005 ? 'text-success' : '';
   }
