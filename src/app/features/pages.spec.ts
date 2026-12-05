@@ -36,7 +36,16 @@ describe('CalculatorPage', () => {
     expect(cards[1]).toContain('Rate descrescătoare');
     expect(cards[1]).toContain('1.979,17 lei');
     expect(cards[1]).toContain('Mai ieftin');
-    expect(text(el)).toContain('mai puțin, dar prima rată este mai mare');
+    expect(text(el)).toContain('mai puțin, dar prima rată este cu');
+  });
+
+  it('explains the equal payments with insurance and says how much higher the first decreasing one is', async () => {
+    const { el, store, settle } = await render(CalculatorPage);
+    expect(text(el)).toMatch(/prima rată este cu 443,95.lei mai mare/);
+    store.update({ insurance: true, insuranceRate: 0.03 });
+    await settle();
+    expect(text(el)).toContain('Asigurarea scade în timp.');
+    expect(text(el)).not.toContain('Aceeași rată în fiecare lună');
   });
 
   it('shows the schedule and switches it to decreasing payments', async () => {

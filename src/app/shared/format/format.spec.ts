@@ -23,6 +23,22 @@ describe('parseNumber', () => {
   });
 });
 
+describe('parseNumber with a locale', () => {
+  it.each([
+    ['250.000', 'ro', 250000],
+    ['1.250.000', 'ro', 1250000],
+    ['141.083,16', 'ro', 141083.16],
+    ['5.5', 'ro', 5.5],
+    ['0.035', 'ro', 0.035],
+    ['5,500', 'ro', 5.5],
+    ['250,000', 'en-US', 250000],
+    ['5,5', 'en-US', 5.5],
+    ['5.500', 'en-US', 5.5]
+  ])('reads %s in %s as %s', (text, locale, expected) => {
+    expect(parseNumber(text, locale)).toBe(expected);
+  });
+});
+
 describe('durations in Romanian', () => {
   it('uses the right plural for months', () => {
     expect(formatMonths(1, 'ro')).toBe('1 lună');

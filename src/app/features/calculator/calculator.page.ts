@@ -86,7 +86,7 @@ interface Option {
 
           @if (difference() > 0.005) {
             <p class="rounded-lg border bg-muted/50 px-4 py-3 text-sm">
-              <ng-container i18n="@@calculator.difference">Cu rate descrescătoare plătești în total cu <strong class="num">{{ difference() | money: currency.selected() }}</strong> mai puțin, dar prima rată este mai mare.</ng-container>
+              <ng-container i18n="@@calculator.differenceFirst">Cu rate descrescătoare plătești în total cu <strong class="num">{{ difference() | money: currency.selected() }}</strong> mai puțin, dar prima rată este cu <strong class="num">{{ firstDifference() | money: currency.selected() }}</strong> mai mare.</ng-container>
             </p>
           }
 
@@ -145,7 +145,9 @@ export class CalculatorPage {
     return [
       {
         type: 'annuity', title: this.typeOptions[0].label, schedule: buildSchedule(terms, 'annuity'),
-        description: $localize`:@@type.annuityDescription:Aceeași rată în fiecare lună (cât timp dobânda nu se schimbă).`
+        description: terms.insuranceRate != null
+          ? $localize`:@@type.annuityDescriptionInsurance:Principalul plus dobânda fac aceeași sumă în fiecare lună (cât timp dobânda nu se schimbă). Asigurarea scade în timp.`
+          : $localize`:@@type.annuityDescription:Aceeași rată în fiecare lună (cât timp dobânda nu se schimbă).`
       },
       {
         type: 'linear', title: this.typeOptions[1].label, schedule: buildSchedule(terms, 'linear'),
@@ -166,6 +168,12 @@ export class CalculatorPage {
   protected readonly difference = computed(() => {
     const [annuity, linear] = this.options() ?? [];
     return annuity ? annuity.schedule.totals.paid - linear.schedule.totals.paid : 0;
+  });
+
+  /** How much higher the first decreasing payment is than the first equal one. */
+  protected readonly firstDifference = computed(() => {
+    const [annuity, linear] = this.options() ?? [];
+    return annuity ? linear.schedule.totals.firstPayment - annuity.schedule.totals.firstPayment : 0;
   });
 
   protected downloadPdf(): void {

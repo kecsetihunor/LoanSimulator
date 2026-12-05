@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, effect, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, effect, inject, input, model, signal, untracked } from '@angular/core';
 import { parseNumber } from '../format/format';
 
 let nextId = 0;
 
-/** Text box for numbers that accepts comma or dot decimals and shows an optional unit on the right. */
+/**
+ * Text box for numbers that accepts comma or dot decimals and shows an optional unit on the right.
+ * Written the page's way ("141.083,16") while at rest, without thousands separators while being edited.
+ */
 @Component({
   selector: 'app-number-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,6 +20,7 @@ let nextId = 0;
           [id]="id"
           [value]="text()"
           (input)="onInput($any($event.target).value)"
+          (focus)="onFocus()"
           (blur)="onBlur()"
           [attr.inputmode]="integer() ? 'numeric' : 'decimal'"
           [attr.aria-invalid]="invalid() || null"
@@ -47,24 +51,41 @@ export class NumberFieldComponent {
   readonly invalid = input(false);
 
   protected readonly text = signal('');
+  private readonly locale = inject(LOCALE_ID);
+  private focused = false;
 
   constructor() {
     // Show outside changes (slider, reset) without disturbing what the visitor is typing.
     effect(() => {
       const value = this.value();
-      if (parseNumber(this.text()) !== value) {
-        this.text.set(value === null ? '' : String(value));
-      }
+      untracked(() => {
+        if (this.parse(this.text()) !== value) this.show(value);
+      });
     });
   }
 
   protected onInput(text: string): void {
     this.text.set(text);
-    this.value.set(parseNumber(text));
+    this.value.set(this.parse(text));
+  }
+
+  protected onFocus(): void {
+    this.focused = true;
+    const value = this.value();
+    if (value !== null) this.show(value);
   }
 
   protected onBlur(): void {
+    this.focused = false;
     const value = this.value();
-    if (value !== null) this.text.set(String(value));
+    if (value !== null) this.show(value);
+  }
+
+  private parse(text: string): number | null {
+    return parseNumber(text, this.locale);
+  }
+
+  private show(value: number | null): void {
+    this.text.set(value === null ? '' : value.toLocaleString(this.locale, { maximumFractionDigits: 10, useGrouping: !this.focused }));
   }
 }

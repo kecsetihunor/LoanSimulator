@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NumberFieldComponent } from './number-field.component';
 
@@ -13,6 +13,7 @@ class Host {
 
 describe('NumberFieldComponent', () => {
   async function setup() {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'en-US' }] });
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
@@ -54,6 +55,20 @@ describe('NumberFieldComponent', () => {
     host.value.set(7);
     await fixture.whenStable();
     expect(input.value).toBe('7');
+  });
+
+  it('groups thousands at rest and drops the grouping while editing', async () => {
+    const { fixture, host, input } = await setup();
+    host.value.set(141083.16);
+    await fixture.whenStable();
+    expect(input.value).toBe('141,083.16');
+    input.dispatchEvent(new Event('focus'));
+    await fixture.whenStable();
+    expect(input.value).toBe('141083.16');
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(input.value).toBe('141,083.16');
+    expect(host.value()).toBe(141083.16);
   });
 
   it('shows the error instead of the hint when invalid', async () => {
