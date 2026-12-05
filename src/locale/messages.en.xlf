@@ -10,6 +10,10 @@
         <source>Ratele descrescătoare sunt mai mari la început. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât cu rate egale; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
         <target>Decreasing payments are higher at first. From month <x id="INTERPOLATION" equiv-text="{{ month }}"/> you have paid less in total than with equal payments; by the end you save <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</target>
       </trans-unit>
+      <trans-unit id="compare.breakEvenRepayment" datatype="html">
+        <source>Rambursarea înseamnă o plată în plus acum. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât fără ea; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
+        <target>The repayment means paying more now. From month <x id="INTERPOLATION" equiv-text="{{ month }}"/>, you have paid less in total than without it; in the end you save <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</target>
+      </trans-unit>
       <trans-unit id="compare.cumulative" datatype="html">
         <source>Diferență cumulată</source>
         <target>Running difference</target>
@@ -18,6 +22,10 @@
         <source>Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.</source>
         <target>How much more (+) or less (−) you have paid with decreasing payments, from the start up to this row.</target>
       </trans-unit>
+      <trans-unit id="compare.cumulativeHelpRepayment" datatype="html">
+        <source>Cât ai plătit în plus (+) sau în minus (−) cu rambursarea, de la început până la acest rând.</source>
+        <target>How much more (+) or less (−) you have paid with the repayment, from the start up to this row.</target>
+      </trans-unit>
       <trans-unit id="compare.difference" datatype="html">
         <source>Diferență</source>
         <target>Difference</target>
@@ -25,6 +33,14 @@
       <trans-unit id="compare.linear" datatype="html">
         <source>Descrescătoare</source>
         <target>Decreasing</target>
+      </trans-unit>
+      <trans-unit id="compare.with" datatype="html">
+        <source>Cu</source>
+        <target>With</target>
+      </trans-unit>
+      <trans-unit id="compare.without" datatype="html">
+        <source>Fără</source>
+        <target>Without</target>
       </trans-unit>
       <trans-unit id="cookies.accept" datatype="html">
         <source>Accept</source>

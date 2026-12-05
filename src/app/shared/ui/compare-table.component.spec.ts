@@ -11,8 +11,10 @@ describe('CompareTableComponent', () => {
     const fixture = TestBed.createComponent(CompareTableComponent);
     const annuity = buildSchedule(terms, 'annuity');
     const linear = buildSchedule(terms, 'linear');
-    fixture.componentRef.setInput('annuity', annuity.rows);
-    fixture.componentRef.setInput('linear', linear.rows);
+    fixture.componentRef.setInput('first', annuity);
+    fixture.componentRef.setInput('second', linear);
+    fixture.componentRef.setInput('firstLabel', 'Egale');
+    fixture.componentRef.setInput('secondLabel', 'Descrescătoare');
     await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
     return { fixture, el, component: fixture.componentInstance, annuity, linear };
@@ -73,6 +75,23 @@ describe('CompareTableComponent', () => {
     const { el } = await setup(terms);
     expect([...el.querySelectorAll('thead th')].map(text)).not.toContain('Asigurare');
     expect(text(el.querySelector('.hint')!)).not.toContain('asigurarea');
+  });
+
+  it('adds early repayments to the difference and to their own column', async () => {
+    const { fixture, el, component } = await setup(terms);
+    const extras = [{ afterMonth: 12, amount: 20000, effect: 'period' as const }];
+    const before = buildSchedule(terms, 'annuity');
+    const after = buildSchedule(terms, 'annuity', extras);
+    fixture.componentRef.setInput('first', before);
+    fixture.componentRef.setInput('second', after);
+    fixture.componentRef.setInput('kind', 'repayment');
+    await fixture.whenStable();
+    expect([...el.querySelectorAll('thead th')].map(text)).toContain('Rambursare');
+    const row = component.monthly()[11];
+    expect(row.extra).toBe(20000);
+    expect(row.difference).toBeCloseTo(20000, 2);
+    expect(component.monthly().at(-1)!.cumulative).toBeCloseTo(after.totals.paid - before.totals.paid, 2);
+    expect(text(el.querySelector('[data-test="break-even"]')!)).toContain('Rambursarea');
   });
 
   it('shows no break-even note when both payment types cost the same', async () => {
