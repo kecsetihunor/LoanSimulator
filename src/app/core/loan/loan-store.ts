@@ -74,7 +74,8 @@ export class LoanStore {
     };
     if (f.variable && !terms.variable) return null;
     if (f.insurance && terms.insuranceRate === null) return null;
-    return validateTerms(terms).length ? null : terms;
+    // A field shown as wrong (a rate over 100%, say) must not still feed the results.
+    return this.invalid().size || validateTerms(terms).length ? null : terms;
   });
 
   /** Fields that are filled in but out of range (empty fields are not reported). */

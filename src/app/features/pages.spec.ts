@@ -114,6 +114,15 @@ describe('RepaymentPage', () => {
     expect(page).toContain('21 de ani și 5 luni');
   });
 
+  it('names the new payment when the rate changes right after a shortening repayment', async () => {
+    const { el, store, settle } = await render(RepaymentPage);
+    store.update({ variable: true, fixedMonths: 36, variableRate: 8 });
+    store.updateRepayment({ afterMonth: 36, amount: 10000 });
+    await settle();
+    expect(text(el)).toMatch(/Termini cu 1 an și 8 luni mai devreme\. Rata următoare: 1\.867,82\slei în loc de 1\.892,88\slei\./);
+    expect(text(el)).not.toContain('cu aceeași rată');
+  });
+
   it('shows the lower payment when the payment is reduced', async () => {
     const { el, store, settle } = await render(RepaymentPage);
     store.updateRepayment({ effect: 'payment' });

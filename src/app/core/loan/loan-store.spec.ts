@@ -50,6 +50,16 @@ describe('LoanStore', () => {
     expect([...store.invalid()].sort()).toEqual(['fixedMonths', 'insuranceRate']);
   });
 
+  it('has no terms while a field is marked out of range', () => {
+    const store = create();
+    for (const change of [{ rate: 150 }, { insurance: true, insuranceRate: 8 }, { variable: true, variableRate: 120 }]) {
+      store.reset();
+      store.update(change);
+      expect(store.invalid().size).toBe(1);
+      expect(store.terms()).toBeNull();
+    }
+  });
+
   it('ignores fields of switched-off options when validating', () => {
     const store = create();
     store.update({ variable: false, fixedMonths: -5, insurance: false, insuranceRate: 99 });

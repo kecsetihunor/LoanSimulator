@@ -665,6 +665,9 @@
       <trans-unit id="repayment.shorter" datatype="html">
         <source>Termini cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme, cu aceeași rată.</source>
       </trans-unit>
+      <trans-unit id="repayment.shorterNewPayment" datatype="html">
+        <source>Termini cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme. Rata următoare: <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/> în loc de <x id="INTERPOLATION_2" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/>.</source>
+      </trans-unit>
       <trans-unit id="repayment.title" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>
