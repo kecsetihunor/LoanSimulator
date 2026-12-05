@@ -37,7 +37,10 @@ type Which = 'before' | 'after';
         <section class="card lg:col-start-1 lg:row-start-2">
           <div class="card-header">
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
-            <p class="card-description" i18n="@@repayment.formDescription">Suma pe care o plătești în plus și momentul plății.</p>
+            <p class="card-description">
+              <ng-container i18n="@@repayment.formDescription">Suma pe care o plătești în plus și momentul plății.</ng-container>
+              <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+            </p>
           </div>
           <div class="card-content grid gap-5">
             <div class="grid gap-2">
@@ -49,14 +52,14 @@ type Which = 'before' | 'after';
               i18n-label="@@repayment.amount" label="Suma rambursată"
               [value]="repayment().amount" (valueChange)="store.updateRepayment({ amount: $event })"
               [suffix]="currency.selected().symbol"
-              [invalid]="repayment().amount !== null && repayment().amount! <= 0"
+              [invalid]="repayment().amount !== null && repayment().amount! <= 0" [required]="true" [missing]="missingText"
               i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
               placeholder="20000" />
             <app-number-field
               i18n-label="@@repayment.afterMonth" label="După luna"
               [value]="repayment().afterMonth" (valueChange)="store.updateRepayment({ afterMonth: $event })"
               [integer]="true"
-              [invalid]="afterMonthInvalid()"
+              [invalid]="afterMonthInvalid()" [required]="true" [missing]="missingText"
               i18n-error="@@repayment.afterMonthError" error="Alege o lună din perioada creditului."
               [hint]="afterMonthHint()"
               placeholder="12" />
@@ -179,6 +182,7 @@ type Which = 'before' | 'after';
   `
 })
 export class RepaymentPage {
+  protected readonly missingText = $localize`:@@form.missing:Obligatoriu pentru calcul.`;
   protected readonly store = inject(LoanStore);
   protected readonly currency = inject(CurrencyService);
   private readonly pdf = inject(DownloadPdfService);

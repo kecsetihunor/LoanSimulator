@@ -1,6 +1,6 @@
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { LoanStore } from '@core/loan/loan-store';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
 import { clearCookies } from '@app/testing/clear-cookies';
@@ -213,6 +213,51 @@ describe('OffersPage', () => {
     }
     expect(el.querySelectorAll('[data-test^="offer-"]')).toHaveLength(2);
     expect([...el.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === 'Șterge oferta')).toBe(false);
+  });
+
+  it('folds an offer into one line and back', async () => {
+    const { el, settle, button } = await render(OffersPage);
+    const first = () => el.querySelector('[data-test="offer-0"]')!;
+    [...first().querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Ascunde câmpurile')!.click();
+    await settle();
+    expect(text(first().querySelector('[data-test="summary"]')!)).toBe('5,4% fixă 3 ani, apoi 7,6% · asigurare 0,03%');
+    expect(first().querySelector('app-number-field')).toBeNull();
+    button('Arată câmpurile').click();
+    await settle();
+    expect(first().querySelector('[data-test="summary"]')).toBeNull();
+  });
+
+  it('adds the early repayment fee to the cost when the loan is closed early', async () => {
+    const { el, settle } = await render(OffersPage);
+    const offers = TestBed.inject(OfferStore);
+    const bars = () => [...el.querySelectorAll('[data-test="chart"] > div')].map(text);
+    const before = bars();
+    offers.update(offers.offers()[0].id, { earlyFee: 1 });
+    await settle();
+    expect(bars()[0]).not.toBe(before[0]);
+    // Nothing is left to repay at the end, so the whole-loan cost stays.
+    expect(bars().at(-1)).toBe(before.at(-1));
+    offers.reset();
+  });
+
+  it('opens an offer in the calculator', async () => {
+    const { store, button } = await render(OffersPage);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    button('Deschide în calculator').click();
+    expect(store.loan()).toMatchObject({ rate: 5.4, variable: true, fixedMonths: 36, variableRate: 7.6, insurance: true, insuranceRate: 0.03 });
+    expect(navigate).toHaveBeenCalledWith('/calculator');
+    store.reset();
+  });
+
+  it('downloads the comparison as a PDF report', async () => {
+    const { button } = await render(OffersPage);
+    const report = vi.spyOn(TestBed.inject(DownloadPdfService), 'downloadReport').mockResolvedValue();
+    button('PDF').click();
+    expect(report).toHaveBeenCalledOnce();
+    const sections = report.mock.lastCall![1];
+    expect(sections.map(s => s.title)).toEqual(['Creditul', 'Rezultat', 'Detalii', 'Costul în timp']);
+    expect(sections[1].text).toMatch(/^Cea mai ieftină până la final: Oferta 2, cu .* mai puțin decât Oferta 1.$/);
+    expect(sections[3].table!.rows).toHaveLength(4);
   });
 
   it('asks for the variable rate when the fixed period is shorter than the loan', async () => {

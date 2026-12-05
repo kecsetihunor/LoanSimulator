@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucidePlus, LucideRotateCcw, LucideTrendingDown, LucideX } from '@lucide/angular';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, LOCALE_ID, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { LucideCalculator, LucideChevronDown, LucideChevronUp, LucideFileDown, LucidePlus, LucideRotateCcw, LucideTrendingDown, LucideX } from '@lucide/angular';
+import { DownloadPdfService, PdfSection } from '@core/services/download-pdf.service';
+import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
 import { RepaymentType } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { MAX_OFFERS, MIN_OFFERS, OfferField, OfferForm, OfferStore, invalidOfferFields } from '@core/loan/offer-store';
@@ -38,13 +41,15 @@ interface DetailRow {
 @Component({
   selector: 'app-offers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown],
+  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, ShareButtonComponent, MoneyPipe, PercentPipe, DurationPipe,
+    LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown, LucideChevronDown, LucideChevronUp, LucideCalculator, LucideFileDown],
   template: `
     <app-page-header
       i18n-title="@@offers.title" title="Compară oferte"
       i18n-description="@@offers.description"
-      description="Pune ofertele băncilor una lângă alta și vezi care costă cel mai puțin, în funcție de cât timp păstrezi creditul." />
+      description="Pune ofertele băncilor una lângă alta și vezi care costă cel mai puțin, în funcție de cât timp păstrezi creditul.">
+      <app-share-button [withOffers]="true" />
+    </app-page-header>
 
     <div class="grid gap-6">
       <section class="card">
@@ -83,20 +88,30 @@ interface DetailRow {
         </div>
       </section>
 
-      <div class="grid gap-4" [class]="gridClass()">
+      <div class="grid items-start gap-4" [class]="gridClass()">
         @for (item of evaluated(); track item.form.id; let i = $index) {
           <section class="card gap-4" [attr.data-test]="'offer-' + i">
             <div class="card-header grid-cols-[1fr_auto] items-center">
               <input class="input h-8 font-semibold" [value]="item.form.name" [placeholder]="defaultName(i)"
                      (input)="offers.update(item.form.id, { name: $any($event.target).value })"
                      i18n-aria-label="@@offers.name" aria-label="Numele ofertei" />
+              <div class="flex">
+              <button type="button" class="btn btn-ghost btn-icon size-8 text-muted-foreground" (click)="toggle(item.form.id)"
+                      [attr.aria-expanded]="!isCollapsed(item.form.id)"
+                      [attr.aria-label]="isCollapsed(item.form.id) ? expandLabel : collapseLabel">
+                @if (isCollapsed(item.form.id)) { <svg lucideChevronDown class="size-4"></svg> } @else { <svg lucideChevronUp class="size-4"></svg> }
+              </button>
               @if (canRemove()) {
                 <button type="button" class="btn btn-ghost btn-icon size-8 text-muted-foreground" (click)="offers.remove(item.form.id)"
                         i18n-aria-label="@@offers.remove" aria-label="Șterge oferta">
                   <svg lucideX class="size-4"></svg>
                 </button>
               }
+              </div>
             </div>
+            @if (isCollapsed(item.form.id)) {
+              <p class="card-content text-sm text-muted-foreground" data-test="summary">{{ summary(item.form) }}</p>
+            } @else {
             <div class="card-content grid gap-4">
               <app-number-field
                 [label]="item.form.variable ? fixedRateLabel : rateLabel"
@@ -122,6 +137,12 @@ interface DetailRow {
                 [suffix]="currency.selected().symbol" [invalid]="invalid(item.form).has('monthlyFee')"
                 i18n-error="@@offers.feeError" error="Introdu o sumă de cel puțin 0."
                 i18n-hint="@@offers.monthlyFeeHint" hint="Adăugat la fiecare rată: cont, administrare." />
+              <app-number-field
+                i18n-label="@@offers.earlyFee" label="Comision de rambursare anticipată"
+                [value]="item.form.earlyFee ?? null" (valueChange)="set(item.form, 'earlyFee', $event)"
+                suffix="%" [invalid]="invalid(item.form).has('earlyFee')"
+                i18n-error="@@offers.earlyFeeError" error="Introdu un procent între 0 și 10."
+                i18n-hint="@@offers.earlyFeeHint" hint="Dacă închizi creditul mai devreme: procent din soldul rămas." />
               <!-- Last, so the fields above line up across offers whether or not this is on. -->
               <div class="grid gap-4 rounded-lg border p-4">
                 <app-switch
@@ -145,6 +166,7 @@ interface DetailRow {
                 }
               </div>
             </div>
+            }
           </section>
         }
       </div>
@@ -167,9 +189,15 @@ interface DetailRow {
       }
 
       @if (ready().length >= 2) {
-        <section class="grid gap-4" data-test="results">
+        <section #results class="grid scroll-mt-20 gap-4" data-test="results">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 class="text-xl font-semibold tracking-tight" i18n="@@offers.resultTitle">Rezultat</h2>
+            <div class="flex items-center gap-3">
+              <h2 class="text-xl font-semibold tracking-tight" i18n="@@offers.resultTitle">Rezultat</h2>
+              <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
+                <svg lucideFileDown></svg>
+                <span>PDF</span>
+              </button>
+            </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span class="text-sm text-muted-foreground" i18n="@@offers.horizonQuestion">Cât timp păstrezi creditul?</span>
               <app-segmented [options]="horizonOptions()" [value]="horizon()" (valueChange)="chosenHorizon.set($event)"
@@ -226,11 +254,16 @@ interface DetailRow {
                     }
                     <div><dt i18n="@@summary.apr">DAE estimată</dt><dd>{{ item.result.apr | percent2 }}</dd></div>
                   </dl>
+                  <button type="button" class="btn btn-outline btn-sm justify-self-start" (click)="openInCalculator(item)"
+                          i18n-title="@@offers.openHint" title="Vezi scadențarul. Comisioanele nu apar în calculator.">
+                    <svg lucideCalculator></svg>
+                    <span i18n="@@offers.open">Deschide în calculator</span>
+                  </button>
                 </div>
               </section>
             }
           </div>
-          <p class="hint" i18n="@@offers.costHint">Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele. Nu include un eventual comision de rambursare anticipată.</p>
+          <p class="hint" i18n="@@offers.costHint">Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele, plus comisionul de rambursare anticipată dacă închizi creditul înainte de final.</p>
 
           <section class="card">
             <div class="card-header">
@@ -286,7 +319,21 @@ interface DetailRow {
             </div>
           </section>
         </section>
-      } @else {
+      }
+
+      <!-- On small screens the result is far below the offers: a shortcut while it is still below the screen. -->
+      @if (verdict(); as v) {
+        @if (resultsBelow()) {
+          <div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur lg:hidden" data-test="shortcut">
+            <p class="min-w-0 truncate text-sm">
+              <ng-container i18n="@@offers.shortcut">Cea mai ieftină: <strong>{{ v.winner }}</strong></ng-container>
+            </p>
+            <button type="button" class="btn btn-primary btn-sm shrink-0" (click)="scrollToResults()" i18n="@@offers.seeResult">Vezi rezultatul</button>
+          </div>
+        }
+      }
+
+      @if (ready().length < 2) {
         <p class="rounded-lg border bg-muted/50 px-4 py-3 text-sm" data-test="incomplete" i18n="@@offers.incomplete">Completează creditul și cel puțin două oferte (dobânda e suficientă) ca să vezi comparația.</p>
       }
     </div>
@@ -301,6 +348,122 @@ export class OffersPage {
 
   protected readonly rateLabel = $localize`:@@form.rate:Dobânda`;
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;
+  private readonly router = inject(Router);
+  private readonly pdf = inject(DownloadPdfService);
+  private readonly money = new MoneyPipe();
+  private readonly percent = new PercentPipe();
+  protected readonly expandLabel = $localize`:@@offers.expand:Arată câmpurile`;
+  protected readonly collapseLabel = $localize`:@@offers.collapse:Ascunde câmpurile`;
+  protected readonly collapsed = signal(new Set<number>());
+
+  private readonly resultsRef = viewChild<ElementRef<HTMLElement>>('results');
+  /** Whether the results exist and start below the visible part of the page. */
+  protected readonly resultsBelow = signal(false);
+
+  constructor() {
+    let observer: IntersectionObserver | undefined;
+    effect(() => {
+      const el = this.resultsRef()?.nativeElement;
+      observer?.disconnect();
+      if (!el || typeof IntersectionObserver === 'undefined') { this.resultsBelow.set(false); return; }
+      observer = new IntersectionObserver(([entry]) =>
+        this.resultsBelow.set(!entry.isIntersecting && entry.boundingClientRect.top > 0));
+      observer.observe(el);
+    });
+    inject(DestroyRef).onDestroy(() => observer?.disconnect());
+  }
+
+  protected isCollapsed(id: number): boolean {
+    return this.collapsed().has(id);
+  }
+
+  protected toggle(id: number): void {
+    const next = new Set(this.collapsed());
+    if (!next.delete(id)) next.add(id);
+    this.collapsed.set(next);
+  }
+
+  protected scrollToResults(): void {
+    this.resultsRef()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /** One line for a collapsed offer: "5,4% fixă 3 ani, apoi 7,6% · asigurare 0,03% · comisioane 500 lei + 15 lei/lună". */
+  protected summary(form: OfferForm): string {
+    const n = (v: number) => v.toLocaleString(this.locale);
+    const symbol = this.currency.selected().symbol;
+    const parts: string[] = [];
+    if (form.rate !== null) {
+      parts.push(form.variable && form.fixedMonths && form.variableRate !== null
+        ? $localize`:@@offers.summaryVariable:${n(form.rate)}:RATE:% fixă ${formatDuration(form.fixedMonths, this.locale)}:FIXED:, apoi ${n(form.variableRate)}:VARIABLE:%`
+        : `${n(form.rate)}%`);
+    }
+    if (form.insuranceRate) parts.push($localize`:@@offers.summaryInsurance:asigurare ${n(form.insuranceRate)}:RATE:%`);
+    const upfront = form.upfrontFee ?? 0;
+    const monthly = form.monthlyFee ?? 0;
+    if (upfront || monthly) {
+      parts.push($localize`:@@offers.summaryFees:comisioane ${n(upfront)}:UPFRONT: ${symbol}:SYMBOL: + ${n(monthly)}:MONTHLY: ${symbol}:SYMBOL:/lună`);
+    }
+    if (form.earlyFee) parts.push($localize`:@@offers.summaryEarly:rambursare anticipată ${n(form.earlyFee)}:RATE:%`);
+    return parts.join(' · ') || $localize`:@@offers.summaryEmpty:Necompletată`;
+  }
+
+  /** Puts this offer's rates and insurance into the calculator (fees have no place there) and opens it. */
+  protected openInCalculator(item: Ready): void {
+    const f = item.form;
+    const loan = this.store.loan();
+    this.store.update({
+      rate: f.rate,
+      variable: f.variable,
+      fixedMonths: f.variable ? f.fixedMonths : loan.fixedMonths,
+      variableRate: f.variable ? f.variableRate : loan.variableRate,
+      insurance: !!f.insuranceRate,
+      insuranceRate: f.insuranceRate || loan.insuranceRate
+    });
+    this.router.navigateByUrl('/calculator');
+  }
+
+  protected downloadPdf(): void {
+    const items = this.ready();
+    const symbol = this.currency.selected();
+    const money = (v: number) => this.money.transform(v, symbol);
+    const v = this.verdict();
+    const sections: PdfSection[] = [
+      {
+        title: $localize`:@@offers.loanTitle:Creditul`,
+        details: [
+          [$localize`:@@pdf.amount:Suma creditului`, money(this.loan().amount!)],
+          [$localize`:@@pdf.period:Perioada`, formatDuration(this.months()!, this.locale)],
+          [$localize`:@@pdf.type:Tip rate`, this.typeOptions.find(o => o.value === this.offers.type())!.label]
+        ]
+      },
+      {
+        title: $localize`:@@offers.resultTitle:Rezultat`,
+        text: !v
+          ? $localize`:@@offers.same:Ofertele costă la fel pe această perioadă.`
+          : this.horizon() === this.months()
+            ? $localize`:@@offers.pdfVerdictWhole:Cea mai ieftină până la final: ${v.winner}:WINNER:, cu ${money(v.saving)}:SAVING: mai puțin decât ${v.second}:SECOND:.`
+            : $localize`:@@offers.pdfVerdictFor:Cea mai ieftină dacă păstrezi creditul ${this.horizonText()}:HORIZON:: ${v.winner}:WINNER:, cu ${money(v.saving)}:SAVING: mai puțin decât ${v.second}:SECOND:.`,
+        details: items.map(i => [i.name, this.summary(i.form)] as [string, string])
+      },
+      {
+        title: $localize`:@@offers.detailsTitle:Detalii`,
+        table: {
+          headers: ['', ...items.map(i => i.name)],
+          rows: this.details().map(r => [r.label, ...r.values.map(x => r.format === 'percent' ? this.percent.transform(x) : money(x))])
+        }
+      },
+      {
+        title: $localize`:@@offers.chartTitle:Costul în timp`,
+        text: $localize`:@@offers.cost:Cost (dobândă, asigurare, comisioane)`,
+        table: {
+          headers: ['', ...items.map(i => i.name)],
+          rows: this.chart().map(g => [g.label, ...g.bars.map(b => money(b.cost))])
+        }
+      }
+    ];
+    this.pdf.downloadReport('offers', sections);
+  }
+
   protected readonly missingText = $localize`:@@offers.missing:Obligatoriu ca să apară în rezultat.`;
   protected readonly typeOptions: SegmentOption<RepaymentType>[] = [
     { value: 'annuity', label: $localize`:@@type.annuity:Rate egale` },
@@ -357,7 +520,8 @@ export class OffersPage {
         variableRate: $localize`:@@form.variableRate:Dobânda variabilă`,
         insuranceRate: $localize`:@@form.insuranceRate:Asigurare lunară`,
         upfrontFee: $localize`:@@offers.upfrontFee:Comision de acordare`,
-        monthlyFee: $localize`:@@offers.monthlyFee:Comision lunar`
+        monthlyFee: $localize`:@@offers.monthlyFee:Comision lunar`,
+        earlyFee: $localize`:@@offers.earlyFee:Comision de rambursare anticipată`
       };
       return { id: form.id, name, fields: [...new Set([...empty, ...bad])].map(f => labels[f]).join(', ') };
     }).filter(e => e.fields);

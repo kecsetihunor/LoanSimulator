@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { LucideCheck, LucideLink } from '@lucide/angular';
 import { LoanStore } from '@core/loan/loan-store';
+import { OfferStore } from '@core/loan/offer-store';
 
 /** Copies a link that opens this page with the same loan filled in. */
 @Component({
@@ -33,6 +34,9 @@ export class ShareButtonComponent {
   private readonly store = inject(LoanStore);
   /** Include the early repayment as well. */
   readonly withRepayment = input(false);
+  /** Include the offers being compared. */
+  readonly withOffers = input(false);
+  private readonly offers = inject(OfferStore);
 
   protected readonly copied = signal(false);
   protected readonly manual = signal<string | null>(null);
@@ -42,7 +46,9 @@ export class ShareButtonComponent {
 
   /** The address of this page with the loan in its query. */
   link(): string {
-    return `${location.origin}${location.pathname}?${this.store.linkParams(this.withRepayment())}`;
+    const params = this.store.linkParams(this.withRepayment());
+    if (this.withOffers()) this.offers.linkParams().forEach((value, key) => params.append(key, value));
+    return `${location.origin}${location.pathname}?${params}`;
   }
 
   protected async copy(): Promise<void> {

@@ -11,7 +11,15 @@ export interface PdfRequest {
   start?: string | null;
 }
 
-/** Builds and downloads the schedule as a PDF. */
+/** A titled block of a report: label/value pairs, a line of text, or a table whose first column is text and the rest numbers. */
+export interface PdfSection {
+  title: string;
+  text?: string;
+  details?: [string, string][];
+  table?: { headers: string[]; rows: string[][] };
+}
+
+/** Builds and downloads the schedule (or another report) as a PDF. */
 @Injectable({ providedIn: 'root' })
 export class DownloadPdfService {
   private readonly currencies = inject(CurrencyService);
@@ -22,6 +30,45 @@ export class DownloadPdfService {
     const pdfMake = await (this.pdfMake ??= this.loadPdfMake());
     const date = new Date().toISOString().split('T')[0];
     await pdfMake.createPdf(this.definition(request)).download(`${request.type}-schedule-${date}.pdf`);
+  }
+
+  /** Downloads a report made of sections, such as the offer comparison. */
+  async downloadReport(name: string, sections: PdfSection[]): Promise<void> {
+    const pdfMake = await (this.pdfMake ??= this.loadPdfMake());
+    const date = new Date().toISOString().split('T')[0];
+    await pdfMake.createPdf(this.reportDefinition(sections)).download(`${name}-${date}.pdf`);
+  }
+
+  reportDefinition(sections: PdfSection[]): any {
+    const content: any[] = [];
+    for (const section of sections) {
+      content.push({ text: section.title, style: 'heading', margin: [0, content.length ? 16 : 0, 0, 8] });
+      if (section.text) content.push({ text: section.text, margin: [0, 0, 0, 4] });
+      if (section.details) {
+        content.push({
+          table: { widths: ['40%', '60%'], body: section.details.map(([label, value]) => [{ text: label, color: '#737373' }, value]) },
+          layout: 'noBorders'
+        });
+      }
+      if (section.table) {
+        const { headers, rows } = section.table;
+        content.push({
+          table: {
+            headerRows: 1,
+            widths: headers.map((_, i) => i === 0 ? 'auto' : '*'),
+            body: [headers, ...rows].map((row, r) =>
+              row.map((text, i) => ({ text, bold: r === 0, alignment: i === 0 ? 'left' : 'right' })))
+          },
+          layout: { fillColor: (row: number) => row === 0 ? '#f5f5f5' : null, hLineColor: () => '#e5e5e5', vLineWidth: () => 0 }
+        });
+      }
+    }
+    return {
+      pageMargins: [40, 40, 40, 40],
+      content,
+      defaultStyle: { font: 'Roboto', fontSize: 9, color: '#171717' },
+      styles: { heading: { fontSize: 14, bold: true } }
+    };
   }
 
   /** The PDF content; separate from download() so it can be tested. */

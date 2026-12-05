@@ -25,6 +25,14 @@ describe('offers', () => {
     expect(result.apr).toBeGreaterThan(base.apr + 0.003);
   });
 
+  it('charges the early repayment fee on the balance left, only before the end', () => {
+    const offer = { ...plain, earlyFee: 1 };
+    const result = evaluateOffer(offerTerms(offer, 100000, 120)!, 'annuity', offer);
+    const balance = result.schedule.rows[35].remainingBalance;
+    expect(costUntil(result, offer, 36) - costUntil(result, plain, 36)).toBeCloseTo(balance / 100, 6);
+    expect(costUntil(result, offer, 120)).toBeCloseTo(costUntil(result, plain, 120), 6);
+  });
+
   it('switches to the variable rate after the fixed period', () => {
     const offer = { ...plain, rate: 5, fixedMonths: 36, variableRate: 8 };
     const terms = offerTerms(offer, 100000, 120)!;
