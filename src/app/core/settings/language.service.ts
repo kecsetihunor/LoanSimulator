@@ -1,7 +1,7 @@
 import { Injectable, LOCALE_ID, inject } from '@angular/core';
 
 export interface Language {
-  code: 'ro' | 'en';
+  code: 'ro' | 'hu' | 'en';
   /** Name in its own language, so people can always find theirs. */
   name: string;
   short: string;
@@ -11,6 +11,7 @@ export interface Language {
 
 export const LANGUAGES: Language[] = [
   { code: 'ro', name: 'Română', short: 'RO', prefix: '' },
+  { code: 'hu', name: 'Magyar', short: 'HU', prefix: '/hu' },
   { code: 'en', name: 'English', short: 'EN', prefix: '/en' }
 ];
 

@@ -17,10 +17,15 @@ describe('LanguageService', () => {
     expect(create('en-US').current.code).toBe('en');
   });
 
+  it('knows the Hungarian build', () => {
+    expect(create('hu').current).toMatchObject({ code: 'hu', name: 'Magyar', prefix: '/hu' });
+  });
+
   it('links to the same page in each build', () => {
     const service = create('ro');
-    const [ro, en] = LANGUAGES;
+    const [ro, hu, en] = LANGUAGES;
     expect(service.urlFor(en, '/repayment')).toBe('/en/repayment');
+    expect(service.urlFor(hu, '/repayment')).toBe('/hu/repayment');
     expect(service.urlFor(ro, '/repayment')).toBe('/repayment');
     expect(service.urlFor(en, 'about')).toBe('/en/about');
   });

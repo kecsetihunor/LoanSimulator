@@ -42,6 +42,7 @@ describe('HeaderComponent', () => {
     const languages = [...dialog.querySelectorAll<HTMLAnchorElement>('a[lang]')];
     expect(languages.map(a => [a.textContent!.trim(), a.getAttribute('href')])).toEqual([
       ['Română', '/repayment'],
+      ['Magyar', '/hu/repayment'],
       ['English', '/en/repayment']
     ]);
     expect(languages[0].getAttribute('aria-current')).toBe('true');

@@ -506,6 +506,54 @@
       <trans-unit id="chart.years" datatype="html">
         <source>ani</source>
       </trans-unit>
+      <trans-unit id="about.shareText" datatype="html">
+        <source>Copiază un link cu valorile introduse și trimite-l cuiva: se deschide exact același calcul.</source>
+      </trans-unit>
+      <trans-unit id="about.shareTitle" datatype="html">
+        <source>Link de partajare</source>
+      </trans-unit>
+      <trans-unit id="about.termApr" datatype="html">
+        <source>DAE</source>
+      </trans-unit>
+      <trans-unit id="about.termAprText" datatype="html">
+        <source>Dobânda anuală efectivă: costul total al creditului exprimat ca procent pe an. Bun pentru a compara oferte.</source>
+      </trans-unit>
+      <trans-unit id="about.termBalance" datatype="html">
+        <source>Sold</source>
+      </trans-unit>
+      <trans-unit id="about.termBalanceText" datatype="html">
+        <source>Partea din credit pe care încă o datorezi; dobânda se calculează pe ea.</source>
+      </trans-unit>
+      <trans-unit id="about.termFees" datatype="html">
+        <source>Comisioane</source>
+      </trans-unit>
+      <trans-unit id="about.termFeesText" datatype="html">
+        <source>Costuri pe lângă dobândă: de analiză sau acordare, plătite o dată, și de administrare, plătite lunar.</source>
+      </trans-unit>
+      <trans-unit id="about.termIrcc" datatype="html">
+        <source>IRCC</source>
+      </trans-unit>
+      <trans-unit id="about.termIrccText" datatype="html">
+        <source>Indicele de referință pentru creditele consumatorilor, publicat de BNR. Dobânda variabilă este IRCC plus marja băncii.</source>
+      </trans-unit>
+      <trans-unit id="about.termMargin" datatype="html">
+        <source>Marja</source>
+      </trans-unit>
+      <trans-unit id="about.termMarginText" datatype="html">
+        <source>Partea fixă a dobânzii variabile, stabilită de bancă în contract.</source>
+      </trans-unit>
+      <trans-unit id="about.termPrincipal" datatype="html">
+        <source>Principal</source>
+      </trans-unit>
+      <trans-unit id="about.termPrincipalText" datatype="html">
+        <source>Partea din rată care scade soldul. Restul ratei este dobândă și, eventual, asigurare.</source>
+      </trans-unit>
+      <trans-unit id="about.termSchedule" datatype="html">
+        <source>Scadențar</source>
+      </trans-unit>
+      <trans-unit id="about.termScheduleText" datatype="html">
+        <source>Tabelul cu fiecare rată: data, principalul, dobânda și soldul rămas.</source>
+      </trans-unit>
       <trans-unit id="about.themeText" datatype="html">
         <source>Urmează automat setarea sistemului sau alege tu tema.</source>
       </trans-unit>
@@ -515,11 +563,20 @@
       <trans-unit id="about.title" datatype="html">
         <source>Despre aplicație</source>
       </trans-unit>
+      <trans-unit id="about.variableMethodTitle" datatype="html">
+        <source>Dobânda variabilă</source>
+      </trans-unit>
       <trans-unit id="about.variableText" datatype="html">
         <source>Ca la creditele ipotecare din România: rata se recalculează pe soldul rămas când se schimbă dobânda.</source>
       </trans-unit>
       <trans-unit id="about.variableTitle" datatype="html">
         <source>Dobândă fixă, apoi variabilă</source>
+      </trans-unit>
+      <trans-unit id="about.annuityTitle" datatype="html">
+        <source>Rate egale (anuități)</source>
+      </trans-unit>
+      <trans-unit id="about.aprTitle" datatype="html">
+        <source>DAE estimată</source>
       </trans-unit>
       <trans-unit id="about.calculatorText" datatype="html">
         <source>Rata lunară, dobânda totală și DAE estimată, cu rate egale și descrescătoare puse față în față.</source>
@@ -530,8 +587,32 @@
       <trans-unit id="about.description" datatype="html">
         <source>Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
       </trans-unit>
+      <trans-unit id="about.differenceDates" datatype="html">
+        <source>Data primei rate și a tragerii creditului pot face ca prima lună să aibă mai multe sau mai puține zile de dobândă.</source>
+      </trans-unit>
+      <trans-unit id="about.differenceDays" datatype="html">
+        <source>Multe bănci calculează dobânda pe zile (zile efective/360). Pentru 250.000 lei pe 25 de ani la 5,5%, rata iese cu aproximativ 12 lei mai mare, iar dobânda totală cu aproximativ 1,7% mai mare. Dobânda lunară variază și ea: o lună de 31 de zile costă mai mult decât februarie.</source>
+      </trans-unit>
+      <trans-unit id="about.differenceExtras" datatype="html">
+        <source>Calculatorul nu include comisioane (analiză, administrare cont, evaluare), perioade de grație sau modificări ale IRCC după perioada fixă.</source>
+      </trans-unit>
+      <trans-unit id="about.differenceRounding" datatype="html">
+        <source>Banca rotunjește fiecare rată la bani; aplicația nu, așa că totalurile pot diferi cu câțiva bani.</source>
+      </trans-unit>
+      <trans-unit id="about.differencesTitle" datatype="html">
+        <source>De ce poate diferi scadențarul băncii</source>
+      </trans-unit>
       <trans-unit id="about.disclaimer" datatype="html">
-        <source>Rezultatele sunt orientative. Pentru o ofertă exactă, întreabă banca.</source>
+        <source>Rezultatele sunt orientative și nu sunt o ofertă sau un sfat financiar. Pentru cifrele exacte, cere băncii scadențarul și formularul de informații precontractuale.</source>
+      </trans-unit>
+      <trans-unit id="about.glossaryTitle" datatype="html">
+        <source>Termeni utili</source>
+      </trans-unit>
+      <trans-unit id="about.insuranceTitle" datatype="html">
+        <source>Asigurarea</source>
+      </trans-unit>
+      <trans-unit id="about.interestTitle" datatype="html">
+        <source>Dobânda lunară</source>
       </trans-unit>
       <trans-unit id="pdf.extra" datatype="html">
         <source>Rambursare anticipată</source>
@@ -573,28 +654,73 @@
         <source>Total de plată</source>
       </trans-unit>
       <trans-unit id="about.languagesText" datatype="html">
-        <source>Schimbă limba și moneda din meniu oricând; datele introduse rămân.</source>
+        <source>Română, maghiară și engleză; lei, euro, forinți, dolari sau lire. Schimbă din meniu oricând; datele introduse rămân.</source>
       </trans-unit>
       <trans-unit id="about.languagesTitle" datatype="html">
-        <source>Română și engleză</source>
+        <source>Trei limbi, cinci monede</source>
+      </trans-unit>
+      <trans-unit id="about.linearTitle" datatype="html">
+        <source>Rate descrescătoare</source>
       </trans-unit>
       <trans-unit id="about.methodAnnuity" datatype="html">
-        <source>Rate egale: rata (fără asigurare) se calculează cu formula anuității pe soldul și lunile rămase. Se recalculează doar când se schimbă dobânda sau când alegi o rată mai mică după o rambursare.</source>
+        <source>Rata (fără asigurare) se calculează cu formula anuității pe soldul și lunile rămase. La început plătești mai multă dobândă și mai puțin principal; spre final, invers. Rata se recalculează doar când se schimbă dobânda sau când alegi o rată mai mică după o rambursare.</source>
+      </trans-unit>
+      <trans-unit id="about.methodApr" datatype="html">
+        <source>Dobânda anuală efectivă rezultă din toate plățile, la fel ca DAE din contract: în calculator include dobânda și asigurarea, iar la compararea ofertelor și comisioanele introduse. DAE din oferta băncii poate include și alte costuri, de exemplu evaluarea imobilului.</source>
       </trans-unit>
       <trans-unit id="about.methodInsurance" datatype="html">
-        <source>Asigurarea este un procent lunar din soldul rămas. DAE estimată include dobânda și asigurarea, dar nu comisioanele băncii, așa că DAE din oferta băncii poate fi mai mare.</source>
+        <source>Asigurarea de viață este un procent lunar din soldul rămas, deci scade odată cu soldul. Unele bănci o calculează din suma inițială sau ca primă fixă; verifică oferta.</source>
+      </trans-unit>
+      <trans-unit id="about.methodInterest" datatype="html">
+        <source>Dobânda unei luni este soldul rămas înmulțit cu dobânda anuală împărțită la 12.</source>
       </trans-unit>
       <trans-unit id="about.methodLinear" datatype="html">
-        <source>Rate descrescătoare: plătești aceeași parte din principal în fiecare lună, iar dobânda se calculează pe soldul rămas.</source>
+        <source>Plătești aceeași parte din principal în fiecare lună, iar dobânda se calculează pe soldul rămas. Prima rată este mai mare decât la rate egale, dar dobânda totală este mai mică.</source>
+      </trans-unit>
+      <trans-unit id="about.methodOffers" datatype="html">
+        <source>Costul unei oferte este ce plătești peste suma împrumutată: dobândă, asigurare și comisioane. Dacă vinzi casa sau refinanțezi după câțiva ani, contează costul până atunci, plus comisionul de rambursare anticipată pe soldul rămas; de aceea poți alege perioada pentru care compari.</source>
       </trans-unit>
       <trans-unit id="about.methodTitle" datatype="html">
         <source>Cum calculăm</source>
       </trans-unit>
+      <trans-unit id="about.methodVariable" datatype="html">
+        <source>După perioada fixă, rata se recalculează pe soldul rămas și pe lunile rămase, cu dobânda variabilă pe care o introduci. În România, dobânda variabilă este de obicei IRCC plus marja băncii; IRCC se actualizează trimestrial, așa că trateaz-o ca pe un scenariu, nu ca pe o certitudine.</source>
+      </trans-unit>
+      <trans-unit id="about.offersMethodTitle" datatype="html">
+        <source>Compararea ofertelor</source>
+      </trans-unit>
+      <trans-unit id="about.offersText" datatype="html">
+        <source>Până la patru oferte de la bănci diferite, cu comisioane, și cea mai ieftină în funcție de cât timp păstrezi creditul.</source>
+      </trans-unit>
+      <trans-unit id="about.offersTitle" datatype="html">
+        <source>Compară oferte</source>
+      </trans-unit>
       <trans-unit id="about.pdfText" datatype="html">
-        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul ca PDF.</source>
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</source>
       </trans-unit>
       <trans-unit id="about.pdfTitle" datatype="html">
         <source>Scadențar și PDF</source>
+      </trans-unit>
+      <trans-unit id="about.privacyLink" datatype="html">
+        <source>Linkul de partajare conține valorile introduse. Oricine are linkul le poate vedea, așa că trimite-l doar cui vrei.</source>
+      </trans-unit>
+      <trans-unit id="about.privacyLocal" datatype="html">
+        <source>Toate calculele se fac în browserul tău. Nu există cont, server de calcul sau statistici de vizitare.</source>
+      </trans-unit>
+      <trans-unit id="about.privacySaved" datatype="html">
+        <source>Doar dacă accepți cookie-urile, ultimul credit și ofertele introduse se păstrează în acest browser, ca să le regăsești data viitoare. Le poți șterge din setările browserului.</source>
+      </trans-unit>
+      <trans-unit id="about.privacyTitle" datatype="html">
+        <source>Datele tale</source>
+      </trans-unit>
+      <trans-unit id="about.repaymentEffects" datatype="html">
+        <source>După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată.</source>
+      </trans-unit>
+      <trans-unit id="about.repaymentFee" datatype="html">
+        <source>Comisionul de rambursare anticipată este limitat prin lege. În general, la dobânda variabilă banca nu poate cere comision, iar la dobânda fixă comisionul este de cel mult 1% din suma rambursată, sau 0,5% dacă până la final mai rămâne cel mult un an. Condițiile exacte sunt în contractul tău.</source>
+      </trans-unit>
+      <trans-unit id="about.repaymentLawTitle" datatype="html">
+        <source>Despre rambursarea anticipată</source>
       </trans-unit>
       <trans-unit id="about.repaymentText" datatype="html">
         <source>Plătește în plus în orice lună și compară: perioadă mai scurtă sau rată mai mică.</source>

@@ -1,0 +1,1078 @@
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="ro" target-language="hu" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="about.annuityTitle" datatype="html">
+        <source>Rate egale (anuități)</source>
+        <target>Egyenlő részletek (annuitás)</target>
+      </trans-unit>
+      <trans-unit id="about.aprTitle" datatype="html">
+        <source>DAE estimată</source>
+        <target>Becsült THM</target>
+      </trans-unit>
+      <trans-unit id="about.calculatorText" datatype="html">
+        <source>Rata lunară, dobânda totală și DAE estimată, cu rate egale și descrescătoare puse față în față.</source>
+        <target>Havi törlesztőrészlet, teljes kamat és becsült THM, egyenlő és csökkenő részletekkel egymás mellett.</target>
+      </trans-unit>
+      <trans-unit id="about.calculatorTitle" datatype="html">
+        <source>Calculator de credit</source>
+        <target>Hitelkalkulátor</target>
+      </trans-unit>
+      <trans-unit id="about.description" datatype="html">
+        <source>Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
+        <target>A Hitelszimulátor segít megérteni, mennyibe kerül egy hitel, és hogyan fizetheted vissza olcsóbban. Minden a böngésződben számolódik; az adataidat nem küldjük el sehova.</target>
+      </trans-unit>
+      <trans-unit id="about.differenceDates" datatype="html">
+        <source>Data primei rate și a tragerii creditului pot face ca prima lună să aibă mai multe sau mai puține zile de dobândă.</source>
+        <target>Az első törlesztés és a folyósítás dátuma miatt az első hónapban több vagy kevesebb napra jár kamat.</target>
+      </trans-unit>
+      <trans-unit id="about.differenceDays" datatype="html">
+        <source>Multe bănci calculează dobânda pe zile (zile efective/360). Pentru 250.000 lei pe 25 de ani la 5,5%, rata iese cu aproximativ 12 lei mai mare, iar dobânda totală cu aproximativ 1,7% mai mare. Dobânda lunară variază și ea: o lună de 31 de zile costă mai mult decât februarie.</source>
+        <target>Sok bank napi alapon számol kamatot (tényleges napok/360). 250 000 lej, 25 év és 5,5% esetén így a részlet kb. 12 lejjel, a teljes kamat kb. 1,7%-kal magasabb. A havi kamat is ingadozik: egy 31 napos hónap többe kerül, mint a február.</target>
+      </trans-unit>
+      <trans-unit id="about.differenceExtras" datatype="html">
+        <source>Calculatorul nu include comisioane (analiză, administrare cont, evaluare), perioade de grație sau modificări ale IRCC după perioada fixă.</source>
+        <target>A kalkulátor nem számol díjakkal (hitelbírálati, számlavezetési, értékbecslési díj), türelmi idővel, és azzal sem, hogy a fix időszak után az IRCC változik.</target>
+      </trans-unit>
+      <trans-unit id="about.differenceRounding" datatype="html">
+        <source>Banca rotunjește fiecare rată la bani; aplicația nu, așa că totalurile pot diferi cu câțiva bani.</source>
+        <target>A bank minden részletet banira kerekít, az alkalmazás nem, ezért a végösszegek néhány banival eltérhetnek.</target>
+      </trans-unit>
+      <trans-unit id="about.differencesTitle" datatype="html">
+        <source>De ce poate diferi scadențarul băncii</source>
+        <target>Miért térhet el a bank ütemterve</target>
+      </trans-unit>
+      <trans-unit id="about.disclaimer" datatype="html">
+        <source>Rezultatele sunt orientative și nu sunt o ofertă sau un sfat financiar. Pentru cifrele exacte, cere băncii scadențarul și formularul de informații precontractuale.</source>
+        <target>Az eredmények tájékoztató jellegűek, nem minősülnek ajánlatnak vagy pénzügyi tanácsadásnak. A pontos számokért kérd el a banktól a törlesztési ütemtervet és a szerződéskötés előtti tájékoztatót.</target>
+      </trans-unit>
+      <trans-unit id="about.glossaryTitle" datatype="html">
+        <source>Termeni utili</source>
+        <target>Hasznos fogalmak</target>
+      </trans-unit>
+      <trans-unit id="about.insuranceTitle" datatype="html">
+        <source>Asigurarea</source>
+        <target>Biztosítás</target>
+      </trans-unit>
+      <trans-unit id="about.interestTitle" datatype="html">
+        <source>Dobânda lunară</source>
+        <target>Havi kamat</target>
+      </trans-unit>
+      <trans-unit id="about.languagesText" datatype="html">
+        <source>Română, maghiară și engleză; lei, euro, forinți, dolari sau lire. Schimbă din meniu oricând; datele introduse rămân.</source>
+        <target>Román, magyar és angol nyelv; lej, euró, forint, dollár vagy font. A menüben bármikor átválthatod; a beírt adatok megmaradnak.</target>
+      </trans-unit>
+      <trans-unit id="about.languagesTitle" datatype="html">
+        <source>Trei limbi, cinci monede</source>
+        <target>Három nyelv, öt pénznem</target>
+      </trans-unit>
+      <trans-unit id="about.linearTitle" datatype="html">
+        <source>Rate descrescătoare</source>
+        <target>Csökkenő részletek</target>
+      </trans-unit>
+      <trans-unit id="about.methodAnnuity" datatype="html">
+        <source>Rata (fără asigurare) se calculează cu formula anuității pe soldul și lunile rămase. La început plătești mai multă dobândă și mai puțin principal; spre final, invers. Rata se recalculează doar când se schimbă dobânda sau când alegi o rată mai mică după o rambursare.</source>
+        <target>A részletet (biztosítás nélkül) az annuitásképlettel számoljuk a fennálló tőketartozásra és a hátralévő hónapokra. Eleinte több kamatot és kevesebb tőkét fizetsz, a futamidő végén fordítva. A részletet csak kamatváltozáskor számoljuk újra, vagy ha előtörlesztés után alacsonyabb részletet választasz.</target>
+      </trans-unit>
+      <trans-unit id="about.methodApr" datatype="html">
+        <source>Dobânda anuală efectivă rezultă din toate plățile, la fel ca DAE din contract: în calculator include dobânda și asigurarea, iar la compararea ofertelor și comisioanele introduse. DAE din oferta băncii poate include și alte costuri, de exemplu evaluarea imobilului.</source>
+        <target>A teljes hiteldíj mutató minden kifizetésből adódik, ugyanúgy, mint a szerződésben szereplő THM: a kalkulátorban a kamatot és a biztosítást tartalmazza, az ajánlatok összehasonlításánál a megadott díjakat is. A bank ajánlatában szereplő THM más költségeket is tartalmazhat, például az ingatlan értékbecslését.</target>
+      </trans-unit>
+      <trans-unit id="about.methodInsurance" datatype="html">
+        <source>Asigurarea de viață este un procent lunar din soldul rămas, deci scade odată cu soldul. Unele bănci o calculează din suma inițială sau ca primă fixă; verifică oferta.</source>
+        <target>Az életbiztosítás a fennálló tőketartozás havi százaléka, így a tartozással együtt csökken. Egyes bankok a kezdeti hitelösszegből vagy fix díjként számolják; ezt nézd meg az ajánlatban.</target>
+      </trans-unit>
+      <trans-unit id="about.methodInterest" datatype="html">
+        <source>Dobânda unei luni este soldul rămas înmulțit cu dobânda anuală împărțită la 12.</source>
+        <target>Egy hónap kamata a fennálló tőketartozás szorozva az éves kamatláb tizenketted részével.</target>
+      </trans-unit>
+      <trans-unit id="about.methodLinear" datatype="html">
+        <source>Plătești aceeași parte din principal în fiecare lună, iar dobânda se calculează pe soldul rămas. Prima rată este mai mare decât la rate egale, dar dobânda totală este mai mică.</source>
+        <target>Minden hónapban ugyanannyi tőkét törlesztesz, a kamatot pedig a fennálló tőketartozásra számoljuk. Az első részlet nagyobb, mint egyenlő részleteknél, de a teljes kamat kevesebb.</target>
+      </trans-unit>
+      <trans-unit id="about.methodOffers" datatype="html">
+        <source>Costul unei oferte este ce plătești peste suma împrumutată: dobândă, asigurare și comisioane. Dacă vinzi casa sau refinanțezi după câțiva ani, contează costul până atunci, plus comisionul de rambursare anticipată pe soldul rămas; de aceea poți alege perioada pentru care compari.</source>
+        <target>Egy ajánlat költsége az, amit a felvett összegen felül fizetsz: kamat, biztosítás és díjak. Ha néhány év múlva eladod a lakást vagy kiváltod a hitelt, az addigi költség számít, plusz az előtörlesztési díj a fennálló tartozásra; ezért választhatod ki, milyen időtávra hasonlítasz.</target>
+      </trans-unit>
+      <trans-unit id="about.methodTitle" datatype="html">
+        <source>Cum calculăm</source>
+        <target>Hogyan számolunk</target>
+      </trans-unit>
+      <trans-unit id="about.methodVariable" datatype="html">
+        <source>După perioada fixă, rata se recalculează pe soldul rămas și pe lunile rămase, cu dobânda variabilă pe care o introduci. În România, dobânda variabilă este de obicei IRCC plus marja băncii; IRCC se actualizează trimestrial, așa că trateaz-o ca pe un scenariu, nu ca pe o certitudine.</source>
+        <target>A fix időszak után a részletet újraszámoljuk a fennálló tőketartozásra és a hátralévő hónapokra, az általad megadott változó kamattal. Romániában a változó kamat általában IRCC plusz a bank kamatfelára; az IRCC negyedévente változik, ezért ezt forgatókönyvként kezeld, ne biztos értékként.</target>
+      </trans-unit>
+      <trans-unit id="about.offersMethodTitle" datatype="html">
+        <source>Compararea ofertelor</source>
+        <target>Ajánlatok összehasonlítása</target>
+      </trans-unit>
+      <trans-unit id="about.offersText" datatype="html">
+        <source>Până la patru oferte de la bănci diferite, cu comisioane, și cea mai ieftină în funcție de cât timp păstrezi creditul.</source>
+        <target>Legfeljebb négy banki ajánlat díjakkal együtt, és hogy melyik a legolcsóbb attól függően, meddig tartod meg a hitelt.</target>
+      </trans-unit>
+      <trans-unit id="about.offersTitle" datatype="html">
+        <source>Compară oferte</source>
+        <target>Ajánlatok összehasonlítása</target>
+      </trans-unit>
+      <trans-unit id="about.pdfText" datatype="html">
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</source>
+        <target>Nézd meg hónapról hónapra vagy évente összesítve, és töltsd le az ütemtervet vagy az ajánlatok összehasonlítását PDF-ben.</target>
+      </trans-unit>
+      <trans-unit id="about.pdfTitle" datatype="html">
+        <source>Scadențar și PDF</source>
+        <target>Törlesztési ütemterv és PDF</target>
+      </trans-unit>
+      <trans-unit id="about.privacyLink" datatype="html">
+        <source>Linkul de partajare conține valorile introduse. Oricine are linkul le poate vedea, așa că trimite-l doar cui vrei.</source>
+        <target>A megosztási link tartalmazza a beírt értékeket. Bárki láthatja őket, akinél a link van, ezért csak annak küldd el, akinek szeretnéd.</target>
+      </trans-unit>
+      <trans-unit id="about.privacyLocal" datatype="html">
+        <source>Toate calculele se fac în browserul tău. Nu există cont, server de calcul sau statistici de vizitare.</source>
+        <target>Minden számítás a böngésződben történik. Nincs felhasználói fiók, számítási szerver vagy látogatottsági statisztika.</target>
+      </trans-unit>
+      <trans-unit id="about.privacySaved" datatype="html">
+        <source>Doar dacă accepți cookie-urile, ultimul credit și ofertele introduse se păstrează în acest browser, ca să le regăsești data viitoare. Le poți șterge din setările browserului.</source>
+        <target>Csak ha elfogadod a sütiket, akkor marad meg ebben a böngészőben az utolsó hitel és a beírt ajánlatok, hogy legközelebb is megtaláld őket. A böngésző beállításaiban törölheted őket.</target>
+      </trans-unit>
+      <trans-unit id="about.privacyTitle" datatype="html">
+        <source>Datele tale</source>
+        <target>Az adataid</target>
+      </trans-unit>
+      <trans-unit id="about.repaymentEffects" datatype="html">
+        <source>După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată.</source>
+        <target>Előtörlesztés után választhatsz: rövidebb futamidő ugyanakkora részlettel, ami általában több kamatot spórol, vagy alacsonyabb részlet változatlan lejárattal. Ha a futamidő lerövidült, és utána változik a kamat, az új részletet a lerövidített futamidőre számoljuk.</target>
+      </trans-unit>
+      <trans-unit id="about.repaymentFee" datatype="html">
+        <source>Comisionul de rambursare anticipată este limitat prin lege. În general, la dobânda variabilă banca nu poate cere comision, iar la dobânda fixă comisionul este de cel mult 1% din suma rambursată, sau 0,5% dacă până la final mai rămâne cel mult un an. Condițiile exacte sunt în contractul tău.</source>
+        <target>Az előtörlesztési díjat törvény korlátozza. Általában változó kamatnál a bank nem kérhet díjat, fix kamatnál pedig legfeljebb az előtörlesztett összeg 1%-át, illetve 0,5%-át, ha a lejáratig legfeljebb egy év van hátra. A pontos feltételek a szerződésedben vannak.</target>
+      </trans-unit>
+      <trans-unit id="about.repaymentLawTitle" datatype="html">
+        <source>Despre rambursarea anticipată</source>
+        <target>Az előtörlesztésről</target>
+      </trans-unit>
+      <trans-unit id="about.repaymentText" datatype="html">
+        <source>Plătește în plus în orice lună și compară: perioadă mai scurtă sau rată mai mică.</source>
+        <target>Fizess be pluszban bármelyik hónapban, és hasonlítsd össze: rövidebb futamidő vagy alacsonyabb részlet.</target>
+      </trans-unit>
+      <trans-unit id="about.repaymentTitle" datatype="html">
+        <source>Rambursare anticipată</source>
+        <target>Előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="about.shareText" datatype="html">
+        <source>Copiază un link cu valorile introduse și trimite-l cuiva: se deschide exact același calcul.</source>
+        <target>Másolj ki egy linket a beírt értékekkel, és küldd el valakinek: pontosan ugyanaz a számítás nyílik meg.</target>
+      </trans-unit>
+      <trans-unit id="about.shareTitle" datatype="html">
+        <source>Link de partajare</source>
+        <target>Megosztási link</target>
+      </trans-unit>
+      <trans-unit id="about.termApr" datatype="html">
+        <source>DAE</source>
+        <target>THM</target>
+      </trans-unit>
+      <trans-unit id="about.termAprText" datatype="html">
+        <source>Dobânda anuală efectivă: costul total al creditului exprimat ca procent pe an. Bun pentru a compara oferte.</source>
+        <target>Teljes hiteldíj mutató (románul DAE): a hitel teljes költsége évi százalékban kifejezve. Ajánlatok összehasonlítására jó.</target>
+      </trans-unit>
+      <trans-unit id="about.termBalance" datatype="html">
+        <source>Sold</source>
+        <target>Tőketartozás</target>
+      </trans-unit>
+      <trans-unit id="about.termBalanceText" datatype="html">
+        <source>Partea din credit pe care încă o datorezi; dobânda se calculează pe ea.</source>
+        <target>A hitelnek az a része, amellyel még tartozol; erre számolják a kamatot.</target>
+      </trans-unit>
+      <trans-unit id="about.termFees" datatype="html">
+        <source>Comisioane</source>
+        <target>Díjak</target>
+      </trans-unit>
+      <trans-unit id="about.termFeesText" datatype="html">
+        <source>Costuri pe lângă dobândă: de analiză sau acordare, plătite o dată, și de administrare, plătite lunar.</source>
+        <target>A kamaton felüli költségek: egyszeri hitelbírálati vagy folyósítási díj, és havi számlavezetési vagy kezelési díj.</target>
+      </trans-unit>
+      <trans-unit id="about.termIrcc" datatype="html">
+        <source>IRCC</source>
+        <target>IRCC</target>
+      </trans-unit>
+      <trans-unit id="about.termIrccText" datatype="html">
+        <source>Indicele de referință pentru creditele consumatorilor, publicat de BNR. Dobânda variabilă este IRCC plus marja băncii.</source>
+        <target>A fogyasztási hitelek referencia-indexe, amelyet a Román Nemzeti Bank (BNR) tesz közzé. A változó kamat az IRCC és a bank kamatfelárának összege.</target>
+      </trans-unit>
+      <trans-unit id="about.termMargin" datatype="html">
+        <source>Marja</source>
+        <target>Kamatfelár</target>
+      </trans-unit>
+      <trans-unit id="about.termMarginText" datatype="html">
+        <source>Partea fixă a dobânzii variabile, stabilită de bancă în contract.</source>
+        <target>A változó kamat fix része, amelyet a bank a szerződésben rögzít.</target>
+      </trans-unit>
+      <trans-unit id="about.termPrincipal" datatype="html">
+        <source>Principal</source>
+        <target>Tőkerész</target>
+      </trans-unit>
+      <trans-unit id="about.termPrincipalText" datatype="html">
+        <source>Partea din rată care scade soldul. Restul ratei este dobândă și, eventual, asigurare.</source>
+        <target>A részletnek az a része, amely a tőketartozást csökkenti. A részlet többi része kamat és esetleg biztosítás.</target>
+      </trans-unit>
+      <trans-unit id="about.termSchedule" datatype="html">
+        <source>Scadențar</source>
+        <target>Törlesztési ütemterv</target>
+      </trans-unit>
+      <trans-unit id="about.termScheduleText" datatype="html">
+        <source>Tabelul cu fiecare rată: data, principalul, dobânda și soldul rămas.</source>
+        <target>Táblázat minden egyes részletről: dátum, tőkerész, kamat és fennálló tőketartozás.</target>
+      </trans-unit>
+      <trans-unit id="about.themeText" datatype="html">
+        <source>Urmează automat setarea sistemului sau alege tu tema.</source>
+        <target>Automatikusan követi a rendszer beállítását, vagy te választod ki.</target>
+      </trans-unit>
+      <trans-unit id="about.themeTitle" datatype="html">
+        <source>Temă luminoasă sau întunecată</source>
+        <target>Világos vagy sötét téma</target>
+      </trans-unit>
+      <trans-unit id="about.title" datatype="html">
+        <source>Despre aplicație</source>
+        <target>Az alkalmazásról</target>
+      </trans-unit>
+      <trans-unit id="about.variableMethodTitle" datatype="html">
+        <source>Dobânda variabilă</source>
+        <target>Változó kamat</target>
+      </trans-unit>
+      <trans-unit id="about.variableText" datatype="html">
+        <source>Ca la creditele ipotecare din România: rata se recalculează pe soldul rămas când se schimbă dobânda.</source>
+        <target>Mint a romániai jelzáloghiteleknél: kamatváltozáskor a részletet a fennálló tőketartozásra számolják újra.</target>
+      </trans-unit>
+      <trans-unit id="about.variableTitle" datatype="html">
+        <source>Dobândă fixă, apoi variabilă</source>
+        <target>Fix, majd változó kamat</target>
+      </trans-unit>
+      <trans-unit id="app.name" datatype="html">
+        <source>Simulator credite</source>
+        <target>Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="calculator.cheaper" datatype="html">
+        <source>Mai ieftin</source>
+        <target>Olcsóbb</target>
+      </trans-unit>
+      <trans-unit id="calculator.compare" datatype="html">
+        <source>Comparație</source>
+        <target>Összehasonlítás</target>
+      </trans-unit>
+      <trans-unit id="calculator.description" datatype="html">
+        <source>Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.</source>
+        <target>Nézd meg a havi törlesztőrészletet és a teljes költséget egyenlő vagy csökkenő részletekkel, fix vagy változó kamattal.</target>
+      </trans-unit>
+      <trans-unit id="calculator.firstHigher" datatype="html">
+        <source>dar prima rată este mai mare cu</source>
+        <target>de az első részlet ennyivel magasabb:</target>
+      </trans-unit>
+      <trans-unit id="calculator.firstPayment" datatype="html">
+        <source>Prima rată</source>
+        <target>Első részlet</target>
+      </trans-unit>
+      <trans-unit id="calculator.highestPayment" datatype="html">
+        <source>urcă până la <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.highestPayment | money: currency.selected() }}"/></source>
+        <target>később akár <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.highestPayment | money: currency.selected() }}"/></target>
+      </trans-unit>
+      <trans-unit id="calculator.lastPayment" datatype="html">
+        <source>scade până la <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.lastPayment | money: currency.selected() }}"/></source>
+        <target>a végén <x id="INTERPOLATION" equiv-text="{{ option.schedule.totals.lastPayment | money: currency.selected() }}"/></target>
+      </trans-unit>
+      <trans-unit id="calculator.samePayment" datatype="html">
+        <source>aceeași în fiecare lună</source>
+        <target>minden hónapban ugyanannyi</target>
+      </trans-unit>
+      <trans-unit id="calculator.savingTitle" datatype="html">
+        <source>Cu rate descrescătoare plătești în total mai puțin cu</source>
+        <target>Csökkenő részletekkel összesen ennyivel fizetsz kevesebbet:</target>
+      </trans-unit>
+      <trans-unit id="calculator.scheduleTitle" datatype="html">
+        <source>Scadențar</source>
+        <target>Törlesztési ütemterv</target>
+      </trans-unit>
+      <trans-unit id="calculator.scheduleType" datatype="html">
+        <source>Tip de rate</source>
+        <target>Törlesztés típusa</target>
+      </trans-unit>
+      <trans-unit id="calculator.title" datatype="html">
+        <source>Calculator de credit</source>
+        <target>Hitelkalkulátor</target>
+      </trans-unit>
+      <trans-unit id="chart.balanceLabel" datatype="html">
+        <source>Soldul rămas: fără rambursare <x id="before" equiv-text="this.before().rows.length"/> luni, cu rambursare <x id="after" equiv-text="this.after().rows.length"/> luni.</source>
+        <target>Fennálló tartozás: előtörlesztés nélkül <x id="before" equiv-text="this.before().rows.length"/> hónap, előtörlesztéssel <x id="after" equiv-text="this.after().rows.length"/> hónap.</target>
+      </trans-unit>
+      <trans-unit id="chart.years" datatype="html">
+        <source>ani</source>
+        <target>év</target>
+      </trans-unit>
+      <trans-unit id="compare.annuity" datatype="html">
+        <source>Egale</source>
+        <target>Egyenlő</target>
+      </trans-unit>
+      <trans-unit id="compare.breakEven" datatype="html">
+        <source>Ratele descrescătoare sunt mai mari la început. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât cu rate egale; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
+        <target>A csökkenő részletek eleinte nagyobbak. <x id="INTERPOLATION" equiv-text="{{ month }}"/>. hónaptól kezdve összesen kevesebbet fizettél, mint egyenlő részletekkel; a futamidő végén a megtakarítás <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="compare.cumulative" datatype="html">
+        <source>Diferență cumulată</source>
+        <target>Halmozott különbség</target>
+      </trans-unit>
+      <trans-unit id="compare.cumulativeHelp" datatype="html">
+        <source>Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.</source>
+        <target>Csökkenő részletekkel mennyivel fizettél többet (+) vagy kevesebbet (−) a kezdettől eddig a sorig.</target>
+      </trans-unit>
+      <trans-unit id="compare.difference" datatype="html">
+        <source>Diferență</source>
+        <target>Különbség</target>
+      </trans-unit>
+      <trans-unit id="compare.linear" datatype="html">
+        <source>Descrescătoare</source>
+        <target>Csökkenő</target>
+      </trans-unit>
+      <trans-unit id="cookies.accept" datatype="html">
+        <source>Accept</source>
+        <target>Elfogadom</target>
+      </trans-unit>
+      <trans-unit id="cookies.label" datatype="html">
+        <source>Cookie-uri</source>
+        <target>Sütik</target>
+      </trans-unit>
+      <trans-unit id="cookies.later" datatype="html">
+        <source>Nu acum</source>
+        <target>Most nem</target>
+      </trans-unit>
+      <trans-unit id="cookies.text" datatype="html">
+        <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
+        <target>A hitel adatait egy sütiben megőrizhetjük, hogy a következő látogatáskor is megtaláld őket. Követő sütiket nem használunk.</target>
+      </trans-unit>
+      <trans-unit id="effect.payment" datatype="html">
+        <source>Rata lunară</source>
+        <target>Havi részlet</target>
+      </trans-unit>
+      <trans-unit id="effect.paymentHint" datatype="html">
+        <source>Termini la aceeași dată, dar cu o rată lunară mai mică.</source>
+        <target>Ugyanakkor fejezed be, de alacsonyabb havi részlettel.</target>
+      </trans-unit>
+      <trans-unit id="effect.period" datatype="html">
+        <source>Perioada</source>
+        <target>Futamidő</target>
+      </trans-unit>
+      <trans-unit id="effect.periodHint" datatype="html">
+        <source>Plătești aceeași rată și termini mai devreme. De obicei economisești mai mult.</source>
+        <target>Ugyanakkora részletet fizetsz, és hamarabb végzel. Általában így spórolsz többet.</target>
+      </trans-unit>
+      <trans-unit id="empty.description" datatype="html">
+        <source>Ai nevoie de sumă, perioadă și dobândă. Câmpurile marcate cu roșu au o valoare în afara limitelor.</source>
+        <target>Szükség van a hitelösszegre, a futamidőre és a kamatra. A pirossal jelölt mezők értéke kívül esik a megengedett tartományon.</target>
+      </trans-unit>
+      <trans-unit id="empty.title" datatype="html">
+        <source>Completează detaliile creditului</source>
+        <target>Add meg a hitel adatait</target>
+      </trans-unit>
+      <trans-unit id="footer.note" datatype="html">
+        <source>Rezultate orientative, calculate în browserul tău.</source>
+        <target>Tájékoztató jellegű eredmények, a böngésződben számolva.</target>
+      </trans-unit>
+      <trans-unit id="form.amount" datatype="html">
+        <source>Suma creditului</source>
+        <target>Hitelösszeg</target>
+      </trans-unit>
+      <trans-unit id="form.amountError" datatype="html">
+        <source>Introdu o sumă mai mare decât 0.</source>
+        <target>Adj meg 0-nál nagyobb összeget.</target>
+      </trans-unit>
+      <trans-unit id="form.description" datatype="html">
+        <source>Rezultatele se actualizează pe măsură ce scrii.</source>
+        <target>Az eredmények gépelés közben frissülnek.</target>
+      </trans-unit>
+      <trans-unit id="form.fixedMonths" datatype="html">
+        <source>Perioada cu dobândă fixă</source>
+        <target>Kamatrögzítési időszak</target>
+      </trans-unit>
+      <trans-unit id="form.fixedMonthsError" datatype="html">
+        <source>Cel mult cât perioada creditului.</source>
+        <target>Legfeljebb a futamidő hossza lehet.</target>
+      </trans-unit>
+      <trans-unit id="form.fixedRate" datatype="html">
+        <source>Dobânda fixă</source>
+        <target>Fix kamat</target>
+      </trans-unit>
+      <trans-unit id="form.insurance" datatype="html">
+        <source>Asigurare de viață</source>
+        <target>Életbiztosítás</target>
+      </trans-unit>
+      <trans-unit id="form.insuranceDescription" datatype="html">
+        <source>Procent lunar din soldul rămas, adăugat la rată.</source>
+        <target>A fennálló tőketartozás havi százaléka, a részlethez adódik.</target>
+      </trans-unit>
+      <trans-unit id="form.insuranceError" datatype="html">
+        <source>Introdu un procent între 0 și 5.</source>
+        <target>Adj meg egy 0 és 5 közötti százalékot.</target>
+      </trans-unit>
+      <trans-unit id="form.insuranceHint" datatype="html">
+        <source>De exemplu 0,03 înseamnă 30 lei pe lună la un sold de 100.000 lei.</source>
+        <target>Például 0,03 havi 30 lejt jelent 100 000 lej tőketartozásnál.</target>
+      </trans-unit>
+      <trans-unit id="form.insuranceRate" datatype="html">
+        <source>Asigurare lunară</source>
+        <target>Havi biztosítás</target>
+      </trans-unit>
+      <trans-unit id="form.lastPayment" datatype="html">
+        <source>Ultima rată: <x id="INTERPOLATION" equiv-text="{{ last }}"/></source>
+        <target>Utolsó részlet: <x id="INTERPOLATION" equiv-text="{{ last }}"/></target>
+      </trans-unit>
+      <trans-unit id="form.missing" datatype="html">
+        <source>Obligatoriu pentru calcul.</source>
+        <target>A számításhoz kötelező.</target>
+      </trans-unit>
+      <trans-unit id="form.months" datatype="html">
+        <source>Perioada</source>
+        <target>Futamidő</target>
+      </trans-unit>
+      <trans-unit id="form.monthsError" datatype="html">
+        <source>Alege între 1 și 480 de luni (40 de ani).</source>
+        <target>1 és 480 hónap (40 év) között válassz.</target>
+      </trans-unit>
+      <trans-unit id="form.monthsSlider" datatype="html">
+        <source>Perioada în luni</source>
+        <target>Futamidő hónapokban</target>
+      </trans-unit>
+      <trans-unit id="form.monthsSuffix" datatype="html">
+        <source>luni</source>
+        <target>hónap</target>
+      </trans-unit>
+      <trans-unit id="form.rate" datatype="html">
+        <source>Dobânda</source>
+        <target>Kamat</target>
+      </trans-unit>
+      <trans-unit id="form.rateError" datatype="html">
+        <source>Dobânda trebuie să fie între 0 și 100%.</source>
+        <target>A kamatnak 0 és 100% között kell lennie.</target>
+      </trans-unit>
+      <trans-unit id="form.rateHint" datatype="html">
+        <source>Dobânda anuală, de exemplu 5,5.</source>
+        <target>Éves kamatláb, például 5,5.</target>
+      </trans-unit>
+      <trans-unit id="form.reset" datatype="html">
+        <source>Resetează</source>
+        <target>Visszaállítás</target>
+      </trans-unit>
+      <trans-unit id="form.start" datatype="html">
+        <source>Prima rată</source>
+        <target>Első részlet</target>
+      </trans-unit>
+      <trans-unit id="form.startMonth" datatype="html">
+        <source>Luna primei rate</source>
+        <target>Az első részlet hónapja</target>
+      </trans-unit>
+      <trans-unit id="form.startYear" datatype="html">
+        <source>Anul primei rate</source>
+        <target>Az első részlet éve</target>
+      </trans-unit>
+      <trans-unit id="form.title" datatype="html">
+        <source>Detalii credit</source>
+        <target>A hitel adatai</target>
+      </trans-unit>
+      <trans-unit id="form.variable" datatype="html">
+        <source>Dobândă variabilă după o perioadă fixă</source>
+        <target>Változó kamat egy fix időszak után</target>
+      </trans-unit>
+      <trans-unit id="form.variableDescription" datatype="html">
+        <source>Ca la majoritatea creditelor ipotecare: fixă la început, apoi IRCC + marjă.</source>
+        <target>Mint a legtöbb jelzáloghitelnél: eleinte fix, utána IRCC + kamatfelár.</target>
+      </trans-unit>
+      <trans-unit id="form.variableRate" datatype="html">
+        <source>Dobânda variabilă</source>
+        <target>Változó kamat</target>
+      </trans-unit>
+      <trans-unit id="form.variableRateHint" datatype="html">
+        <source>Estimarea ta pentru restul perioadei.</source>
+        <target>A becslésed a futamidő hátralévő részére.</target>
+      </trans-unit>
+      <trans-unit id="header.closeMenu" datatype="html">
+        <source>Închide meniul</source>
+        <target>Menü bezárása</target>
+      </trans-unit>
+      <trans-unit id="header.currency" datatype="html">
+        <source>Monedă</source>
+        <target>Pénznem</target>
+      </trans-unit>
+      <trans-unit id="header.language" datatype="html">
+        <source>Limbă</source>
+        <target>Nyelv</target>
+      </trans-unit>
+      <trans-unit id="header.menu" datatype="html">
+        <source>Meniu</source>
+        <target>Menü</target>
+      </trans-unit>
+      <trans-unit id="header.nav" datatype="html">
+        <source>Pagini</source>
+        <target>Oldalak</target>
+      </trans-unit>
+      <trans-unit id="header.openMenu" datatype="html">
+        <source>Deschide meniul</source>
+        <target>Menü megnyitása</target>
+      </trans-unit>
+      <trans-unit id="header.theme" datatype="html">
+        <source>Temă</source>
+        <target>Téma</target>
+      </trans-unit>
+      <trans-unit id="nav.about" datatype="html">
+        <source>Despre</source>
+        <target>Rólunk</target>
+      </trans-unit>
+      <trans-unit id="nav.calculator" datatype="html">
+        <source>Calculator</source>
+        <target>Kalkulátor</target>
+      </trans-unit>
+      <trans-unit id="nav.offers" datatype="html">
+        <source>Compară oferte</source>
+        <target>Ajánlatok összehasonlítása</target>
+      </trans-unit>
+      <trans-unit id="nav.repayment" datatype="html">
+        <source>Rambursare anticipată</source>
+        <target>Előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="offers.add" datatype="html">
+        <source>Adaugă o ofertă</source>
+        <target>Ajánlat hozzáadása</target>
+      </trans-unit>
+      <trans-unit id="offers.afterFixed" datatype="html">
+        <source>După perioada fixă</source>
+        <target>A fix időszak után</target>
+      </trans-unit>
+      <trans-unit id="offers.chartDescription" datatype="html">
+        <source>Cât te costă fiecare ofertă dacă păstrezi creditul atât timp.</source>
+        <target>Mennyibe kerül az egyes ajánlatok, ha ennyi ideig tartod meg a hitelt.</target>
+      </trans-unit>
+      <trans-unit id="offers.chartTitle" datatype="html">
+        <source>Costul în timp</source>
+        <target>Költség az idő függvényében</target>
+      </trans-unit>
+      <trans-unit id="offers.cheapestFor" datatype="html">
+        <source>Cea mai ieftină dacă păstrezi creditul <x id="INTERPOLATION" equiv-text="{{ horizonText() }}"/>: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Față de <x id="INTERPOLATION_2" equiv-text="{{ v.second }}"/> economisești</source>
+        <target>A legolcsóbb, ha <x id="INTERPOLATION" equiv-text="{{ horizonText() }}"/>ig tartod meg a hitelt: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. A második legolcsóbbhoz (<x id="INTERPOLATION_2" equiv-text="{{ v.second }}"/>) képest a megtakarítás</target>
+      </trans-unit>
+      <trans-unit id="offers.cheapestWhole" datatype="html">
+        <source>Cea mai ieftină până la final: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Față de <x id="INTERPOLATION_1" equiv-text="{{ v.second }}"/> economisești</source>
+        <target>A legolcsóbb a teljes futamidőre: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. A második legolcsóbbhoz (<x id="INTERPOLATION_1" equiv-text="{{ v.second }}"/>) képest a megtakarítás</target>
+      </trans-unit>
+      <trans-unit id="offers.collapse" datatype="html">
+        <source>Ascunde câmpurile</source>
+        <target>Mezők elrejtése</target>
+      </trans-unit>
+      <trans-unit id="offers.cost" datatype="html">
+        <source>Cost (dobândă, asigurare, comisioane)</source>
+        <target>Költség (kamat, biztosítás, díjak)</target>
+      </trans-unit>
+      <trans-unit id="offers.costHint" datatype="html">
+        <source>Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele, plus comisionul de rambursare anticipată dacă închizi creditul înainte de final.</source>
+        <target>A költség az, amit addig a felvett összegen felül fizetsz: kamat, biztosítás és díjak, plusz az előtörlesztési díj, ha a lejárat előtt zárod le a hitelt.</target>
+      </trans-unit>
+      <trans-unit id="offers.defaultName" datatype="html">
+        <source>Oferta <x id="NUMBER" equiv-text="index + 1"/></source>
+        <target><x id="NUMBER" equiv-text="index + 1"/>. ajánlat</target>
+      </trans-unit>
+      <trans-unit id="offers.description" datatype="html">
+        <source>Pune ofertele băncilor una lângă alta și vezi care costă cel mai puțin, în funcție de cât timp păstrezi creditul.</source>
+        <target>Tedd egymás mellé a bankok ajánlatait, és nézd meg, melyik kerül a legkevesebbe attól függően, meddig tartod meg a hitelt.</target>
+      </trans-unit>
+      <trans-unit id="offers.detailsDescription" datatype="html">
+        <source>Pentru tot creditul. Cea mai bună valoare din fiecare rând e marcată cu verde.</source>
+        <target>A teljes futamidőre. Minden sor legjobb értéke zölddel jelölve.</target>
+      </trans-unit>
+      <trans-unit id="offers.detailsTitle" datatype="html">
+        <source>Detalii</source>
+        <target>Részletek</target>
+      </trans-unit>
+      <trans-unit id="offers.earlyFee" datatype="html">
+        <source>Comision de rambursare anticipată</source>
+        <target>Előtörlesztési díj</target>
+      </trans-unit>
+      <trans-unit id="offers.earlyFeeError" datatype="html">
+        <source>Introdu un procent între 0 și 10.</source>
+        <target>Adj meg egy 0 és 10 közötti százalékot.</target>
+      </trans-unit>
+      <trans-unit id="offers.earlyFeeHint" datatype="html">
+        <source>Dacă închizi creditul mai devreme: procent din soldul rămas.</source>
+        <target>Ha hamarabb zárod le a hitelt: a fennálló tartozás százaléka.</target>
+      </trans-unit>
+      <trans-unit id="offers.excluded" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> nu apare în comparație. De completat sau corectat: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</source>
+        <target><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> nem szerepel az összehasonlításban. Kitöltendő vagy javítandó: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="offers.expand" datatype="html">
+        <source>Arată câmpurile</source>
+        <target>Mezők megjelenítése</target>
+      </trans-unit>
+      <trans-unit id="offers.feeError" datatype="html">
+        <source>Introdu o sumă de cel puțin 0.</source>
+        <target>Adj meg legalább 0 összeget.</target>
+      </trans-unit>
+      <trans-unit id="offers.fees" datatype="html">
+        <source>Comisioane totale</source>
+        <target>Összes díj</target>
+      </trans-unit>
+      <trans-unit id="offers.fixedMonthsShorter" datatype="html">
+        <source>Mai scurtă decât perioada creditului.</source>
+        <target>Rövidebb legyen a futamidőnél.</target>
+      </trans-unit>
+      <trans-unit id="offers.fixedThenVariable" datatype="html">
+        <source>Fixă <x id="FIXED" equiv-text="formatDuration(fixed, this.locale)"/>, apoi <x id="RATE" equiv-text="item.offer.variableRate!.toLocaleString(this.locale)"/>%</source>
+        <target><x id="FIXED" equiv-text="formatDuration(fixed, this.locale)"/> fix, utána <x id="RATE" equiv-text="item.offer.variableRate!.toLocaleString(this.locale)"/>%</target>
+      </trans-unit>
+      <trans-unit id="offers.fixedWhole" datatype="html">
+        <source>Dobândă fixă pe tot creditul</source>
+        <target>Fix kamat a teljes futamidőre</target>
+      </trans-unit>
+      <trans-unit id="offers.horizonQuestion" datatype="html">
+        <source>Cât timp păstrezi creditul?</source>
+        <target>Meddig tartod meg a hitelt?</target>
+      </trans-unit>
+      <trans-unit id="offers.incomplete" datatype="html">
+        <source>Completează creditul și cel puțin două oferte (dobânda e suficientă) ca să vezi comparația.</source>
+        <target>Add meg a hitelt és legalább két ajánlatot (elég a kamat) az összehasonlításhoz.</target>
+      </trans-unit>
+      <trans-unit id="offers.insuranceHint" datatype="html">
+        <source>Din soldul rămas. Gol dacă nu e cerută.</source>
+        <target>A fennálló tőketartozásból. Hagyd üresen, ha nem kötelező.</target>
+      </trans-unit>
+      <trans-unit id="offers.loanDescription" datatype="html">
+        <source>La fel pentru toate ofertele, și aceleași valori ca în calculator.</source>
+        <target>Minden ajánlatnál ugyanaz, és ugyanazok az értékek, mint a kalkulátorban.</target>
+      </trans-unit>
+      <trans-unit id="offers.loanTitle" datatype="html">
+        <source>Creditul</source>
+        <target>A hitel</target>
+      </trans-unit>
+      <trans-unit id="offers.lowest" datatype="html">
+        <source>cel mai mic</source>
+        <target>a legalacsonyabb</target>
+      </trans-unit>
+      <trans-unit id="offers.missing" datatype="html">
+        <source>Obligatoriu ca să apară în rezultat.</source>
+        <target>Kötelező, hogy megjelenjen az eredményben.</target>
+      </trans-unit>
+      <trans-unit id="offers.monthlyFee" datatype="html">
+        <source>Comision lunar</source>
+        <target>Havi díj</target>
+      </trans-unit>
+      <trans-unit id="offers.monthlyFeeHint" datatype="html">
+        <source>Adăugat la fiecare rată: cont, administrare.</source>
+        <target>Minden részlethez hozzáadódik: számlavezetés, kezelési díj.</target>
+      </trans-unit>
+      <trans-unit id="offers.name" datatype="html">
+        <source>Numele ofertei</source>
+        <target>Az ajánlat neve</target>
+      </trans-unit>
+      <trans-unit id="offers.open" datatype="html">
+        <source>Deschide în calculator</source>
+        <target>Megnyitás a kalkulátorban</target>
+      </trans-unit>
+      <trans-unit id="offers.openHint" datatype="html">
+        <source>Vezi scadențarul. Comisioanele nu apar în calculator.</source>
+        <target>Nézd meg az ütemtervet. A díjak nem jelennek meg a kalkulátorban.</target>
+      </trans-unit>
+      <trans-unit id="offers.pdfVerdictFor" datatype="html">
+        <source>Cea mai ieftină dacă păstrezi creditul <x id="HORIZON" equiv-text="this.horizonText()"/>: <x id="WINNER" equiv-text="v.winner"/>, cu <x id="SAVING" equiv-text="money(v.saving)"/> mai puțin decât <x id="SECOND" equiv-text="v.second"/>.</source>
+        <target>A legolcsóbb, ha <x id="HORIZON" equiv-text="this.horizonText()"/>ig tartod meg a hitelt: <x id="WINNER" equiv-text="v.winner"/>. A második legolcsóbbhoz (<x id="SECOND" equiv-text="v.second"/>) képest a megtakarítás <x id="SAVING" equiv-text="money(v.saving)"/>.</target>
+      </trans-unit>
+      <trans-unit id="offers.pdfVerdictWhole" datatype="html">
+        <source>Cea mai ieftină până la final: <x id="WINNER" equiv-text="v.winner"/>, cu <x id="SAVING" equiv-text="money(v.saving)"/> mai puțin decât <x id="SECOND" equiv-text="v.second"/>.</source>
+        <target>A legolcsóbb a teljes futamidőre: <x id="WINNER" equiv-text="v.winner"/>. A második legolcsóbbhoz (<x id="SECOND" equiv-text="v.second"/>) képest a megtakarítás <x id="SAVING" equiv-text="money(v.saving)"/>.</target>
+      </trans-unit>
+      <trans-unit id="offers.remove" datatype="html">
+        <source>Șterge oferta</source>
+        <target>Ajánlat törlése</target>
+      </trans-unit>
+      <trans-unit id="offers.requiredLegend" datatype="html">
+        <source>câmp obligatoriu</source>
+        <target>kötelező mező</target>
+      </trans-unit>
+      <trans-unit id="offers.resultTitle" datatype="html">
+        <source>Rezultat</source>
+        <target>Eredmény</target>
+      </trans-unit>
+      <trans-unit id="offers.same" datatype="html">
+        <source>Ofertele costă la fel pe această perioadă.</source>
+        <target>Az ajánlatok ugyanannyiba kerülnek erre az időtávra.</target>
+      </trans-unit>
+      <trans-unit id="offers.seeResult" datatype="html">
+        <source>Vezi rezultatul</source>
+        <target>Eredmény megtekintése</target>
+      </trans-unit>
+      <trans-unit id="offers.shortcut" datatype="html">
+        <source>Cea mai ieftină: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <target>A legolcsóbb: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+      </trans-unit>
+      <trans-unit id="offers.summaryEarly" datatype="html">
+        <source>rambursare anticipată <x id="RATE" equiv-text="n(form.earlyFee)"/>%</source>
+        <target>előtörlesztési díj <x id="RATE" equiv-text="n(form.earlyFee)"/>%</target>
+      </trans-unit>
+      <trans-unit id="offers.summaryEmpty" datatype="html">
+        <source>Necompletată</source>
+        <target>Nincs kitöltve</target>
+      </trans-unit>
+      <trans-unit id="offers.summaryFees" datatype="html">
+        <source>comisioane <x id="UPFRONT" equiv-text="n(upfront)"/> <x id="SYMBOL" equiv-text="symbol"/> + <x id="MONTHLY" equiv-text="n(monthly)"/> <x id="SYMBOL" equiv-text="symbol"/>/lună</source>
+        <target>díjak <x id="UPFRONT" equiv-text="n(upfront)"/> <x id="SYMBOL" equiv-text="symbol"/> + <x id="MONTHLY" equiv-text="n(monthly)"/> <x id="SYMBOL" equiv-text="symbol"/>/hó</target>
+      </trans-unit>
+      <trans-unit id="offers.summaryInsurance" datatype="html">
+        <source>asigurare <x id="RATE" equiv-text="n(form.insuranceRate)"/>%</source>
+        <target>biztosítás <x id="RATE" equiv-text="n(form.insuranceRate)"/>%</target>
+      </trans-unit>
+      <trans-unit id="offers.summaryVariable" datatype="html">
+        <source><x id="RATE" equiv-text="n(form.rate)"/>% fixă <x id="FIXED" equiv-text="formatDuration(form.fixedMonths, this.locale)"/>, apoi <x id="VARIABLE" equiv-text="n(form.variableRate)"/>%</source>
+        <target><x id="RATE" equiv-text="n(form.rate)"/>%, <x id="FIXED" equiv-text="formatDuration(form.fixedMonths, this.locale)"/> fix, utána <x id="VARIABLE" equiv-text="n(form.variableRate)"/>%</target>
+      </trans-unit>
+      <trans-unit id="offers.title" datatype="html">
+        <source>Compară oferte</source>
+        <target>Ajánlatok összehasonlítása</target>
+      </trans-unit>
+      <trans-unit id="offers.upfrontFee" datatype="html">
+        <source>Comision de acordare</source>
+        <target>Folyósítási díj</target>
+      </trans-unit>
+      <trans-unit id="offers.upfrontFeeHint" datatype="html">
+        <source>Plătit o dată: analiză, acordare, evaluare.</source>
+        <target>Egyszer fizetendő: hitelbírálat, folyósítás, értékbecslés.</target>
+      </trans-unit>
+      <trans-unit id="offers.variableHint" datatype="html">
+        <source>După perioada fixă; de obicei IRCC + marja băncii.</source>
+        <target>A fix időszak után; általában IRCC + a bank kamatfelára.</target>
+      </trans-unit>
+      <trans-unit id="offers.wholeLoan" datatype="html">
+        <source>Tot creditul</source>
+        <target>Teljes futamidő</target>
+      </trans-unit>
+      <trans-unit id="pdf.amount" datatype="html">
+        <source>Suma creditului</source>
+        <target>Hitelösszeg</target>
+      </trans-unit>
+      <trans-unit id="pdf.extra" datatype="html">
+        <source>Rambursare anticipată</source>
+        <target>Előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="pdf.firstMonths" datatype="html">
+        <source>primele <x id="MONTHS" equiv-text="months(terms.variable.fixedMonths)"/></source>
+        <target>az első <x id="MONTHS" equiv-text="months(terms.variable.fixedMonths)"/></target>
+      </trans-unit>
+      <trans-unit id="pdf.fixedRate" datatype="html">
+        <source>Dobândă fixă</source>
+        <target>Fix kamat</target>
+      </trans-unit>
+      <trans-unit id="pdf.insurance" datatype="html">
+        <source>Asigurare de viață (lunar)</source>
+        <target>Életbiztosítás (havi)</target>
+      </trans-unit>
+      <trans-unit id="pdf.period" datatype="html">
+        <source>Perioada</source>
+        <target>Futamidő</target>
+      </trans-unit>
+      <trans-unit id="pdf.rate" datatype="html">
+        <source>Dobândă</source>
+        <target>Kamat</target>
+      </trans-unit>
+      <trans-unit id="pdf.restMonths" datatype="html">
+        <source>restul de <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></source>
+        <target>a hátralévő <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></target>
+      </trans-unit>
+      <trans-unit id="pdf.title" datatype="html">
+        <source>Detalii credit</source>
+        <target>A hitel adatai</target>
+      </trans-unit>
+      <trans-unit id="pdf.type" datatype="html">
+        <source>Tip rate</source>
+        <target>Törlesztés típusa</target>
+      </trans-unit>
+      <trans-unit id="pdf.variableRate" datatype="html">
+        <source>Dobândă variabilă</source>
+        <target>Változó kamat</target>
+      </trans-unit>
+      <trans-unit id="repayment.after" datatype="html">
+        <source>Cu rambursare</source>
+        <target>Előtörlesztéssel</target>
+      </trans-unit>
+      <trans-unit id="repayment.afterDate" datatype="html">
+        <source>După rata din <x id="DATE" equiv-text="date"/>. 0 înseamnă înainte de prima rată.</source>
+        <target>A <x id="DATE" equiv-text="date"/> havi részlet után. A 0 az első részlet előtti időpontot jelenti.</target>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonth" datatype="html">
+        <source>După luna</source>
+        <target>Hónap, amely után</target>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonthError" datatype="html">
+        <source>Alege o lună din perioada creditului.</source>
+        <target>A futamidőn belüli hónapot válassz.</target>
+      </trans-unit>
+      <trans-unit id="repayment.afterMonthHint" datatype="html">
+        <source>0 înseamnă înainte de prima rată; 12 înseamnă după un an.</source>
+        <target>A 0 az első részlet előttit jelenti; a 12 egy év utánit.</target>
+      </trans-unit>
+      <trans-unit id="repayment.amount" datatype="html">
+        <source>Suma rambursată</source>
+        <target>Előtörlesztett összeg</target>
+      </trans-unit>
+      <trans-unit id="repayment.before" datatype="html">
+        <source>Fără rambursare</source>
+        <target>Előtörlesztés nélkül</target>
+      </trans-unit>
+      <trans-unit id="repayment.beforeFirst" datatype="html">
+        <source>Înainte de prima rată (<x id="DATE" equiv-text="date"/>).</source>
+        <target>Az első részlet előtt (<x id="DATE" equiv-text="date"/>).</target>
+      </trans-unit>
+      <trans-unit id="repayment.chartDescription" datatype="html">
+        <source>Cât mai datorezi, lună de lună, fără și cu rambursare.</source>
+        <target>Mennyivel tartozol még hónapról hónapra, előtörlesztés nélkül és előtörlesztéssel.</target>
+      </trans-unit>
+      <trans-unit id="repayment.chartTitle" datatype="html">
+        <source>Cum scade datoria</source>
+        <target>Hogyan csökken a tartozás</target>
+      </trans-unit>
+      <trans-unit id="repayment.compare" datatype="html">
+        <source>Înainte și după</source>
+        <target>Előtte és utána</target>
+      </trans-unit>
+      <trans-unit id="repayment.description" datatype="html">
+        <source>Află cât economisești dacă plătești o parte din credit mai devreme și ce alegi: o perioadă mai scurtă sau o rată mai mică.</source>
+        <target>Számold ki, mennyit spórolsz, ha a hitel egy részét korábban fizeted vissza, és mit válassz: rövidebb futamidőt vagy alacsonyabb részletet.</target>
+      </trans-unit>
+      <trans-unit id="repayment.duration" datatype="html">
+        <source>Durata</source>
+        <target>Futamidő</target>
+      </trans-unit>
+      <trans-unit id="repayment.effect" datatype="html">
+        <source>Ce vrei să reduci</source>
+        <target>Mit szeretnél csökkenteni</target>
+      </trans-unit>
+      <trans-unit id="repayment.formDescription" datatype="html">
+        <source>Suma pe care o plătești în plus și momentul plății.</source>
+        <target>A pluszban befizetett összeg és a befizetés időpontja.</target>
+      </trans-unit>
+      <trans-unit id="repayment.formTitle" datatype="html">
+        <source>Rambursarea</source>
+        <target>Az előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="repayment.lower" datatype="html">
+        <source>Rata scade de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/>.</source>
+        <target>A részlet <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> helyett <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/> lesz.</target>
+      </trans-unit>
+      <trans-unit id="repayment.monthlyPayment" datatype="html">
+        <source>Rata lunară</source>
+        <target>Havi részlet</target>
+      </trans-unit>
+      <trans-unit id="repayment.paidOff" datatype="html">
+        <source>Creditul este achitat integral. Felicitări!</source>
+        <target>A hitelt teljesen visszafizetted. Gratulálunk!</target>
+      </trans-unit>
+      <trans-unit id="repayment.saved" datatype="html">
+        <source>Economisești</source>
+        <target>Megtakarítás</target>
+      </trans-unit>
+      <trans-unit id="repayment.shorter" datatype="html">
+        <source>Termini cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme, cu aceeași rată.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> korábban végzel, ugyanakkora részlettel.</target>
+      </trans-unit>
+      <trans-unit id="repayment.shorterNewPayment" datatype="html">
+        <source>Termini cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme. Rata următoare: <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/> în loc de <x id="INTERPOLATION_2" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/>.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> korábban végzel. A következő részlet: <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/> a korábbi <x id="INTERPOLATION_2" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> helyett.</target>
+      </trans-unit>
+      <trans-unit id="repayment.title" datatype="html">
+        <source>Rambursare anticipată</source>
+        <target>Előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="repayment.totalPaid" datatype="html">
+        <source>Total plătit (cu rambursarea)</source>
+        <target>Összesen fizetve (előtörlesztéssel)</target>
+      </trans-unit>
+      <trans-unit id="repayment.type" datatype="html">
+        <source>Tipul ratelor</source>
+        <target>Törlesztés típusa</target>
+      </trans-unit>
+      <trans-unit id="repayment.whichSchedule" datatype="html">
+        <source>Scadențar afișat</source>
+        <target>Megjelenített ütemterv</target>
+      </trans-unit>
+      <trans-unit id="schedule.balance" datatype="html">
+        <source>Sold rămas</source>
+        <target>Fennálló tartozás</target>
+      </trans-unit>
+      <trans-unit id="schedule.byMonth" datatype="html">
+        <source>Lunar</source>
+        <target>Havi</target>
+      </trans-unit>
+      <trans-unit id="schedule.byYear" datatype="html">
+        <source>Anual</source>
+        <target>Éves</target>
+      </trans-unit>
+      <trans-unit id="schedule.currency" datatype="html">
+        <source>Sume în <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></source>
+        <target>Összegek: <x id="INTERPOLATION" equiv-text="{{ currency.selected().code }}"/></target>
+      </trans-unit>
+      <trans-unit id="schedule.date" datatype="html">
+        <source>Data</source>
+        <target>Dátum</target>
+      </trans-unit>
+      <trans-unit id="schedule.extra" datatype="html">
+        <source>Rambursare</source>
+        <target>Előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="schedule.includesInsurance" datatype="html">
+        <source>Ratele includ asigurarea</source>
+        <target>A részletek tartalmazzák a biztosítást</target>
+      </trans-unit>
+      <trans-unit id="schedule.insurance" datatype="html">
+        <source>Asigurare</source>
+        <target>Biztosítás</target>
+      </trans-unit>
+      <trans-unit id="schedule.interest" datatype="html">
+        <source>Dobândă</source>
+        <target>Kamat</target>
+      </trans-unit>
+      <trans-unit id="schedule.lastPayment" datatype="html">
+        <source>ultima rată în <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></source>
+        <target>utolsó részlet: <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></target>
+      </trans-unit>
+      <trans-unit id="schedule.month" datatype="html">
+        <source>Luna</source>
+        <target>Hónap</target>
+      </trans-unit>
+      <trans-unit id="schedule.newRate" datatype="html">
+        <source>rată nouă</source>
+        <target>új kamat</target>
+      </trans-unit>
+      <trans-unit id="schedule.payment" datatype="html">
+        <source>Rată</source>
+        <target>Részlet</target>
+      </trans-unit>
+      <trans-unit id="schedule.principal" datatype="html">
+        <source>Principal</source>
+        <target>Tőkerész</target>
+      </trans-unit>
+      <trans-unit id="schedule.showAll" datatype="html">
+        <source>Arată toate cele <x id="INTERPOLATION" equiv-text="{{ all().length }}"/> rânduri</source>
+        <target>Mind a(z) <x id="INTERPOLATION" equiv-text="{{ all().length }}"/> sor megjelenítése</target>
+      </trans-unit>
+      <trans-unit id="schedule.showLess" datatype="html">
+        <source>Arată mai puțin</source>
+        <target>Kevesebb megjelenítése</target>
+      </trans-unit>
+      <trans-unit id="schedule.viewLabel" datatype="html">
+        <source>Afișare scadențar</source>
+        <target>Ütemterv nézete</target>
+      </trans-unit>
+      <trans-unit id="schedule.year" datatype="html">
+        <source>Anul</source>
+        <target>Év</target>
+      </trans-unit>
+      <trans-unit id="share.copied" datatype="html">
+        <source>Link copiat</source>
+        <target>Link kimásolva</target>
+      </trans-unit>
+      <trans-unit id="share.copy" datatype="html">
+        <source>Copiază linkul</source>
+        <target>Link másolása</target>
+      </trans-unit>
+      <trans-unit id="share.manual" datatype="html">
+        <source>Copiază linkul de aici:</source>
+        <target>Innen másold ki a linket:</target>
+      </trans-unit>
+      <trans-unit id="summary.apr" datatype="html">
+        <source>DAE estimată</source>
+        <target>Becsült THM</target>
+      </trans-unit>
+      <trans-unit id="summary.aprHelp" datatype="html">
+        <source>Costul anual al dobânzii și asigurării, fără comisioanele băncii.</source>
+        <target>A kamat és a biztosítás éves költsége, a banki díjak nélkül.</target>
+      </trans-unit>
+      <trans-unit id="summary.insurance" datatype="html">
+        <source>Asigurare totală</source>
+        <target>Összes biztosítás</target>
+      </trans-unit>
+      <trans-unit id="summary.interest" datatype="html">
+        <source>Dobândă totală</source>
+        <target>Összes kamat</target>
+      </trans-unit>
+      <trans-unit id="summary.total" datatype="html">
+        <source>Total de plată</source>
+        <target>Teljes visszafizetendő összeg</target>
+      </trans-unit>
+      <trans-unit id="theme.dark" datatype="html">
+        <source>Întunecată</source>
+        <target>Sötét</target>
+      </trans-unit>
+      <trans-unit id="theme.light" datatype="html">
+        <source>Luminoasă</source>
+        <target>Világos</target>
+      </trans-unit>
+      <trans-unit id="theme.system" datatype="html">
+        <source>Sistem</source>
+        <target>Rendszer</target>
+      </trans-unit>
+      <trans-unit id="title.about" datatype="html">
+        <source>Despre · Simulator credite</source>
+        <target>Rólunk · Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="title.calculator" datatype="html">
+        <source>Calculator de credit · Simulator credite</source>
+        <target>Hitelkalkulátor · Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="title.offers" datatype="html">
+        <source>Compară oferte · Simulator credite</source>
+        <target>Ajánlatok összehasonlítása · Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="title.repayment" datatype="html">
+        <source>Rambursare anticipată · Simulator credite</source>
+        <target>Előtörlesztés · Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="type.annuity" datatype="html">
+        <source>Rate egale</source>
+        <target>Egyenlő részletek</target>
+      </trans-unit>
+      <trans-unit id="type.annuityDescription" datatype="html">
+        <source>Aceeași rată în fiecare lună (cât timp dobânda nu se schimbă).</source>
+        <target>Minden hónapban ugyanakkora részlet (amíg a kamat nem változik).</target>
+      </trans-unit>
+      <trans-unit id="type.annuityDescriptionInsurance" datatype="html">
+        <source>Principalul plus dobânda fac aceeași sumă în fiecare lună (cât timp dobânda nu se schimbă). Asigurarea scade în timp.</source>
+        <target>A tőke és a kamat együtt minden hónapban ugyanannyi (amíg a kamat nem változik). A biztosítás idővel csökken.</target>
+      </trans-unit>
+      <trans-unit id="type.linear" datatype="html">
+        <source>Rate descrescătoare</source>
+        <target>Csökkenő részletek</target>
+      </trans-unit>
+      <trans-unit id="type.linearDescription" datatype="html">
+        <source>Rambursezi la fel din principal în fiecare lună, deci rata scade în timp.</source>
+        <target>Minden hónapban ugyanannyi tőkét törlesztesz, így a részlet idővel csökken.</target>
+      </trans-unit>
+      <trans-unit id="unit.month.few" datatype="html">
+        <source>luni</source>
+        <target>hónap</target>
+      </trans-unit>
+      <trans-unit id="unit.month.one" datatype="html">
+        <source>lună</source>
+        <target>hónap</target>
+      </trans-unit>
+      <trans-unit id="unit.month.other" datatype="html">
+        <source>de luni</source>
+        <target>hónap</target>
+      </trans-unit>
+      <trans-unit id="unit.year.few" datatype="html">
+        <source>ani</source>
+        <target>év</target>
+      </trans-unit>
+      <trans-unit id="unit.year.one" datatype="html">
+        <source>an</source>
+        <target>év</target>
+      </trans-unit>
+      <trans-unit id="unit.year.other" datatype="html">
+        <source>de ani</source>
+        <target>év</target>
+      </trans-unit>
+      <trans-unit id="unit.yearsAndMonths" datatype="html">
+        <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
+        <target><x id="YEARS" equiv-text="y"/> és <x id="MONTHS" equiv-text="m"/></target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
