@@ -28,7 +28,7 @@ describe('CalculatorPage', () => {
 
   it('compares equal and decreasing payments for the default loan', async () => {
     const { el } = await render(CalculatorPage);
-    const cards = [...el.querySelectorAll('section.card')].slice(1, 3).map(text);
+    const cards = [...el.querySelectorAll('section.card:not([data-test])')].slice(1, 3).map(text);
 
     expect(cards[0]).toContain('Rate egale');
     expect(cards[0]).toContain('1.535,22 lei');
@@ -36,12 +36,12 @@ describe('CalculatorPage', () => {
     expect(cards[1]).toContain('Rate descrescătoare');
     expect(cards[1]).toContain('1.979,17 lei');
     expect(cards[1]).toContain('Mai ieftin');
-    expect(text(el)).toContain('mai puțin, dar prima rată este cu');
+    expect(text(el.querySelector('[data-test="saving"]')!)).toMatch(/plătești în total mai puțin cu ?38.117,70.lei/);
   });
 
   it('explains the equal payments with insurance and says how much higher the first decreasing one is', async () => {
     const { el, store, settle } = await render(CalculatorPage);
-    expect(text(el)).toMatch(/prima rată este cu 443,95.lei mai mare/);
+    expect(text(el.querySelector('[data-test="saving"]')!)).toMatch(/prima rată este mai mare cu ?443,95.lei/);
     store.update({ insurance: true, insuranceRate: 0.03 });
     await settle();
     expect(text(el)).toContain('Asigurarea scade în timp.');
