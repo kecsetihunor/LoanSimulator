@@ -30,6 +30,12 @@ describe('DownloadPdfService.definition', () => {
 
     const rows = schedule(doc);
     expect(rows[0]).toEqual(['Luna', 'Rată', 'Principal', 'Dobândă', 'Sold rămas']);
+
+    // Every header is aligned like the numbers below it.
+    const alignments = doc.content[3].table.body.map((row: any[]) => row.map(cell => cell.alignment));
+    expect(alignments[0]).toEqual(['left', 'right', 'right', 'right', 'right']);
+    expect(alignments[0]).toEqual(alignments[1]);
+    expect(doc.content[3].table.body[0].every((cell: any) => cell.bold)).toBe(true);
     expect(rows).toHaveLength(13);
     expect(rows[1]).toEqual(['1', '1,032.80', '972.80', '60.00', '11,027.20']);
     expect(rows[12][4]).toBe('0.00');
