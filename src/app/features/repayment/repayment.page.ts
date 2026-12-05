@@ -8,27 +8,31 @@ import { DurationPipe, MoneyPipe, PercentPipe } from '@app/shared/format/format'
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
+import { CompareTableComponent } from '@app/shared/ui/compare-table.component';
 import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
 import { LoanFormComponent } from '../calculator/loan-form.component';
 
-type Which = 'before' | 'after';
+/** Which schedule is shown: one of the two, or both side by side. */
+type Which = 'before' | 'after' | 'compare';
 
 /** How much an early repayment saves, compared with keeping the original schedule. */
 @Component({
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
-    EmptyStateComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
+    EmptyStateComponent, CompareTableComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
   template: `
     <app-page-header
       i18n-title="@@repayment.title" title="Rambursare anticipată"
       i18n-description="@@repayment.description"
       description="Află cât economisești dacă plătești o parte din credit mai devreme și ce alegi: o perioadă mai scurtă sau o rată mai mică." />
 
-    <!-- Mobile order: repayment, result, loan details. Desktop: forms on the left, result on the right. -->
+    <!-- Order: the loan, then the repayment, then the result. Desktop: both forms on the left, the result on the right. -->
     <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-        <section class="card lg:col-start-1 lg:row-start-1">
+      <app-loan-form class="lg:col-start-1 lg:row-start-1" />
+
+        <section class="card lg:col-start-1 lg:row-start-2">
           <div class="card-header">
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
             <p class="card-description" i18n="@@repayment.formDescription">Suma pe care o plătești în plus și momentul plății.</p>
@@ -141,16 +145,23 @@ type Which = 'before' | 'after';
             <section class="card">
               <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
                 <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
-                <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
-                  <svg lucideFileDown></svg>
-                  <span>PDF</span>
-                </button>
+                @if (which() !== 'compare') {
+                  <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
+                    <svg lucideFileDown></svg>
+                    <span>PDF</span>
+                  </button>
+                }
                 <div class="col-span-2">
                   <app-segmented [options]="whichOptions" [(value)]="which" i18n-label="@@repayment.whichSchedule" label="Scadențar afișat" />
                 </div>
               </div>
               <div class="card-content">
-                <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" />
+                @if (which() === 'compare') {
+                  <app-compare-table [first]="result.before" [second]="result.after" kind="repayment"
+                                     [firstLabel]="whichOptions[1].short!" [secondLabel]="whichOptions[0].short!" />
+                } @else {
+                  <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" />
+                }
               </div>
             </section>
           }
@@ -159,7 +170,6 @@ type Which = 'before' | 'after';
         }
       </div>
 
-      <app-loan-form class="lg:col-start-1 lg:row-start-2" />
     </div>
   `
 })
@@ -179,8 +189,9 @@ export class RepaymentPage {
     { value: 'payment', label: $localize`:@@effect.payment:Rata lunară` }
   ];
   protected readonly whichOptions: SegmentOption<Which>[] = [
-    { value: 'after', label: $localize`:@@repayment.after:Cu rambursare` },
-    { value: 'before', label: $localize`:@@repayment.before:Fără rambursare` }
+    { value: 'after', label: $localize`:@@repayment.after:Cu rambursare`, short: $localize`:@@compare.with:Cu` },
+    { value: 'before', label: $localize`:@@repayment.before:Fără rambursare`, short: $localize`:@@compare.without:Fără` },
+    { value: 'compare', label: $localize`:@@calculator.compare:Comparație` }
   ];
   protected readonly periodHint = $localize`:@@effect.periodHint:Plătești aceeași rată și termini mai devreme. De obicei economisești mai mult.`;
   protected readonly paymentHint = $localize`:@@effect.paymentHint:Termini la aceeași dată, dar cu o rată lunară mai mică.`;
