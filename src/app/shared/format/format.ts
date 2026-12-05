@@ -79,10 +79,17 @@ export class DurationPipe implements PipeTransform {
   }
 }
 
-/** Reads "5,5", "5.5", "250 000" or "250.000,50" the way people type them. */
-export function parseNumber(text: string): number | null {
+/**
+ * Reads "5,5", "5.5", "250 000" or "250.000,50" the way people type them.
+ * With a locale, a lone group of its thousands separator ("250.000" in Romanian) means thousands.
+ */
+export function parseNumber(text: string, locale?: string): number | null {
   let s = text.replace(/[\s\u00a0']/g, '');
   if (!s) return null;
+  if (locale) {
+    const group = (1.5).toLocaleString(locale).includes(',') ? '\\.' : ',';
+    if (new RegExp(`^-?[1-9]\\d{0,2}(${group}\\d{3})+$`).test(s)) s = s.replace(new RegExp(group, 'g'), '');
+  }
   const lastComma = s.lastIndexOf(',');
   const lastDot = s.lastIndexOf('.');
   if (lastComma > -1 && lastDot > -1) {

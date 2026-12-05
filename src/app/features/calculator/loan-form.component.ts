@@ -31,7 +31,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
           [suffix]="currency.selected().symbol"
           [invalid]="invalid('amount')"
           i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
-          placeholder="250000" />
+          [placeholder]="decimal(250000)" />
 
         <div class="grid gap-3">
           <app-number-field
