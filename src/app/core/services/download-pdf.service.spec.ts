@@ -41,6 +41,14 @@ describe('DownloadPdfService.definition', () => {
     expect(rows[12][4]).toBe('0.00');
   });
 
+  it('adds a date column when the first payment month is known', () => {
+    const doc = setup().definition({ terms, type: 'annuity', schedule: buildSchedule(terms, 'annuity'), start: '2027-01' });
+    const rows = schedule(doc);
+    expect(rows[0]).toEqual(['Luna', 'Data', 'Rată', 'Principal', 'Dobândă', 'Sold rămas']);
+    expect(rows[1].slice(0, 3)).toEqual(['1', 'Jan 2027', '1,032.80']);
+    expect(doc.content[3].table.body[1].map((cell: any) => cell.alignment).slice(0, 3)).toEqual(['left', 'left', 'right']);
+  });
+
   it('loads pdfmake with its fonts when the first PDF is requested', async () => {
     const pdfMake = await (setup() as any).loadPdfMake();
     expect(typeof pdfMake.createPdf).toBe('function');

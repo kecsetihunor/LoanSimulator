@@ -1,12 +1,14 @@
 import { Injectable, LOCALE_ID, inject } from '@angular/core';
 import { LoanTerms, RepaymentType, Schedule } from '@core/loan/loan-engine';
-import { formatMonths } from '@app/shared/format/format';
+import { formatMonths, formatPaymentMonth } from '@app/shared/format/format';
 import { CurrencyService } from './currency.service';
 
 export interface PdfRequest {
   terms: LoanTerms;
   type: RepaymentType;
   schedule: Schedule;
+  /** Month of the first payment ("2027-01"), for a date column. */
+  start?: string | null;
 }
 
 /** Builds and downloads the schedule as a PDF. */
@@ -23,7 +25,7 @@ export class DownloadPdfService {
   }
 
   /** The PDF content; separate from download() so it can be tested. */
-  definition({ terms, type, schedule }: PdfRequest): any {
+  definition({ terms, type, schedule, start }: PdfRequest): any {
     const symbol = this.currencies.selected().symbol;
     const number = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const n = (value: number) => number.format(value);
@@ -57,14 +59,20 @@ export class DownloadPdfService {
     );
 
     const headers = [
-      $localize`:@@schedule.month:Luna`, $localize`:@@schedule.payment:Rată`, $localize`:@@schedule.principal:Principal`,
+      $localize`:@@schedule.month:Luna`,
+      ...(start ? [$localize`:@@schedule.date:Data`] : []),
+      $localize`:@@schedule.payment:Rată`, $localize`:@@schedule.principal:Principal`,
       $localize`:@@schedule.interest:Dobândă`,
       ...(hasInsurance ? [$localize`:@@schedule.insurance:Asigurare`] : []),
       ...(hasExtra ? [$localize`:@@schedule.extra:Rambursare`] : []),
       $localize`:@@schedule.balance:Sold rămas`
     ];
+    /** Month, and the date when known, are text on the left; the rest are amounts. */
+    const textColumns = start ? 2 : 1;
     const body = schedule.rows.map(row => [
-      String(row.month), n(row.payment), n(row.principal), n(row.interest),
+      String(row.month),
+      ...(start ? [formatPaymentMonth(start, row.month, this.locale)] : []),
+      n(row.payment), n(row.principal), n(row.interest),
       ...(hasInsurance ? [n(row.insurance ?? 0)] : []),
       ...(hasExtra ? [row.extra ? n(row.extra) : ''] : []),
       n(row.remainingBalance)
@@ -83,10 +91,10 @@ export class DownloadPdfService {
         {
           table: {
             headerRows: 1,
-            widths: headers.map((_, i) => i === 0 ? 'auto' : '*'),
+            widths: headers.map((_, i) => i < textColumns ? 'auto' : '*'),
             // Headers use the same alignment as their values, so each title sits above its numbers.
             body: [headers, ...body].map((row, r) =>
-              row.map((text, i) => ({ text, bold: r === 0, alignment: i === 0 ? 'left' : 'right' })))
+              row.map((text, i) => ({ text, bold: r === 0, alignment: i < textColumns ? 'left' : 'right' })))
           },
           layout: {
             fillColor: (row: number) => row === 0 ? '#f5f5f5' : null,

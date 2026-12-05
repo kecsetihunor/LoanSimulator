@@ -104,3 +104,29 @@ export function parseNumber(text: string, locale?: string): number | null {
   const value = Number(s);
   return Number.isFinite(value) ? value : null;
 }
+
+/** "2027-01" → the month of payment `month` (1 = the first payment), as a Date on its first day. */
+export function paymentDate(start: string, month: number): Date {
+  const [year, first] = start.split('-').map(Number);
+  return new Date(year, first - 1 + month - 1, 1);
+}
+
+/** Payment `month` as "ian. 2027" / "Jan 2027". */
+export function formatPaymentMonth(start: string, month: number, locale: string, style: 'short' | 'long' = 'short'): string {
+  return new Intl.DateTimeFormat(locale, { month: style, year: 'numeric' }).format(paymentDate(start, month));
+}
+
+/** Calendar year(s) of loan year `year`: "2027", or "2027–2028" when it spans two. */
+export function formatLoanYear(start: string, year: number): string {
+  const from = paymentDate(start, (year - 1) * 12 + 1).getFullYear();
+  const to = paymentDate(start, year * 12).getFullYear();
+  return from === to ? String(from) : `${from}–${to}`;
+}
+
+/** The month after `today`, as "2027-01". */
+export function nextMonth(today = new Date()): string {
+  const date = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+export const START_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;

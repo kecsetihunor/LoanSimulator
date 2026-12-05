@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, input, signal } from '@angular/core';
 import { ScheduleRow } from '@core/loan/loan-engine';
 import { CurrencyService } from '@core/services/currency.service';
-import { NumPipe } from '../format/format';
+import { NumPipe, formatLoanYear, formatPaymentMonth } from '../format/format';
 import { SegmentedComponent, SegmentOption } from './segmented.component';
 
 interface TableRow {
@@ -33,9 +33,10 @@ type View = 'months' | 'years';
       </p>
     </div>
 
-    <div class="relative w-full overflow-x-auto rounded-md border">
+    <!-- Expanded, the table scrolls in its own box so the header stays in view. -->
+    <div class="relative w-full overflow-auto rounded-md border" [style.max-height]="expanded() ? '70vh' : null">
       <table class="w-full caption-bottom text-sm">
-        <thead class="sticky top-0 bg-muted/60 backdrop-blur [&_th]:h-10 [&_th]:px-3 [&_th]:font-medium [&_th]:whitespace-nowrap [&_th]:text-muted-foreground">
+        <thead class="sticky top-0 z-10 bg-muted [&_th]:h-10 [&_th]:px-3 [&_th]:font-medium [&_th]:whitespace-nowrap [&_th]:text-muted-foreground">
           <tr class="border-b">
             <th class="text-left">{{ view() === 'months' ? monthLabel : yearLabel }}</th>
             <th class="text-right" i18n="@@schedule.payment">Rată</th>
@@ -55,6 +56,9 @@ type View = 'months' | 'years';
             <tr class="border-b transition-colors last:border-0 hover:bg-muted/50" [class]="row.extra > 0 ? 'bg-muted/40' : ''">
               <td class="num">
                 {{ row.label }}
+                @if (start(); as start) {
+                  <span class="ml-2 font-sans text-xs text-muted-foreground">{{ view() === 'months' ? month(start, row.label) : loanYear(start, row.label) }}</span>
+                }
                 @if (row.rateChange) {
                   <span class="badge ml-1 font-sans" i18n="@@schedule.newRate">rată nouă</span>
                 }
@@ -91,6 +95,18 @@ type View = 'months' | 'years';
 export class ScheduleTableComponent {
   protected readonly currency = inject(CurrencyService);
   readonly rows = input.required<ScheduleRow[]>();
+
+  /** Month of the first payment ("2027-01"), to show dates next to the numbers. */
+  readonly start = input<string | null>(null);
+  private readonly locale = inject(LOCALE_ID);
+
+  protected month(start: string, month: number): string {
+    return formatPaymentMonth(start, month, this.locale);
+  }
+
+  protected loanYear(start: string, year: number): string {
+    return formatLoanYear(start, year);
+  }
 
   protected readonly preview = 12;
   protected readonly view = signal<View>('months');

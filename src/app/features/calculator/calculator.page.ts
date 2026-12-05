@@ -1,16 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
 import { LucideFileDown, LucideTrendingDown } from '@lucide/angular';
 import { RepaymentType, Schedule, buildSchedule } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
-import { DurationPipe, MoneyPipe, PercentPipe } from '@app/shared/format/format';
+import { DurationPipe, MoneyPipe, PercentPipe, formatPaymentMonth } from '@app/shared/format/format';
 import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
 import { LoanFormComponent } from './loan-form.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
 import { CompareTableComponent } from '@app/shared/ui/compare-table.component';
+import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
 
 /** Which schedule is shown: one payment type, or both side by side. */
 type ScheduleView = RepaymentType | 'compare';
@@ -27,12 +28,14 @@ interface Option {
   selector: 'app-calculator-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucideFileDown, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent],
+    LucideFileDown, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
   template: `
     <app-page-header
       i18n-title="@@calculator.title" title="Calculator de credit"
       i18n-description="@@calculator.description"
-      description="Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă." />
+      description="Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.">
+      <app-share-button />
+    </app-page-header>
 
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
       <div class="lg:sticky lg:top-20">
@@ -94,7 +97,10 @@ interface Option {
             <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
               <div class="grid gap-1.5">
                 <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
-                <p class="card-description">{{ selected().schedule.totals.months | duration }}</p>
+                <p class="card-description">
+                  {{ selected().schedule.totals.months | duration }} ·
+                  <ng-container i18n="@@schedule.lastPayment">ultima rată în {{ lastPayment() }}</ng-container>
+                </p>
               </div>
               @if (type() !== 'compare') {
               <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
@@ -108,9 +114,9 @@ interface Option {
             </div>
             <div class="card-content">
               @if (type() === 'compare') {
-                <app-compare-table [annuity]="options[0].schedule.rows" [linear]="options[1].schedule.rows" />
+                <app-compare-table [annuity]="options[0].schedule.rows" [linear]="options[1].schedule.rows" [start]="start()" />
               } @else {
-                <app-schedule-table [rows]="selected().schedule.rows" />
+                <app-schedule-table [rows]="selected().schedule.rows" [start]="start()" />
               }
             </div>
           </section>
@@ -126,7 +132,10 @@ export class CalculatorPage {
   private readonly pdf = inject(DownloadPdfService);
   protected readonly currency = inject(CurrencyService);
 
+  private readonly locale = inject(LOCALE_ID);
   protected readonly type = signal<ScheduleView>('annuity');
+  protected readonly start = computed(() => this.store.loan().startMonth);
+  protected readonly lastPayment = computed(() => formatPaymentMonth(this.start(), this.selected().schedule.totals.months, this.locale, 'long'));
   protected readonly insurance = computed(() => this.store.terms()?.insuranceRate != null);
 
   protected readonly typeOptions: SegmentOption<RepaymentType>[] = [
@@ -178,6 +187,6 @@ export class CalculatorPage {
 
   protected downloadPdf(): void {
     const { type, schedule } = this.selected();
-    this.pdf.download({ terms: this.store.terms()!, type, schedule });
+    this.pdf.download({ terms: this.store.terms()!, type, schedule, start: this.start() });
   }
 }

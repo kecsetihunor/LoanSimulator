@@ -48,6 +48,14 @@ describe('CalculatorPage', () => {
     expect(text(el)).not.toContain('Aceeași rată în fiecare lună');
   });
 
+  it('dates the schedule from the first payment month', async () => {
+    const { el, store, settle } = await render(CalculatorPage);
+    store.update({ startMonth: '2027-01' });
+    await settle();
+    expect(text(el.querySelector('app-schedule-table tbody tr')!)).toMatch(/^1 ian. 2027/);
+    expect(text(el)).toContain('25 de ani · ultima rată în decembrie 2051');
+  });
+
   it('shows the schedule and switches it to decreasing payments', async () => {
     const { el, settle, button } = await render(CalculatorPage);
     const firstRow = () => text(el.querySelector('tbody tr')!);
@@ -140,6 +148,16 @@ describe('RepaymentPage', () => {
     expect(rows()).toBe(300);
   });
 
+  it('names the month of the repayment', async () => {
+    const { el, store, settle } = await render(RepaymentPage);
+    store.update({ startMonth: '2027-01' });
+    await settle();
+    expect(text(el)).toContain('După rata din decembrie 2027.');
+    store.updateRepayment({ afterMonth: 0 });
+    await settle();
+    expect(text(el)).toContain('Înainte de prima rată (ianuarie 2027).');
+  });
+
   it('puts the loan details before the repayment', async () => {
     const { el } = await render(RepaymentPage);
     const titles = [...el.querySelectorAll('.card-title')].map(text);
@@ -159,5 +177,21 @@ describe('AboutPage', () => {
   it('explains how results are calculated', async () => {
     const { el } = await render(AboutPage);
     expect(text(el)).toContain('Cum calculăm');
+  });
+});
+
+describe('ShareButton', () => {
+  beforeEach(() => clearCookies());
+
+  it('copies a link to the page with the loan in it', async () => {
+    const { el, button, settle } = await render(CalculatorPage);
+    const write = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: write }, configurable: true });
+    button('Copiază linkul').click();
+    await settle();
+    await new Promise(r => setTimeout(r));
+    await settle();
+    expect(write.mock.lastCall![0]).toMatch(/\?a=250000&n=300&r=5\.5&s=\d{4}-\d{2}$/);
+    expect(text(el.querySelector('app-share-button')!)).toContain('Link copiat');
   });
 });
