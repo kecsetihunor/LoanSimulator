@@ -62,11 +62,14 @@
       <trans-unit id="offers.cheapestWhole" datatype="html">
         <source>Cea mai ieftină până la final: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Față de <x id="INTERPOLATION_1" equiv-text="{{ v.second }}"/> economisești</source>
       </trans-unit>
+      <trans-unit id="offers.collapse" datatype="html">
+        <source>Ascunde câmpurile</source>
+      </trans-unit>
       <trans-unit id="offers.cost" datatype="html">
         <source>Cost (dobândă, asigurare, comisioane)</source>
       </trans-unit>
       <trans-unit id="offers.costHint" datatype="html">
-        <source>Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele. Nu include un eventual comision de rambursare anticipată.</source>
+        <source>Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele, plus comisionul de rambursare anticipată dacă închizi creditul înainte de final.</source>
       </trans-unit>
       <trans-unit id="offers.defaultName" datatype="html">
         <source>Oferta <x id="NUMBER" equiv-text="index + 1"/></source>
@@ -80,8 +83,20 @@
       <trans-unit id="offers.detailsTitle" datatype="html">
         <source>Detalii</source>
       </trans-unit>
+      <trans-unit id="offers.earlyFee" datatype="html">
+        <source>Comision de rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="offers.earlyFeeError" datatype="html">
+        <source>Introdu un procent între 0 și 10.</source>
+      </trans-unit>
+      <trans-unit id="offers.earlyFeeHint" datatype="html">
+        <source>Dacă închizi creditul mai devreme: procent din soldul rămas.</source>
+      </trans-unit>
       <trans-unit id="offers.excluded" datatype="html">
         <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ item.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> nu apare în comparație. De completat sau corectat: <x id="INTERPOLATION_1" equiv-text="{{ item.fields }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="offers.expand" datatype="html">
+        <source>Arată câmpurile</source>
       </trans-unit>
       <trans-unit id="offers.feeError" datatype="html">
         <source>Introdu o sumă de cel puțin 0.</source>
@@ -128,6 +143,18 @@
       <trans-unit id="offers.name" datatype="html">
         <source>Numele ofertei</source>
       </trans-unit>
+      <trans-unit id="offers.open" datatype="html">
+        <source>Deschide în calculator</source>
+      </trans-unit>
+      <trans-unit id="offers.openHint" datatype="html">
+        <source>Vezi scadențarul. Comisioanele nu apar în calculator.</source>
+      </trans-unit>
+      <trans-unit id="offers.pdfVerdictFor" datatype="html">
+        <source>Cea mai ieftină dacă păstrezi creditul <x id="HORIZON" equiv-text="this.horizonText()"/>: <x id="WINNER" equiv-text="v.winner"/>, cu <x id="SAVING" equiv-text="money(v.saving)"/> mai puțin decât <x id="SECOND" equiv-text="v.second"/>.</source>
+      </trans-unit>
+      <trans-unit id="offers.pdfVerdictWhole" datatype="html">
+        <source>Cea mai ieftină până la final: <x id="WINNER" equiv-text="v.winner"/>, cu <x id="SAVING" equiv-text="money(v.saving)"/> mai puțin decât <x id="SECOND" equiv-text="v.second"/>.</source>
+      </trans-unit>
       <trans-unit id="offers.remove" datatype="html">
         <source>Șterge oferta</source>
       </trans-unit>
@@ -139,6 +166,27 @@
       </trans-unit>
       <trans-unit id="offers.same" datatype="html">
         <source>Ofertele costă la fel pe această perioadă.</source>
+      </trans-unit>
+      <trans-unit id="offers.seeResult" datatype="html">
+        <source>Vezi rezultatul</source>
+      </trans-unit>
+      <trans-unit id="offers.shortcut" datatype="html">
+        <source>Cea mai ieftină: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      </trans-unit>
+      <trans-unit id="offers.summaryEarly" datatype="html">
+        <source>rambursare anticipată <x id="RATE" equiv-text="n(form.earlyFee)"/>%</source>
+      </trans-unit>
+      <trans-unit id="offers.summaryEmpty" datatype="html">
+        <source>Necompletată</source>
+      </trans-unit>
+      <trans-unit id="offers.summaryFees" datatype="html">
+        <source>comisioane <x id="UPFRONT" equiv-text="n(upfront)"/> <x id="SYMBOL" equiv-text="symbol"/> + <x id="MONTHLY" equiv-text="n(monthly)"/> <x id="SYMBOL" equiv-text="symbol"/>/lună</source>
+      </trans-unit>
+      <trans-unit id="offers.summaryInsurance" datatype="html">
+        <source>asigurare <x id="RATE" equiv-text="n(form.insuranceRate)"/>%</source>
+      </trans-unit>
+      <trans-unit id="offers.summaryVariable" datatype="html">
+        <source><x id="RATE" equiv-text="n(form.rate)"/>% fixă <x id="FIXED" equiv-text="formatDuration(form.fixedMonths, this.locale)"/>, apoi <x id="VARIABLE" equiv-text="n(form.variableRate)"/>%</source>
       </trans-unit>
       <trans-unit id="offers.title" datatype="html">
         <source>Compară oferte</source>
@@ -274,6 +322,9 @@
       </trans-unit>
       <trans-unit id="form.lastPayment" datatype="html">
         <source>Ultima rată: <x id="INTERPOLATION" equiv-text="{{ last }}"/></source>
+      </trans-unit>
+      <trans-unit id="form.missing" datatype="html">
+        <source>Obligatoriu pentru calcul.</source>
       </trans-unit>
       <trans-unit id="form.months" datatype="html">
         <source>Perioada</source>

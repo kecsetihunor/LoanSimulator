@@ -49,6 +49,16 @@ describe('DownloadPdfService.definition', () => {
     expect(doc.content[3].table.body[1].map((cell: any) => cell.alignment).slice(0, 3)).toEqual(['left', 'left', 'right']);
   });
 
+  it('lays out a report with details, text and a table', () => {
+    const doc = setup().reportDefinition([
+      { title: 'Loan', details: [['Amount', '1 lei']], text: 'Cheapest: A' },
+      { title: 'Costs', table: { headers: ['', 'A', 'B'], rows: [['3 years', '10', '20']] } }
+    ]);
+    expect(doc.content.map((c: any) => c.text ?? (c.table ? 'table' : '?'))).toEqual(['Loan', 'Cheapest: A', 'table', 'Costs', 'table']);
+    const body = doc.content[4].table.body;
+    expect(body[1].map((c: any) => [c.text, c.alignment])).toEqual([['3 years', 'left'], ['10', 'right'], ['20', 'right']]);
+  });
+
   it('loads pdfmake with its fonts when the first PDF is requested', async () => {
     const pdfMake = await (setup() as any).loadPdfMake();
     expect(typeof pdfMake.createPdf).toBe('function');

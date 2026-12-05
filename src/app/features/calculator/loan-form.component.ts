@@ -16,7 +16,10 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
       <div class="card-header grid-cols-[1fr_auto] items-start">
         <div class="grid gap-1.5">
           <h2 class="card-title" i18n="@@form.title">Detalii credit</h2>
-          <p class="card-description" i18n="@@form.description">Rezultatele se actualizează pe măsură ce scrii.</p>
+          <p class="card-description">
+            <ng-container i18n="@@form.description">Rezultatele se actualizează pe măsură ce scrii.</ng-container>
+            <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+          </p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm -mt-1 text-muted-foreground" (click)="store.reset()">
           <svg lucideRotateCcw></svg>
@@ -29,7 +32,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
           i18n-label="@@form.amount" label="Suma creditului"
           [value]="loan().amount" (valueChange)="set('amount', $event)"
           [suffix]="currency.selected().symbol"
-          [invalid]="invalid('amount')"
+          [invalid]="invalid('amount')" [required]="true" [missing]="missingText"
           i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
           [placeholder]="decimal(250000)" />
 
@@ -39,7 +42,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
             [value]="loan().months" (valueChange)="set('months', $event)"
             i18n-suffix="@@form.monthsSuffix" suffix="luni"
             [integer]="true"
-            [invalid]="invalid('months')"
+            [invalid]="invalid('months')" [required]="true" [missing]="missingText"
             i18n-error="@@form.monthsError" error="Alege între 1 și 480 de luni (40 de ani)."
             [hint]="loan().months ? (loan().months | duration) : ''"
             placeholder="300" />
@@ -74,7 +77,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
           [label]="loan().variable ? fixedRateLabel : rateLabel"
           [value]="loan().rate" (valueChange)="set('rate', $event)"
           suffix="%"
-          [invalid]="invalid('rate')"
+          [invalid]="invalid('rate')" [required]="true" [missing]="missingText"
           i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%."
           i18n-hint="@@form.rateHint" hint="Dobânda anuală, de exemplu 5,5."
           [placeholder]="decimal(5.5)" />
@@ -92,7 +95,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
                 [value]="loan().fixedMonths" (valueChange)="set('fixedMonths', $event)"
                 i18n-suffix="@@form.monthsSuffix" suffix="luni"
                 [integer]="true"
-                [invalid]="invalid('fixedMonths')"
+                [invalid]="invalid('fixedMonths')" [required]="true" [missing]="missingText"
                 i18n-error="@@form.fixedMonthsError" error="Cel mult cât perioada creditului."
                 [hint]="loan().fixedMonths ? (loan().fixedMonths | duration) : ''"
                 placeholder="36" />
@@ -100,7 +103,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
                 i18n-label="@@form.variableRate" label="Dobânda variabilă"
                 [value]="loan().variableRate" (valueChange)="set('variableRate', $event)"
                 suffix="%"
-                [invalid]="invalid('variableRate')"
+                [invalid]="invalid('variableRate')" [required]="true" [missing]="missingText"
                 i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%."
                 i18n-hint="@@form.variableRateHint" hint="Estimarea ta pentru restul perioadei."
                 [placeholder]="decimal(6.5)" />
@@ -118,7 +121,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
               i18n-label="@@form.insuranceRate" label="Asigurare lunară"
               [value]="loan().insuranceRate" (valueChange)="set('insuranceRate', $event)"
               suffix="%"
-              [invalid]="invalid('insuranceRate')"
+              [invalid]="invalid('insuranceRate')" [required]="true" [missing]="missingText"
               i18n-error="@@form.insuranceError" error="Introdu un procent între 0 și 5."
               i18n-hint="@@form.insuranceHint" hint="De exemplu 0,03 înseamnă 30 lei pe lună la un sold de 100.000 lei."
               [placeholder]="decimal(0.03)" />
@@ -162,6 +165,7 @@ export class LoanFormComponent {
     this.store.update({ startMonth: `${year}-${String(month).padStart(2, '0')}` });
   }
 
+  protected readonly missingText = $localize`:@@form.missing:Obligatoriu pentru calcul.`;
   protected readonly rateLabel = $localize`:@@form.rate:Dobânda`;
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;
 

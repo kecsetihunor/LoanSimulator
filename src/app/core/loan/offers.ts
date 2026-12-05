@@ -14,6 +14,8 @@ export interface Offer {
   upfrontFee: number | null;
   /** Fee added to every payment (account, administration). */
   monthlyFee: number | null;
+  /** Fee for closing the loan early, as a percent of the balance repaid. */
+  earlyFee?: number | null;
 }
 
 export interface OfferResult {
@@ -65,10 +67,15 @@ export function evaluateOffer(terms: LoanTerms, type: RepaymentType, offer: Offe
   };
 }
 
-/** What the loan costs if it is kept `months` months (then repaid or refinanced): interest, insurance and fees so far. */
+/**
+ * What the loan costs if it is kept `months` months, then repaid or refinanced: interest, insurance and fees so far,
+ * plus the early repayment fee on the balance left when that is before the end.
+ */
 export function costUntil(result: OfferResult, offer: Offer, months: number): number {
   const monthlyFee = offer.monthlyFee ?? 0;
-  return result.schedule.rows
-    .filter(r => r.month <= months)
+  const rows = result.schedule.rows;
+  const kept = rows.filter(r => r.month <= months)
     .reduce((sum, r) => sum + r.interest + (r.insurance ?? 0) + monthlyFee, offer.upfrontFee ?? 0);
+  const left = months < rows.length ? rows[months - 1]?.remainingBalance ?? 0 : 0;
+  return kept + left * (offer.earlyFee ?? 0) / 100;
 }
