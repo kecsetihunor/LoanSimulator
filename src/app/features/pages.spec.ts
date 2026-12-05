@@ -218,10 +218,20 @@ describe('OffersPage', () => {
   it('asks for the variable rate when the fixed period is shorter than the loan', async () => {
     const { el, settle } = await render(OffersPage);
     const offers = TestBed.inject(OfferStore);
-    offers.update(offers.offers()[1].id, { fixedMonths: 60 });
+    const second = () => el.querySelector('[data-test="offer-1"]')!;
+    expect(text(second())).not.toContain('Perioada cu dobândă fixă');
+    (second().querySelector('[role="switch"]') as HTMLButtonElement).click();
     await settle();
-    expect(text(el.querySelector('[data-test="offer-1"]')!)).toContain('Dobânda variabilă');
+    expect(text(second())).toContain('Perioada cu dobândă fixă');
+    expect(offers.offers()[1].fixedMonths).toBe(36);
+    // Incomplete until the variable rate is typed.
     expect(el.querySelector('[data-test="incomplete"]')).not.toBeNull();
+    offers.update(offers.offers()[1].id, { variableRate: 7 });
+    await settle();
+    expect(el.querySelector('[data-test="incomplete"]')).toBeNull();
+    offers.update(offers.offers()[1].id, { fixedMonths: 400 });
+    await settle();
+    expect(text(second())).toContain('Mai scurtă decât perioada creditului.');
     offers.reset();
   });
 });
