@@ -84,7 +84,9 @@ export class DownloadPdfService {
           table: {
             headerRows: 1,
             widths: headers.map((_, i) => i === 0 ? 'auto' : '*'),
-            body: [headers.map(text => ({ text, bold: true })), ...body.map(r => r.map((text, i) => ({ text, alignment: i === 0 ? 'left' : 'right' })))]
+            // Headers use the same alignment as their values, so each title sits above its numbers.
+            body: [headers, ...body].map((row, r) =>
+              row.map((text, i) => ({ text, bold: r === 0, alignment: i === 0 ? 'left' : 'right' })))
           },
           layout: {
             fillColor: (row: number) => row === 0 ? '#f5f5f5' : null,
