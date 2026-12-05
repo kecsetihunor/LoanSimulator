@@ -56,6 +56,25 @@ describe('CompareTableComponent', () => {
     expect(text([...el.querySelectorAll('button')].find(b => text(b).startsWith('Arată toate'))!)).toBe('Arată toate cele 25 rânduri');
   });
 
+  it('shows the insurance of both payment types when the loan has insurance', async () => {
+    const { el, annuity, linear } = await setup({ ...terms, insuranceRate: 0.03 });
+    const headers = [...el.querySelectorAll('thead th')].map(text);
+    expect(headers).toContain('Asigurare');
+    const cells = [...el.querySelectorAll('tbody tr')][0].querySelectorAll('td');
+    expect(cells).toHaveLength(9);
+    expect(text(cells[5])).toBe('75.00');
+    expect(text(cells[6])).toBe('75.00');
+    expect(annuity.rows[0].insurance).toBeCloseTo(75, 2);
+    expect(linear.rows[1].insurance).toBeCloseTo(249166.67 * 0.0003, 2);
+    expect(text(el.querySelector('.hint')!)).toContain('Ratele includ asigurarea');
+  });
+
+  it('leaves the insurance columns out without insurance', async () => {
+    const { el } = await setup(terms);
+    expect([...el.querySelectorAll('thead th')].map(text)).not.toContain('Asigurare');
+    expect(text(el.querySelector('.hint')!)).not.toContain('asigurarea');
+  });
+
   it('shows no break-even note when both payment types cost the same', async () => {
     const { el, component } = await setup({ amount: 1200, months: 12, annualRate: 0 });
     expect(component.breakEven()).toBeNull();

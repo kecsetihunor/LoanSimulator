@@ -27,6 +27,9 @@ type View = 'months' | 'years';
       <app-segmented [options]="views" [(value)]="view" i18n-label="@@schedule.viewLabel" label="Afișare scadențar" />
       <p class="hint">
         <ng-container i18n="@@schedule.currency">Sume în {{ currency.selected().code }}</ng-container>
+        @if (hasInsurance()) {
+          <span class="max-sm:block"><span class="max-sm:hidden"> · </span><ng-container i18n="@@schedule.includesInsurance">Ratele includ asigurarea</ng-container></span>
+        }
       </p>
     </div>
 

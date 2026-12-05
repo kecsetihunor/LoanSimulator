@@ -12,6 +12,9 @@ export interface CompareRow {
   difference: number;
   /** Running total of `difference` up to and including this row. */
   cumulative: number;
+  /** Insurance included in each payment (0 without insurance). */
+  annuityInsurance: number;
+  linearInsurance: number;
   annuityBalance: number;
   linearBalance: number;
 }
@@ -28,6 +31,9 @@ type View = 'months' | 'years';
       <app-segmented [options]="views" [(value)]="view" i18n-label="@@schedule.viewLabel" label="Afișare scadențar" />
       <p class="hint">
         <ng-container i18n="@@schedule.currency">Sume în {{ currency.selected().code }}</ng-container>
+        @if (hasInsurance()) {
+          <span class="max-sm:block"><span class="max-sm:hidden"> · </span><ng-container i18n="@@schedule.includesInsurance">Ratele includ asigurarea</ng-container></span>
+        }
       </p>
     </div>
 
@@ -45,12 +51,19 @@ type View = 'months' | 'years';
             <th class="text-center" colspan="3" i18n="@@schedule.payment">Rată</th>
             <th class="text-right" rowspan="2" i18n="@@compare.cumulative" i18n-title="@@compare.cumulativeHelp"
                 title="Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.">Diferență cumulată</th>
+            @if (hasInsurance()) {
+              <th class="text-center" colspan="2" i18n="@@schedule.insurance">Asigurare</th>
+            }
             <th class="text-center" colspan="2" i18n="@@schedule.balance">Sold rămas</th>
           </tr>
           <tr class="border-b">
             <th class="text-right" i18n="@@compare.annuity">Egale</th>
             <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
             <th class="text-right" i18n="@@compare.difference">Diferență</th>
+            @if (hasInsurance()) {
+              <th class="text-right" i18n="@@compare.annuity">Egale</th>
+              <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
+            }
             <th class="text-right" i18n="@@compare.annuity">Egale</th>
             <th class="text-right" i18n="@@compare.linear">Descrescătoare</th>
           </tr>
@@ -63,6 +76,10 @@ type View = 'months' | 'years';
               <td class="num text-right">{{ row.linear | num }}</td>
               <td class="num text-right" [class]="tone(row.difference)">{{ signed(row.difference) }}</td>
               <td class="num text-right font-medium" [class]="tone(row.cumulative)">{{ signed(row.cumulative) }}</td>
+              @if (hasInsurance()) {
+                <td class="num text-right">{{ row.annuityInsurance | num }}</td>
+                <td class="num text-right">{{ row.linearInsurance | num }}</td>
+              }
               <td class="num text-right text-muted-foreground">{{ row.annuityBalance | num }}</td>
               <td class="num text-right text-muted-foreground">{{ row.linearBalance | num }}</td>
             </tr>
@@ -92,6 +109,7 @@ export class CompareTableComponent {
   readonly linear = input.required<ScheduleRow[]>();
 
   protected readonly preview = 12;
+  protected readonly hasInsurance = computed(() => [...this.annuity(), ...this.linear()].some(r => r.insurance !== null));
   protected readonly view = signal<View>('months');
   protected readonly expanded = signal(false);
   protected readonly monthLabel = $localize`:@@schedule.month:Luna`;
@@ -113,6 +131,7 @@ export class CompareTableComponent {
       cumulative += linear - annuity;
       rows.push({
         label: i + 1, annuity, linear, difference: linear - annuity, cumulative,
+        annuityInsurance: a[i]?.insurance ?? 0, linearInsurance: l[i]?.insurance ?? 0,
         annuityBalance: a[i]?.remainingBalance ?? 0, linearBalance: l[i]?.remainingBalance ?? 0
       });
     }
@@ -130,6 +149,8 @@ export class CompareTableComponent {
         year.annuity += row.annuity;
         year.linear += row.linear;
         year.difference += row.difference;
+        year.annuityInsurance += row.annuityInsurance;
+        year.linearInsurance += row.linearInsurance;
         year.cumulative = row.cumulative;
         year.annuityBalance = row.annuityBalance;
         year.linearBalance = row.linearBalance;

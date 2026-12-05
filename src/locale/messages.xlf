@@ -233,6 +233,9 @@
       <trans-unit id="pdf.restMonths" datatype="html">
         <source>restul de <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></source>
       </trans-unit>
+      <trans-unit id="schedule.includesInsurance" datatype="html">
+        <source>Ratele includ asigurarea</source>
+      </trans-unit>
       <trans-unit id="schedule.insurance" datatype="html">
         <source>Asigurare</source>
       </trans-unit>
