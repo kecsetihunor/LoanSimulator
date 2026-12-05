@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
 import { LucideFileDown, LucidePiggyBank } from '@lucide/angular';
-import { RepaymentEffect, RepaymentType, compareRepayment } from '@core/loan/loan-engine';
+import { RepaymentEffect, RepaymentType, ScheduleRow, compareRepayment } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
@@ -85,6 +85,9 @@ type Which = 'before' | 'after';
                 <p class="text-sm text-muted-foreground">
                   @if (result.after.totals.months === 0) {
                     <ng-container i18n="@@repayment.paidOff">Creditul este achitat integral. Felicitări!</ng-container>
+                  } @else if (result.monthsSaved > 0 && !samePayment()) {
+                    <!-- The rate changes right after the repayment, or the loan ends in the next month. -->
+                    <ng-container i18n="@@repayment.shorterNewPayment">Termini cu {{ result.monthsSaved | duration }} mai devreme. Rata următoare: {{ result.paymentAfter | money: currency.selected() }} în loc de {{ result.paymentBefore | money: currency.selected() }}.</ng-container>
                   } @else if (result.monthsSaved > 0) {
                     <ng-container i18n="@@repayment.shorter">Termini cu {{ result.monthsSaved | duration }} mai devreme, cu aceeași rată.</ng-container>
                   } @else {
@@ -230,6 +233,15 @@ export class RepaymentPage {
     const terms = this.store.terms();
     const extras = this.store.extraPayments();
     return terms && extras ? compareRepayment(terms, this.repayment().type, extras) : null;
+  });
+
+  /** Whether the next payment's principal and interest stay the same (insurance falls with the balance anyway). */
+  protected readonly samePayment = computed(() => {
+    const result = this.result();
+    const month = this.store.extraPayments()?.[0]?.afterMonth;
+    if (!result || month === undefined) return true;
+    const core = (rows: ScheduleRow[]) => rows[month] ? rows[month].principal + rows[month].interest : 0;
+    return Math.abs(core(result.after.rows) - core(result.before.rows)) < 0.005;
   });
 
   protected downloadPdf(): void {

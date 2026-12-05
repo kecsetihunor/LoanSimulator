@@ -1,6 +1,6 @@
 import {
   ExtraPayment, LoanTerms, RepaymentEffect, RepaymentType, ScheduleRow,
-  annuityPayment, buildSchedule, compareRepayment, validateTerms
+  annualPercentageRate, annuityPayment, buildSchedule, compareRepayment, validateTerms
 } from './loan-engine';
 
 const sum = (rows: ScheduleRow[], pick: (row: ScheduleRow) => number) => rows.reduce((total, row) => total + pick(row), 0);
@@ -80,6 +80,19 @@ describe('loan engine', () => {
     }
   });
 
+  it('leaves no balance behind, even for large amounts and high rates', () => {
+    for (const months of [1, 12, 300, 480]) {
+      for (const annualRate of [0.01, 5.5, 99]) {
+        for (const type of types) {
+          const { rows, totals } = buildSchedule(fixed(1e8, months, annualRate), type);
+          expect(rows).toHaveLength(months);
+          expect(rows.at(-1)!.remainingBalance).toBe(0);
+          expect(totals.principal).toBeCloseTo(1e8, 4);
+        }
+      }
+    }
+  });
+
   describe('fixed rate', () => {
     it('keeps the annuity payment constant', () => {
       const { rows, totals } = buildSchedule(fixed(100000, 120, 6), 'annuity');
@@ -141,6 +154,13 @@ describe('loan engine', () => {
       expect(buildSchedule(fixed(100000, 120, 6), 'linear').totals.apr).toBeCloseTo(Math.pow(1.005, 12) - 1, 8);
     });
 
+    it('has no finite value when the fees take the whole loan', () => {
+      const { rows } = buildSchedule(fixed(1000, 12, 5), 'annuity');
+      expect(annualPercentageRate(1000, rows, 1000)).toBe(Infinity);
+      expect(annualPercentageRate(1000, rows, 900)).toBeGreaterThan(10);
+      expect(annualPercentageRate(1000, rows, 900)).toBeLessThan(Infinity);
+    });
+
     it('is zero for a free loan and higher with insurance', () => {
       expect(buildSchedule(fixed(1200, 12, 0), 'annuity').totals.apr).toBeCloseTo(0, 8);
       expect(buildSchedule(fixed(100000, 120, 6, 0.03), 'annuity').totals.apr).toBeGreaterThan(0.0617 + 0.003);
@@ -148,7 +168,7 @@ describe('loan engine', () => {
   });
 
   describe('early repayment', () => {
-    // Results the previous app produced for 100,000 over 120 months, 6% fixed (36 months),
+    // Results the previous app produced (one row corrected below) for 100,000 over 120 months, 6% fixed (36 months),
     // 8% variable, 0.03% insurance, 20,000 repaid before the first payment.
     const snapshot: [boolean, RepaymentType, RepaymentEffect, number, number, number, number, number, number, number][] = [
       // variable, type, effect, months, first payment, payments, interest, insurance, saved, base payments
@@ -156,7 +176,9 @@ describe('loan engine', () => {
       [false, 'annuity', 'payment', 120, 912.16, 108174.46, 26579.68, 1594.78, 7043.62, 135218.08],
       [false, 'linear', 'period', 96, 1257.33, 100564.00, 19400.00, 1164.00, 11501.00, 132065.00],
       [false, 'linear', 'payment', 120, 1090.67, 105652.00, 24200.00, 1452.00, 6413.00, 132065.00],
-      [true, 'annuity', 'period', 89, 1134.21, 102944.51, 21783.78, 1160.73, 18536.65, 141481.15],
+      // The previous app kept the original schedule's payment after the rate change (89 months, 18,536.65 saved);
+      // a bank recalculates it on the real balance over the shortened term.
+      [true, 'annuity', 'period', 90, 1134.21, 103311.17, 22134.65, 1176.52, 18169.99, 141481.15],
       [true, 'annuity', 'payment', 120, 912.16, 113184.92, 31572.58, 1612.34, 8296.23, 141481.15],
       [true, 'linear', 'period', 96, 1257.33, 103105.67, 21941.67, 1164.00, 13917.67, 137023.33],
       [true, 'linear', 'payment', 120, 1090.67, 109618.67, 28166.67, 1452.00, 7404.67, 137023.33],
@@ -246,6 +268,54 @@ describe('loan engine', () => {
           }
         });
       }
+    }
+
+    it('spreads the balance over the shortened term when the rate changes after a period repayment', () => {
+      const terms = withVariable(fixed(250000, 300, 5.5), 36, 8);
+      const { after } = compareRepayment(terms, 'annuity', [{ afterMonth: 12, amount: 50000, effect: 'period' }]);
+      const end = after.totals.months;
+      // Same payment until the rate changes, then the bank's new payment for the balance and the months left.
+      expect(after.rows[35].payment).toBeCloseTo(after.rows[0].payment, 8);
+      expect(after.rows[36].payment).toBeCloseTo(annuityPayment(after.rows[35].remainingBalance, end - 36, 8), 8);
+      expect(after.rows.slice(36, -1).every(r => Math.abs(r.payment - after.rows[36].payment) < 1e-6)).toBe(true);
+      // Paying 1535.22 a month, 195,207.77 at 5.5% takes 192 more months: the loan ends after month 204.
+      expect(end).toBe(204);
+    });
+
+    for (const type of types) {
+      it(`repays everything after a period repayment in the last fixed month, when the new rate is higher (${type})`, () => {
+        // At 8% the old payment would not even cover the interest; the term is counted at the rate it was made for.
+        const terms = withVariable(fixed(250000, 300, 5.5), 36, 8);
+        const { rows, totals } = buildSchedule(terms, type, [{ afterMonth: 36, amount: 10000, effect: 'period' }]);
+        expect(totals.months).toBeGreaterThan(250);
+        expect(totals.months).toBeLessThan(300);
+        expect(rows.at(-1)!.remainingBalance).toBe(0);
+        expect(totals.principal + totals.extra).toBeCloseTo(250000, 6);
+      });
+    }
+
+    it('keeps the shortened end when a later repayment lowers the payment', () => {
+      const terms = fixed(250000, 300, 5.5);
+      const shorter = buildSchedule(terms, 'annuity', [{ afterMonth: 12, amount: 50000, effect: 'period' }]);
+      const both = buildSchedule(terms, 'annuity', [
+        { afterMonth: 12, amount: 50000, effect: 'period' },
+        { afterMonth: 24, amount: 1000, effect: 'payment' }
+      ]);
+      expect(both.totals.months).toBe(shorter.totals.months);
+      expect(both.rows[24].payment).toBeLessThan(shorter.rows[24].payment);
+    });
+
+    for (const type of types) {
+      it(`ends with a short last payment when a period repayment leaves less than one month (${type})`, () => {
+        const plain = buildSchedule(fixed(250000, 300, 5.5), type);
+        const left = 100;
+        const amount = plain.rows[11].remainingBalance - left;
+        const { rows, totals } = buildSchedule(fixed(250000, 300, 5.5), type, [{ afterMonth: 12, amount, effect: 'period' }]);
+        expect(totals.months).toBe(13);
+        expect(rows[12].principal).toBeCloseTo(left, 8);
+        expect(rows[12].payment).toBeCloseTo(left * (1 + 5.5 / 1200), 8);
+        expect(totals.principal + totals.extra).toBeCloseTo(250000, 6);
+      });
     }
 
     it('ignores zero repayments', () => {

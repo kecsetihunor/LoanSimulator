@@ -117,9 +117,11 @@ export function rateForMonth(terms: LoanTerms, month: number): number {
 /**
  * Builds the month-by-month schedule.
  *
- * The bank's "plan" (the payment it expects) is tracked separately from the real balance:
- * - it is recalculated at the start, when the rate changes, and after a 'payment' repayment;
- * - a 'period' repayment lowers only the real balance, so the plan's payment stays and the loan ends sooner.
+ * The plan is the payment (equal payments) or the principal step (decreasing payments) that clears the real
+ * balance by `endMonth`. It is worked out again, on the real balance and keeping `endMonth`, at the start, when
+ * the rate changes and after a 'payment' repayment. A 'period' repayment keeps the plan and moves `endMonth`
+ * closer instead, the way a bank shortens the loan; a later rate change then spreads the balance over the
+ * shortened term.
  */
 export function buildSchedule(terms: LoanTerms, type: RepaymentType, extras: ExtraPayment[] = []): Schedule {
   const problems = validateTerms(terms);
@@ -136,18 +138,28 @@ export function buildSchedule(terms: LoanTerms, type: RepaymentType, extras: Ext
 
   const rows: ScheduleRow[] = [];
   let balance = terms.amount;
-  let planBalance = terms.amount;
-  let planPayment = 0;
-  let planPrincipal = 0;
+  let endMonth = terms.months;
+  let payment = 0;
+  let principalStep = 0;
 
+  /** Spreads the balance over the months from `month` to `endMonth`. */
   const replan = (month: number) => {
-    const remaining = terms.months - month + 1;
-    if (planBalance <= EPSILON || remaining <= 0) {
-      planPayment = planPrincipal = 0;
-      return;
-    }
-    planPayment = annuityPayment(planBalance, remaining, rateForMonth(terms, month));
-    planPrincipal = planBalance / remaining;
+    const left = endMonth - month + 1;
+    payment = annuityPayment(balance, left, rateForMonth(terms, month));
+    principalStep = balance / left;
+  };
+
+  /**
+   * How many months the current plan needs to clear the balance after month `afterMonth`. Counted at the rate the
+   * plan was made with: a rate change right after it is handled by replanning in that month.
+   */
+  const monthsNeeded = (afterMonth: number): number => {
+    const r = rateForMonth(terms, Math.max(afterMonth, 1)) / 1200;
+    const exact = type === 'linear' ? balance / principalStep
+      : r === 0 ? balance / payment
+      : -Math.log(1 - balance * r / payment) / Math.log(1 + r);
+    // Rounding noise must not add a month of almost nothing.
+    return Number.isFinite(exact) ? Math.max(1, Math.ceil(exact - 1e-9)) : endMonth - afterMonth;
   };
 
   const applyExtras = (afterMonth: number): number => {
@@ -156,32 +168,33 @@ export function buildSchedule(terms: LoanTerms, type: RepaymentType, extras: Ext
       const amount = Math.min(extra.amount, balance);
       balance -= amount;
       paid += amount;
+      if (balance < EPSILON) {
+        balance = 0;
+        break;
+      }
       if (extra.effect === 'payment') {
-        planBalance = balance;
         replan(afterMonth + 1);
+      } else {
+        endMonth = Math.min(endMonth, afterMonth + monthsNeeded(afterMonth));
       }
     }
-    if (balance < EPSILON) balance = 0;
     return paid;
   };
 
   replan(1);
   applyExtras(0);
 
-  for (let month = 1; month <= terms.months && balance > 0; month++) {
+  for (let month = 1; month <= endMonth && balance > 0; month++) {
     const annualRate = rateForMonth(terms, month);
     if (month > 1 && annualRate !== rateForMonth(terms, month - 1)) {
       replan(month);
     }
 
-    const r = annualRate / 1200;
-    const interest = balance * r;
+    const interest = balance * annualRate / 1200;
     const insurance = terms.insuranceRate != null ? balance * terms.insuranceRate / 100 : null;
-    const scheduled = type === 'annuity' ? planPayment - interest : planPrincipal;
-    const principal = Math.min(balance, Math.max(scheduled, 0));
-
-    // The plan's own balance moves as if no 'period' repayment had happened.
-    planBalance = Math.max(0, planBalance - (type === 'annuity' ? planPayment - planBalance * r : planPrincipal));
+    const scheduled = type === 'annuity' ? payment - interest : principalStep;
+    // The last month clears whatever rounding left over.
+    const principal = month === endMonth ? balance : Math.min(balance, Math.max(scheduled, 0));
 
     balance -= principal;
     if (balance < EPSILON) balance = 0;
@@ -229,10 +242,13 @@ function summarize(amount: number, rows: ScheduleRow[], extraAtStart: number): S
 /**
  * Effective annual rate of the cash flows: the loan is received, then every regular
  * payment and early repayment goes back. Solved by bisection on the monthly rate.
+ * `extraAtStart` is paid back (or charged as a fee) when the loan is received.
  */
 export function annualPercentageRate(amount: number, rows: ScheduleRow[], extraAtStart = 0): number {
+  if (!rows.length) return 0;
   const received = amount - extraAtStart;
-  if (received <= 0 || !rows.length) return 0;
+  // Fees that take the whole loan: no rate makes up for that.
+  if (received <= 0) return Infinity;
 
   const presentValue = (monthly: number) =>
     rows.reduce((pv, row) => pv + (row.payment + row.extra) / Math.pow(1 + monthly, row.month), 0);
@@ -240,6 +256,11 @@ export function annualPercentageRate(amount: number, rows: ScheduleRow[], extraA
   let low = 0;
   let high = 1;
   if (presentValue(low) <= received) return 0;
+  while (presentValue(high) > received) {
+    if (high > 1e6) return Infinity;
+    low = high;
+    high *= 2;
+  }
   for (let i = 0; i < 200 && high - low > 1e-12; i++) {
     const mid = (low + high) / 2;
     if (presentValue(mid) > received) low = mid; else high = mid;
