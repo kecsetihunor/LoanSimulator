@@ -10,6 +10,10 @@ import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.comp
 import { LoanFormComponent } from './loan-form.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
+import { CompareTableComponent } from '@app/shared/ui/compare-table.component';
+
+/** Which schedule is shown: one payment type, or both side by side. */
+type ScheduleView = RepaymentType | 'compare';
 
 interface Option {
   type: RepaymentType;
@@ -23,7 +27,7 @@ interface Option {
   selector: 'app-calculator-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucideFileDown, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent],
+    LucideFileDown, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent],
   template: `
     <app-page-header
       i18n-title="@@calculator.title" title="Calculator de credit"
@@ -92,16 +96,22 @@ interface Option {
                 <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
                 <p class="card-description">{{ selected().schedule.totals.months | duration }}</p>
               </div>
+              @if (type() !== 'compare') {
               <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
                 <svg lucideFileDown></svg>
                 <span>PDF</span>
               </button>
+              }
               <div class="col-span-2">
-                <app-segmented [options]="typeOptions" [(value)]="type" i18n-label="@@calculator.scheduleType" label="Tip de rate" />
+                <app-segmented [options]="scheduleOptions" [(value)]="type" i18n-label="@@calculator.scheduleType" label="Tip de rate" />
               </div>
             </div>
             <div class="card-content">
-              <app-schedule-table [rows]="selected().schedule.rows" />
+              @if (type() === 'compare') {
+                <app-compare-table [annuity]="options[0].schedule.rows" [linear]="options[1].schedule.rows" />
+              } @else {
+                <app-schedule-table [rows]="selected().schedule.rows" />
+              }
             </div>
           </section>
         } @else {
@@ -116,12 +126,17 @@ export class CalculatorPage {
   private readonly pdf = inject(DownloadPdfService);
   protected readonly currency = inject(CurrencyService);
 
-  protected readonly type = signal<RepaymentType>('annuity');
+  protected readonly type = signal<ScheduleView>('annuity');
   protected readonly insurance = computed(() => this.store.terms()?.insuranceRate != null);
 
   protected readonly typeOptions: SegmentOption<RepaymentType>[] = [
     { value: 'annuity', label: $localize`:@@type.annuity:Rate egale` },
     { value: 'linear', label: $localize`:@@type.linear:Rate descrescătoare` }
+  ];
+  protected readonly scheduleOptions: SegmentOption<ScheduleView>[] = [
+    { ...this.typeOptions[0], short: $localize`:@@compare.annuity:Egale` },
+    { ...this.typeOptions[1], short: $localize`:@@compare.linear:Descrescătoare` },
+    { value: 'compare', label: $localize`:@@calculator.compare:Comparație` }
   ];
 
   protected readonly options = computed<Option[] | null>(() => {
@@ -139,7 +154,8 @@ export class CalculatorPage {
     ];
   });
 
-  protected readonly selected = computed(() => this.options()!.find(o => o.type === this.type())!);
+  /** The schedule shown alone; in the comparison, equal payments (used only for the duration). */
+  protected readonly selected = computed(() => this.options()!.find(o => o.type === this.type()) ?? this.options()![0]);
 
   protected readonly cheaper = computed<RepaymentType | null>(() => {
     const [annuity, linear] = this.options() ?? [];
@@ -153,6 +169,7 @@ export class CalculatorPage {
   });
 
   protected downloadPdf(): void {
-    this.pdf.download({ terms: this.store.terms()!, type: this.type(), schedule: this.selected().schedule });
+    const { type, schedule } = this.selected();
+    this.pdf.download({ terms: this.store.terms()!, type, schedule });
   }
 }

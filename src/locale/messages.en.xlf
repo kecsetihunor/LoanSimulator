@@ -2,6 +2,30 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="ro" target-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="compare.annuity" datatype="html">
+        <source>Egale</source>
+        <target>Equal</target>
+      </trans-unit>
+      <trans-unit id="compare.breakEven" datatype="html">
+        <source>Ratele descrescătoare sunt mai mari la început. Din luna <x id="INTERPOLATION" equiv-text="{{ month }}"/>, ai plătit în total mai puțin decât cu rate egale; la final economisești <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</source>
+        <target>Decreasing payments are higher at first. From month <x id="INTERPOLATION" equiv-text="{{ month }}"/> you have paid less in total than with equal payments; by the end you save <x id="INTERPOLATION_1" equiv-text="{{ saving() | money: currency.selected() }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="compare.cumulative" datatype="html">
+        <source>Diferență cumulată</source>
+        <target>Running difference</target>
+      </trans-unit>
+      <trans-unit id="compare.cumulativeHelp" datatype="html">
+        <source>Cât ai plătit în plus (+) sau în minus (−) cu rate descrescătoare, de la început până la acest rând.</source>
+        <target>How much more (+) or less (−) you have paid with decreasing payments, from the start up to this row.</target>
+      </trans-unit>
+      <trans-unit id="compare.difference" datatype="html">
+        <source>Diferență</source>
+        <target>Difference</target>
+      </trans-unit>
+      <trans-unit id="compare.linear" datatype="html">
+        <source>Descrescătoare</source>
+        <target>Decreasing</target>
+      </trans-unit>
       <trans-unit id="cookies.accept" datatype="html">
         <source>Accept</source>
         <target>Accept</target>
@@ -341,6 +365,10 @@
       <trans-unit id="calculator.cheaper" datatype="html">
         <source>Mai ieftin</source>
         <target>Cheaper</target>
+      </trans-unit>
+      <trans-unit id="calculator.compare" datatype="html">
+        <source>Comparație</source>
+        <target>Compare</target>
       </trans-unit>
       <trans-unit id="calculator.description" datatype="html">
         <source>Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.</source>
