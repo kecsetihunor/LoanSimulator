@@ -64,7 +64,8 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
             i18n-description="@@form.variableDescription" description="Ca la majoritatea creditelor ipotecare: fixă la început, apoi IRCC + marjă."
             [checked]="loan().variable" (checkedChange)="store.update({ variable: $event })" />
           @if (loan().variable) {
-            <div class="grid gap-4 sm:grid-cols-2">
+            <!-- Side by side only while the form is full width; in the narrow desktop sidebar the labels would wrap unevenly. -->
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <app-number-field
                 i18n-label="@@form.fixedMonths" label="Perioada cu dobândă fixă"
                 [value]="loan().fixedMonths" (valueChange)="set('fixedMonths', $event)"

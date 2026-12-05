@@ -310,6 +310,10 @@
         <source>restul de <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></source>
         <target>remaining <x id="MONTHS" equiv-text="months(terms.months - terms.variable.fixedMonths)"/></target>
       </trans-unit>
+      <trans-unit id="schedule.includesInsurance" datatype="html">
+        <source>Ratele includ asigurarea</source>
+        <target>Payments include insurance</target>
+      </trans-unit>
       <trans-unit id="schedule.insurance" datatype="html">
         <source>Asigurare</source>
         <target>Insurance</target>
