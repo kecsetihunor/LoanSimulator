@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucideTrendingDown } from '@lucide/angular';
+import { LucideFileDown, LucidePiggyBank, LucideTrendingDown } from '@lucide/angular';
 import { RepaymentType, Schedule, buildSchedule } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
@@ -28,7 +28,7 @@ interface Option {
   selector: 'app-calculator-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucideFileDown, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
+    LucideFileDown, LucidePiggyBank, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
   template: `
     <app-page-header
       i18n-title="@@calculator.title" title="Calculator de credit"
@@ -44,6 +44,25 @@ interface Option {
 
       <div class="grid min-w-0 grid-cols-1 gap-6">
         @if (options(); as options) {
+          @if (difference() > 0.005) {
+            <!-- The answer to "which one should I pick", so it comes first. -->
+            <section class="card gap-0 border-success/40 bg-success/5" data-test="saving">
+              <div class="card-content flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+                <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-success/15 text-success max-sm:hidden">
+                  <svg lucidePiggyBank class="size-6"></svg>
+                </div>
+                <div class="grid gap-1">
+                  <p class="text-sm text-muted-foreground" i18n="@@calculator.savingTitle">Cu rate descrescătoare plătești în total mai puțin cu</p>
+                  <p class="num text-3xl font-semibold tracking-tight text-success">{{ difference() | money: currency.selected() }}</p>
+                </div>
+                <div class="grid gap-1 border-t pt-4 sm:ml-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+                  <p class="text-sm text-muted-foreground" i18n="@@calculator.firstHigher">dar prima rată este mai mare cu</p>
+                  <p class="num text-xl font-semibold text-amber-600 dark:text-amber-400">{{ firstDifference() | money: currency.selected() }}</p>
+                </div>
+              </div>
+            </section>
+          }
+
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             @for (option of options; track option.type) {
               <section class="card gap-4" [class.ring-2]="option.type === cheaper()" [class.ring-primary]="option.type === cheaper()">
@@ -86,12 +105,6 @@ interface Option {
               </section>
             }
           </div>
-
-          @if (difference() > 0.005) {
-            <p class="rounded-lg border bg-muted/50 px-4 py-3 text-sm">
-              <ng-container i18n="@@calculator.differenceFirst">Cu rate descrescătoare plătești în total cu <strong class="num">{{ difference() | money: currency.selected() }}</strong> mai puțin, dar prima rată este cu <strong class="num">{{ firstDifference() | money: currency.selected() }}</strong> mai mare.</ng-container>
-            </p>
-          }
 
           <section class="card">
             <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">

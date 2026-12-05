@@ -305,8 +305,8 @@
       <trans-unit id="calculator.description" datatype="html">
         <source>Vezi rata lunară și costul total, cu rate egale sau descrescătoare, cu dobândă fixă sau variabilă.</source>
       </trans-unit>
-      <trans-unit id="calculator.differenceFirst" datatype="html">
-        <source>Cu rate descrescătoare plătești în total cu <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;num&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ difference() | money: currency.selected() }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> mai puțin, dar prima rată este cu <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;num&quot;&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ firstDifference() | money: currency.selected() }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> mai mare.</source>
+      <trans-unit id="calculator.firstHigher" datatype="html">
+        <source>dar prima rată este mai mare cu</source>
       </trans-unit>
       <trans-unit id="calculator.firstPayment" datatype="html">
         <source>Prima rată</source>
@@ -319,6 +319,9 @@
       </trans-unit>
       <trans-unit id="calculator.samePayment" datatype="html">
         <source>aceeași în fiecare lună</source>
+      </trans-unit>
+      <trans-unit id="calculator.savingTitle" datatype="html">
+        <source>Cu rate descrescătoare plătești în total mai puțin cu</source>
       </trans-unit>
       <trans-unit id="calculator.scheduleTitle" datatype="html">
         <source>Scadențar</source>
