@@ -108,8 +108,7 @@ interface Option {
             </div>
             <div class="card-content">
               @if (type() === 'compare') {
-                <app-compare-table [first]="options[0].schedule" [second]="options[1].schedule"
-                                   [firstLabel]="scheduleOptions[0].short!" [secondLabel]="scheduleOptions[1].short!" />
+                <app-compare-table [annuity]="options[0].schedule.rows" [linear]="options[1].schedule.rows" />
               } @else {
                 <app-schedule-table [rows]="selected().schedule.rows" />
               }

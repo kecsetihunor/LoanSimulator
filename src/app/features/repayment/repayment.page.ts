@@ -8,20 +8,19 @@ import { DurationPipe, MoneyPipe, PercentPipe } from '@app/shared/format/format'
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
-import { CompareTableComponent } from '@app/shared/ui/compare-table.component';
+import { BalanceChartComponent } from '@app/shared/ui/balance-chart.component';
 import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
 import { LoanFormComponent } from '../calculator/loan-form.component';
 
-/** Which schedule is shown: one of the two, or both side by side. */
-type Which = 'before' | 'after' | 'compare';
+type Which = 'before' | 'after';
 
 /** How much an early repayment saves, compared with keeping the original schedule. */
 @Component({
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
-    EmptyStateComponent, CompareTableComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
+    EmptyStateComponent, BalanceChartComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
   template: `
     <app-page-header
       i18n-title="@@repayment.title" title="Rambursare anticipată"
@@ -141,27 +140,30 @@ type Which = 'before' | 'after' | 'compare';
             </div>
           </section>
 
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title" i18n="@@repayment.chartTitle">Cum scade datoria</h2>
+              <p class="card-description" i18n="@@repayment.chartDescription">Cât mai datorezi, lună de lună, fără și cu rambursare.</p>
+            </div>
+            <div class="card-content">
+              <app-balance-chart [before]="result.before" [after]="result.after" />
+            </div>
+          </section>
+
           @if (result.after.rows.length) {
             <section class="card">
               <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
                 <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
-                @if (which() !== 'compare') {
-                  <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
-                    <svg lucideFileDown></svg>
-                    <span>PDF</span>
-                  </button>
-                }
+                <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
+                  <svg lucideFileDown></svg>
+                  <span>PDF</span>
+                </button>
                 <div class="col-span-2">
                   <app-segmented [options]="whichOptions" [(value)]="which" i18n-label="@@repayment.whichSchedule" label="Scadențar afișat" />
                 </div>
               </div>
               <div class="card-content">
-                @if (which() === 'compare') {
-                  <app-compare-table [first]="result.before" [second]="result.after" kind="repayment"
-                                     [firstLabel]="whichOptions[1].short!" [secondLabel]="whichOptions[0].short!" />
-                } @else {
-                  <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" />
-                }
+                <app-schedule-table [rows]="which() === 'after' ? result.after.rows : result.before.rows" />
               </div>
             </section>
           }
@@ -189,9 +191,8 @@ export class RepaymentPage {
     { value: 'payment', label: $localize`:@@effect.payment:Rata lunară` }
   ];
   protected readonly whichOptions: SegmentOption<Which>[] = [
-    { value: 'after', label: $localize`:@@repayment.after:Cu rambursare`, short: $localize`:@@compare.with:Cu` },
-    { value: 'before', label: $localize`:@@repayment.before:Fără rambursare`, short: $localize`:@@compare.without:Fără` },
-    { value: 'compare', label: $localize`:@@calculator.compare:Comparație` }
+    { value: 'after', label: $localize`:@@repayment.after:Cu rambursare` },
+    { value: 'before', label: $localize`:@@repayment.before:Fără rambursare` }
   ];
   protected readonly periodHint = $localize`:@@effect.periodHint:Plătești aceeași rată și termini mai devreme. De obicei economisești mai mult.`;
   protected readonly paymentHint = $localize`:@@effect.paymentHint:Termini la aceeași dată, dar cu o rată lunară mai mică.`;
