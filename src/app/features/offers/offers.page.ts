@@ -51,7 +51,10 @@ interface DetailRow {
         <div class="card-header grid-cols-[1fr_auto] items-start">
           <div class="grid gap-1.5">
             <h2 class="card-title" i18n="@@offers.loanTitle">Creditul</h2>
-            <p class="card-description" i18n="@@offers.loanDescription">La fel pentru toate ofertele, și aceleași valori ca în calculator.</p>
+            <p class="card-description">
+              <ng-container i18n="@@offers.loanDescription">La fel pentru toate ofertele, și aceleași valori ca în calculator.</ng-container>
+              <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+            </p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm -mt-1 text-muted-foreground" (click)="offers.reset()">
             <svg lucideRotateCcw></svg>
@@ -61,11 +64,13 @@ interface DetailRow {
         <div class="card-content grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <app-number-field
             i18n-label="@@form.amount" label="Suma creditului"
+            [required]="true" [missing]="missingText"
             [value]="loan().amount" (valueChange)="store.update({ amount: $event })"
             [suffix]="currency.selected().symbol" [invalid]="store.invalid().has('amount')"
             i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0." />
           <app-number-field
             i18n-label="@@form.months" label="Perioada"
+            [required]="true" [missing]="missingText"
             [value]="loan().months" (valueChange)="store.update({ months: $event })"
             i18n-suffix="@@form.monthsSuffix" suffix="luni" [integer]="true" [invalid]="store.invalid().has('months')"
             i18n-error="@@form.monthsError" error="Alege între 1 și 480 de luni (40 de ani)."
@@ -95,6 +100,7 @@ interface DetailRow {
             <div class="card-content grid gap-4">
               <app-number-field
                 [label]="item.form.variable ? fixedRateLabel : rateLabel"
+                [required]="true" [missing]="missingText"
                 [value]="item.form.rate" (valueChange)="set(item.form, 'rate', $event)"
                 suffix="%" [invalid]="invalid(item.form).has('rate')"
                 i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%." />
@@ -124,12 +130,14 @@ interface DetailRow {
                 @if (item.form.variable) {
                   <app-number-field
                     i18n-label="@@form.fixedMonths" label="Perioada cu dobândă fixă"
+                    [required]="true" [missing]="missingText"
                     [value]="item.form.fixedMonths" (valueChange)="set(item.form, 'fixedMonths', $event)"
                     i18n-suffix="@@form.monthsSuffix" suffix="luni" [integer]="true" [invalid]="invalid(item.form).has('fixedMonths')"
                     i18n-error="@@offers.fixedMonthsShorter" error="Mai scurtă decât perioada creditului."
                     [hint]="item.form.fixedMonths ? (item.form.fixedMonths | duration) : ''" />
                   <app-number-field
                     i18n-label="@@form.variableRate" label="Dobânda variabilă"
+                    [required]="true" [missing]="missingText"
                     [value]="item.form.variableRate" (valueChange)="set(item.form, 'variableRate', $event)"
                     suffix="%" [invalid]="invalid(item.form).has('variableRate')"
                     i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%."
@@ -148,6 +156,14 @@ interface DetailRow {
             <span i18n="@@offers.add">Adaugă o ofertă</span>
           </button>
         </div>
+      }
+
+      @if (excluded().length) {
+        <ul class="grid gap-1 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm" role="status" data-test="excluded">
+          @for (item of excluded(); track item.id) {
+            <li><ng-container i18n="@@offers.excluded"><strong>{{ item.name }}</strong> nu apare în comparație. De completat sau corectat: {{ item.fields }}.</ng-container></li>
+          }
+        </ul>
       }
 
       @if (ready().length >= 2) {
@@ -285,6 +301,7 @@ export class OffersPage {
 
   protected readonly rateLabel = $localize`:@@form.rate:Dobânda`;
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;
+  protected readonly missingText = $localize`:@@offers.missing:Obligatoriu ca să apară în rezultat.`;
   protected readonly typeOptions: SegmentOption<RepaymentType>[] = [
     { value: 'annuity', label: $localize`:@@type.annuity:Rate egale` },
     { value: 'linear', label: $localize`:@@type.linear:Rate descrescătoare` }
@@ -322,6 +339,28 @@ export class OffersPage {
       const terms = offerTerms(offer, amount!, months!);
       return { form, name, offer, result: terms ? evaluateOffer(terms, this.offers.type(), offer) : null };
     });
+  });
+
+  /** Offers left out of the results, with the fields that keep them out. Silent while the loan itself is incomplete. */
+  protected readonly excluded = computed(() => {
+    const months = this.months();
+    if (months === null || this.loan().amount === null || this.store.invalid().has('amount')) return [];
+    return this.evaluated().filter(e => !e.result).map(({ form, name }) => {
+      const bad = invalidOfferFields(form, months);
+      const empty: OfferField[] = [];
+      if (form.rate === null) empty.push('rate');
+      if (form.variable && form.fixedMonths === null) empty.push('fixedMonths');
+      if (form.variable && form.variableRate === null) empty.push('variableRate');
+      const labels: Record<OfferField, string> = {
+        rate: form.variable ? this.fixedRateLabel : this.rateLabel,
+        fixedMonths: $localize`:@@form.fixedMonths:Perioada cu dobândă fixă`,
+        variableRate: $localize`:@@form.variableRate:Dobânda variabilă`,
+        insuranceRate: $localize`:@@form.insuranceRate:Asigurare lunară`,
+        upfrontFee: $localize`:@@offers.upfrontFee:Comision de acordare`,
+        monthlyFee: $localize`:@@offers.monthlyFee:Comision lunar`
+      };
+      return { id: form.id, name, fields: [...new Set([...empty, ...bad])].map(f => labels[f]).join(', ') };
+    }).filter(e => e.fields);
   });
 
   /** The time choices: whole years shorter than the loan, then the whole loan. */
