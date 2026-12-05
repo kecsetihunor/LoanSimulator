@@ -9,6 +9,7 @@ import { DurationPipe, MoneyPipe, PercentPipe, formatDuration } from '@app/share
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
+import { SwitchComponent } from '@app/shared/ui/switch.component';
 
 interface Evaluated {
   form: OfferForm;
@@ -37,7 +38,7 @@ interface DetailRow {
 @Component({
   selector: 'app-offers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
+  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, MoneyPipe, PercentPipe, DurationPipe,
     LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown],
   template: `
     <app-page-header
@@ -93,24 +94,10 @@ interface DetailRow {
             </div>
             <div class="card-content grid gap-4">
               <app-number-field
-                [label]="variableNeeded(item.form) ? fixedRateLabel : rateLabel"
+                [label]="item.form.variable ? fixedRateLabel : rateLabel"
                 [value]="item.form.rate" (valueChange)="set(item.form, 'rate', $event)"
                 suffix="%" [invalid]="invalid(item.form).has('rate')"
                 i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%." />
-              <app-number-field
-                i18n-label="@@form.fixedMonths" label="Perioada cu dobândă fixă"
-                [value]="item.form.fixedMonths" (valueChange)="set(item.form, 'fixedMonths', $event)"
-                i18n-suffix="@@form.monthsSuffix" suffix="luni" [integer]="true" [invalid]="invalid(item.form).has('fixedMonths')"
-                i18n-error="@@offers.fixedMonthsError" error="Introdu un număr întreg de luni."
-                [hint]="item.form.fixedMonths ? (item.form.fixedMonths | duration) : fixedHint" />
-              @if (variableNeeded(item.form)) {
-                <app-number-field
-                  i18n-label="@@form.variableRate" label="Dobânda variabilă"
-                  [value]="item.form.variableRate" (valueChange)="set(item.form, 'variableRate', $event)"
-                  suffix="%" [invalid]="invalid(item.form).has('variableRate')"
-                  i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%."
-                  i18n-hint="@@offers.variableHint" hint="După perioada fixă; de obicei IRCC + marja băncii." />
-              }
               <app-number-field
                 i18n-label="@@form.insuranceRate" label="Asigurare lunară"
                 [value]="item.form.insuranceRate" (valueChange)="set(item.form, 'insuranceRate', $event)"
@@ -129,6 +116,26 @@ interface DetailRow {
                 [suffix]="currency.selected().symbol" [invalid]="invalid(item.form).has('monthlyFee')"
                 i18n-error="@@offers.feeError" error="Introdu o sumă de cel puțin 0."
                 i18n-hint="@@offers.monthlyFeeHint" hint="Adăugat la fiecare rată: cont, administrare." />
+              <!-- Last, so the fields above line up across offers whether or not this is on. -->
+              <div class="grid gap-4 rounded-lg border p-4">
+                <app-switch
+                  i18n-label="@@form.variable" label="Dobândă variabilă după o perioadă fixă"
+                  [checked]="item.form.variable" (checkedChange)="setVariable(item.form, $event)" />
+                @if (item.form.variable) {
+                  <app-number-field
+                    i18n-label="@@form.fixedMonths" label="Perioada cu dobândă fixă"
+                    [value]="item.form.fixedMonths" (valueChange)="set(item.form, 'fixedMonths', $event)"
+                    i18n-suffix="@@form.monthsSuffix" suffix="luni" [integer]="true" [invalid]="invalid(item.form).has('fixedMonths')"
+                    i18n-error="@@offers.fixedMonthsShorter" error="Mai scurtă decât perioada creditului."
+                    [hint]="item.form.fixedMonths ? (item.form.fixedMonths | duration) : ''" />
+                  <app-number-field
+                    i18n-label="@@form.variableRate" label="Dobânda variabilă"
+                    [value]="item.form.variableRate" (valueChange)="set(item.form, 'variableRate', $event)"
+                    suffix="%" [invalid]="invalid(item.form).has('variableRate')"
+                    i18n-error="@@form.rateError" error="Dobânda trebuie să fie între 0 și 100%."
+                    i18n-hint="@@offers.variableHint" hint="După perioada fixă; de obicei IRCC + marja băncii." />
+                }
+              </div>
             </div>
           </section>
         }
@@ -278,7 +285,6 @@ export class OffersPage {
 
   protected readonly rateLabel = $localize`:@@form.rate:Dobânda`;
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;
-  protected readonly fixedHint = $localize`:@@offers.fixedHint:Gol dacă dobânda e fixă pe tot creditul.`;
   protected readonly typeOptions: SegmentOption<RepaymentType>[] = [
     { value: 'annuity', label: $localize`:@@type.annuity:Rate egale` },
     { value: 'linear', label: $localize`:@@type.linear:Rate descrescătoare` }
@@ -311,7 +317,8 @@ export class OffersPage {
     return this.offers.offers().map((form, i) => {
       const name = form.name.trim() || this.defaultName(i);
       if (!loanOk || form.rate === null || invalidOfferFields(form, months).size) return { form, name, result: null, offer: null };
-      const offer: Offer = { ...form, rate: form.rate };
+      if (form.variable && form.fixedMonths === null) return { form, name, result: null, offer: null };
+      const offer: Offer = { ...form, rate: form.rate, fixedMonths: form.variable ? form.fixedMonths : null };
       const terms = offerTerms(offer, amount!, months!);
       return { form, name, offer, result: terms ? evaluateOffer(terms, this.offers.type(), offer) : null };
     });
@@ -394,9 +401,9 @@ export class OffersPage {
     });
   });
 
-  protected variableNeeded(form: OfferForm): boolean {
-    const months = this.months();
-    return form.fixedMonths !== null && months !== null && form.fixedMonths < months;
+  /** Switching on starts with the usual three years fixed; typed values are kept when switching off and on. */
+  protected setVariable(form: OfferForm, variable: boolean): void {
+    this.offers.update(form.id, { variable, fixedMonths: form.fixedMonths ?? (variable ? 36 : null) });
   }
 
   protected invalid(form: OfferForm): Set<OfferField> {

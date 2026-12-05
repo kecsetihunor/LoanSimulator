@@ -114,13 +114,9 @@
         <source>Comisioane totale</source>
         <target>Total fees</target>
       </trans-unit>
-      <trans-unit id="offers.fixedHint" datatype="html">
-        <source>Gol dacă dobânda e fixă pe tot creditul.</source>
-        <target>Leave empty if the rate is fixed for the whole loan.</target>
-      </trans-unit>
-      <trans-unit id="offers.fixedMonthsError" datatype="html">
-        <source>Introdu un număr întreg de luni.</source>
-        <target>Enter a whole number of months.</target>
+      <trans-unit id="offers.fixedMonthsShorter" datatype="html">
+        <source>Mai scurtă decât perioada creditului.</source>
+        <target>Shorter than the loan period.</target>
       </trans-unit>
       <trans-unit id="offers.fixedThenVariable" datatype="html">
         <source>Fixă <x id="FIXED" equiv-text="formatDuration(fixed, this.locale)"/>, apoi <x id="RATE" equiv-text="item.offer.variableRate!.toLocaleString(this.locale)"/>%</source>
