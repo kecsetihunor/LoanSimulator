@@ -38,8 +38,116 @@
       <trans-unit id="nav.calculator" datatype="html">
         <source>Calculator</source>
       </trans-unit>
+      <trans-unit id="nav.offers" datatype="html">
+        <source>Compară oferte</source>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="offers.add" datatype="html">
+        <source>Adaugă o ofertă</source>
+      </trans-unit>
+      <trans-unit id="offers.afterFixed" datatype="html">
+        <source>După perioada fixă</source>
+      </trans-unit>
+      <trans-unit id="offers.chartDescription" datatype="html">
+        <source>Cât te costă fiecare ofertă dacă păstrezi creditul atât timp.</source>
+      </trans-unit>
+      <trans-unit id="offers.chartTitle" datatype="html">
+        <source>Costul în timp</source>
+      </trans-unit>
+      <trans-unit id="offers.cheapestFor" datatype="html">
+        <source>Cea mai ieftină dacă păstrezi creditul <x id="INTERPOLATION" equiv-text="{{ horizonText() }}"/>: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Față de <x id="INTERPOLATION_2" equiv-text="{{ v.second }}"/> economisești</source>
+      </trans-unit>
+      <trans-unit id="offers.cheapestWhole" datatype="html">
+        <source>Cea mai ieftină până la final: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;text-foreground&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ v.winner }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Față de <x id="INTERPOLATION_1" equiv-text="{{ v.second }}"/> economisești</source>
+      </trans-unit>
+      <trans-unit id="offers.cost" datatype="html">
+        <source>Cost (dobândă, asigurare, comisioane)</source>
+      </trans-unit>
+      <trans-unit id="offers.costHint" datatype="html">
+        <source>Costul este ce plătești peste suma împrumutată până atunci: dobânda, asigurarea și comisioanele. Nu include un eventual comision de rambursare anticipată.</source>
+      </trans-unit>
+      <trans-unit id="offers.defaultName" datatype="html">
+        <source>Oferta <x id="NUMBER" equiv-text="index + 1"/></source>
+      </trans-unit>
+      <trans-unit id="offers.description" datatype="html">
+        <source>Pune ofertele băncilor una lângă alta și vezi care costă cel mai puțin, în funcție de cât timp păstrezi creditul.</source>
+      </trans-unit>
+      <trans-unit id="offers.detailsDescription" datatype="html">
+        <source>Pentru tot creditul. Cea mai bună valoare din fiecare rând e marcată cu verde.</source>
+      </trans-unit>
+      <trans-unit id="offers.detailsTitle" datatype="html">
+        <source>Detalii</source>
+      </trans-unit>
+      <trans-unit id="offers.feeError" datatype="html">
+        <source>Introdu o sumă de cel puțin 0.</source>
+      </trans-unit>
+      <trans-unit id="offers.fees" datatype="html">
+        <source>Comisioane totale</source>
+      </trans-unit>
+      <trans-unit id="offers.fixedHint" datatype="html">
+        <source>Gol dacă dobânda e fixă pe tot creditul.</source>
+      </trans-unit>
+      <trans-unit id="offers.fixedMonthsError" datatype="html">
+        <source>Introdu un număr întreg de luni.</source>
+      </trans-unit>
+      <trans-unit id="offers.fixedThenVariable" datatype="html">
+        <source>Fixă <x id="FIXED" equiv-text="formatDuration(fixed, this.locale)"/>, apoi <x id="RATE" equiv-text="item.offer.variableRate!.toLocaleString(this.locale)"/>%</source>
+      </trans-unit>
+      <trans-unit id="offers.fixedWhole" datatype="html">
+        <source>Dobândă fixă pe tot creditul</source>
+      </trans-unit>
+      <trans-unit id="offers.horizonQuestion" datatype="html">
+        <source>Cât timp păstrezi creditul?</source>
+      </trans-unit>
+      <trans-unit id="offers.incomplete" datatype="html">
+        <source>Completează creditul și cel puțin două oferte (dobânda e suficientă) ca să vezi comparația.</source>
+      </trans-unit>
+      <trans-unit id="offers.insuranceHint" datatype="html">
+        <source>Din soldul rămas. Gol dacă nu e cerută.</source>
+      </trans-unit>
+      <trans-unit id="offers.loanDescription" datatype="html">
+        <source>La fel pentru toate ofertele, și aceleași valori ca în calculator.</source>
+      </trans-unit>
+      <trans-unit id="offers.loanTitle" datatype="html">
+        <source>Creditul</source>
+      </trans-unit>
+      <trans-unit id="offers.lowest" datatype="html">
+        <source>cel mai mic</source>
+      </trans-unit>
+      <trans-unit id="offers.monthlyFee" datatype="html">
+        <source>Comision lunar</source>
+      </trans-unit>
+      <trans-unit id="offers.monthlyFeeHint" datatype="html">
+        <source>Adăugat la fiecare rată: cont, administrare.</source>
+      </trans-unit>
+      <trans-unit id="offers.name" datatype="html">
+        <source>Numele ofertei</source>
+      </trans-unit>
+      <trans-unit id="offers.remove" datatype="html">
+        <source>Șterge oferta</source>
+      </trans-unit>
+      <trans-unit id="offers.resultTitle" datatype="html">
+        <source>Rezultat</source>
+      </trans-unit>
+      <trans-unit id="offers.same" datatype="html">
+        <source>Ofertele costă la fel pe această perioadă.</source>
+      </trans-unit>
+      <trans-unit id="offers.title" datatype="html">
+        <source>Compară oferte</source>
+      </trans-unit>
+      <trans-unit id="offers.upfrontFee" datatype="html">
+        <source>Comision de acordare</source>
+      </trans-unit>
+      <trans-unit id="offers.upfrontFeeHint" datatype="html">
+        <source>Plătit o dată: analiză, acordare, evaluare.</source>
+      </trans-unit>
+      <trans-unit id="offers.variableHint" datatype="html">
+        <source>După perioada fixă; de obicei IRCC + marja băncii.</source>
+      </trans-unit>
+      <trans-unit id="offers.wholeLoan" datatype="html">
+        <source>Tot creditul</source>
       </trans-unit>
       <trans-unit id="pdf.amount" datatype="html">
         <source>Suma creditului</source>
@@ -187,6 +295,9 @@
       </trans-unit>
       <trans-unit id="title.calculator" datatype="html">
         <source>Calculator de credit · Simulator credite</source>
+      </trans-unit>
+      <trans-unit id="title.offers" datatype="html">
+        <source>Compară oferte · Simulator credite</source>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
         <source>Rambursare anticipată · Simulator credite</source>

@@ -12,6 +12,11 @@ export const routes: Routes = [
     title: $localize`:@@title.repayment:Rambursare anticipată · Simulator credite`
   },
   {
+    path: 'offers',
+    loadComponent: () => import('@app/features/offers/offers.page').then(m => m.OffersPage),
+    title: $localize`:@@title.offers:Compară oferte · Simulator credite`
+  },
+  {
     path: 'about',
     loadComponent: () => import('@app/features/about/about.page').then(m => m.AboutPage),
     title: $localize`:@@title.about:Despre · Simulator credite`
