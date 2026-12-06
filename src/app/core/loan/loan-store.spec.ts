@@ -1,7 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CookieService } from '@core/services/cookie.service';
 import { clearCookies } from '@app/testing/clear-cookies';
-import { DEFAULT_LOAN, DEFAULT_REPAYMENT, LoanStore } from './loan-store';
+import { DEFAULT_LOAN, LoanStore, RepaymentForm, expandRepayment, newRepayment } from './loan-store';
+
+/** The repayment form without the generated ids, for comparing. */
+const plain = (r: RepaymentForm) => ({ ...r, items: r.items.map(({ id, ...item }) => item) });
+const DEFAULT_PLAIN = { type: 'annuity', effect: 'period', items: [{ amount: 20000, afterMonth: 12, every: 0, until: null }] };
 
 describe('LoanStore', () => {
   beforeEach(() => clearCookies());
@@ -14,7 +18,7 @@ describe('LoanStore', () => {
   it('starts with the defaults and valid terms', () => {
     const store = create();
     expect(store.loan()).toEqual(DEFAULT_LOAN);
-    expect(store.repayment()).toEqual(DEFAULT_REPAYMENT);
+    expect(plain(store.repayment())).toEqual(DEFAULT_PLAIN);
     expect(store.terms()).toEqual({ amount: 250000, months: 300, annualRate: 5.5, variable: null, insuranceRate: null });
   });
 
@@ -71,31 +75,70 @@ describe('LoanStore', () => {
     const store = create();
     expect(store.extraPayments()).toEqual([{ afterMonth: 12, amount: 20000, effect: 'period' }]);
 
-    store.updateRepayment({ effect: 'payment', afterMonth: 0 });
+    store.updateRepayment({ effect: 'payment' });
+    store.updateItem(store.repayment().items[0].id, { afterMonth: 0 });
     expect(store.extraPayments()).toEqual([{ afterMonth: 0, amount: 20000, effect: 'payment' }]);
   });
 
   it('has no extra payment when the month is outside the loan or the amount is not positive', () => {
     const store = create();
-    store.updateRepayment({ afterMonth: 300 });
+    const id = store.repayment().items[0].id;
+    store.updateItem(id, { afterMonth: 300 });
     expect(store.extraPayments()).toBeNull();
-    store.updateRepayment({ afterMonth: 1.5 });
+    store.updateItem(id, { afterMonth: 1.5 });
     expect(store.extraPayments()).toBeNull();
-    store.updateRepayment({ afterMonth: 12, amount: 0 });
+    store.updateItem(id, { afterMonth: 12, amount: 0 });
     expect(store.extraPayments()).toBeNull();
+  });
+
+  it('repeats a monthly or yearly repayment until its last month or the end of the loan', () => {
+    const months = (item: Parameters<typeof expandRepayment>[0], loan = 300) => expandRepayment(item, loan, 'period').map(p => p.afterMonth);
+    expect(months(newRepayment({ amount: 500, afterMonth: 3, every: 1, until: 6 }))).toEqual([3, 4, 5, 6]);
+    expect(months(newRepayment({ amount: 500, afterMonth: 290, every: 1 }))).toHaveLength(10);
+    // Every March of a loan whose first payment is in January: after months 3, 15, 27 ...
+    expect(months(newRepayment({ amount: 10000, afterMonth: 3, every: 12 }), 40)).toEqual([3, 15, 27, 39]);
+    expect(months(newRepayment({ amount: 10000, afterMonth: 3, every: 12, until: 20 }))).toEqual([3, 15]);
+    // A last month before the first one is wrong, and nothing is repaid.
+    expect(months(newRepayment({ amount: 500, afterMonth: 10, every: 1, until: 5 }))).toEqual([]);
+  });
+
+  it('adds every valid repayment and skips the incomplete ones', () => {
+    const store = create();
+    store.addItem();
+    const [first, second] = store.repayment().items;
+    expect(store.extraPayments()).toHaveLength(1);
+    store.updateItem(second.id, { amount: 500, afterMonth: 1, every: 1, until: 12 });
+    expect(store.extraPayments()!.map(p => p.afterMonth)).toEqual([12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    store.removeItem(first.id);
+    expect(store.extraPayments()).toHaveLength(12);
+    // The last repayment stays.
+    store.removeItem(second.id);
+    expect(store.repayment().items).toHaveLength(1);
   });
 
   it('round-trips the loan and the repayment through a shared link', () => {
     const store = TestBed.inject(LoanStore);
     store.update({ amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
-    store.updateRepayment({ type: 'linear', amount: 50000, afterMonth: 2, effect: 'payment' });
+    store.updateRepayment({ type: 'linear', effect: 'payment' });
+    store.updateItem(store.repayment().items[0].id, { amount: 50000, afterMonth: 2 });
+    store.addItem();
+    store.updateItem(store.repayment().items[1].id, { amount: 500, afterMonth: 3, every: 1, until: 40 });
     const params = store.linkParams(true);
-    expect(params.toString()).toBe('a=141083.16&n=68&r=4.64&i=0.03&s=2026-03&t=d&x=50000&m=2&e=r');
+    expect(decodeURIComponent(params.toString())).toBe('a=141083.16&n=68&r=4.64&i=0.03&s=2026-03&t=d&x=50000~2~0~&x=500~3~1~40&e=r');
 
     store.reset();
     expect(store.applyLink(params)).toBe(true);
     expect(store.loan()).toEqual({ ...DEFAULT_LOAN, amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
-    expect(store.repayment()).toEqual({ type: 'linear', amount: 50000, afterMonth: 2, effect: 'payment' });
+    expect(plain(store.repayment())).toEqual({ type: 'linear', effect: 'payment', items: [
+      { amount: 50000, afterMonth: 2, every: 0, until: null },
+      { amount: 500, afterMonth: 3, every: 1, until: 40 }
+    ] });
+  });
+
+  it('still opens links made before several repayments existed', () => {
+    const store = create();
+    store.applyLink(new URLSearchParams('a=100000&n=120&r=6&t=e&x=15000&m=24&e=r'));
+    expect(plain(store.repayment())).toEqual({ type: 'annuity', effect: 'payment', items: [{ amount: 15000, afterMonth: 24, every: 0, until: null }] });
   });
 
   it('leaves the repayment alone for a calculator link and ignores links without a loan', () => {
@@ -106,7 +149,7 @@ describe('LoanStore', () => {
     store.reset();
     store.applyLink(params);
     expect(store.loan()).toMatchObject({ variable: true, fixedMonths: 60, variableRate: 7, insurance: false });
-    expect(store.repayment()).toEqual(DEFAULT_REPAYMENT);
+    expect(plain(store.repayment())).toEqual(DEFAULT_PLAIN);
     expect(store.applyLink(new URLSearchParams('utm_source=x'))).toBe(false);
     expect(store.applyLink(new URLSearchParams('a=1&n=2&r=3&s=nonsense'))).toBe(true);
     expect(store.loan().startMonth).toBe(DEFAULT_LOAN.startMonth);
@@ -115,10 +158,10 @@ describe('LoanStore', () => {
   it('resets both forms', () => {
     const store = create();
     store.update({ amount: 1, variable: true });
-    store.updateRepayment({ amount: 5 });
+    store.updateItem(store.repayment().items[0].id, { amount: 5 });
     store.reset();
     expect(store.loan()).toEqual(DEFAULT_LOAN);
-    expect(store.repayment()).toEqual(DEFAULT_REPAYMENT);
+    expect(plain(store.repayment())).toEqual(DEFAULT_PLAIN);
   });
 
   describe('cookie', () => {
