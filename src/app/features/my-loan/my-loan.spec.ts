@@ -1,10 +1,12 @@
-import { LOCALE_ID } from '@angular/core';
+import { Component, LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { MyLoanData, isMyLoanData, summarize, yearlyTotals } from '@core/my-loan/my-loan.model';
+import { LoanStore } from '@core/loan/loan-store';
+import { MyLoanData, followSchedule, isMyLoanData, nextScheduled, summarize, yearlyTotals } from '@core/my-loan/my-loan.model';
+import { daysBetween, localToday, nextWorkingDay, orthodoxEaster } from '@core/my-loan/working-days';
 import { MyLoanService } from '@core/my-loan/my-loan.service';
-import { MyLoanPage } from './my-loan.page';
+import { MY_LOAN_TODAY, MyLoanPage } from './my-loan.page';
 
 /** Made-up history: a loan refinanced by a second one, which is still open. */
 const DATA: MyLoanData = {
@@ -34,6 +36,20 @@ const DATA: MyLoanData = {
   ]
 };
 
+/** The same history with the bank's schedule for the open loan instead of a projection. */
+const SCHEDULED: MyLoanData = {
+  ...DATA,
+  projection: undefined,
+  schedule: {
+    loan: 2,
+    rows: [
+      { d: '2024-04-11', principal: 100, interest: 30, insurance: 6, bal: 6300 },
+      { d: '2024-05-13', principal: 100, interest: 29, insurance: 5.9, bal: 6200 },
+      { d: '2024-06-11', principal: 100, interest: 28, insurance: 5.8, bal: 6100 }
+    ]
+  }
+};
+
 const text = (el: Element) => el.textContent!.replace(/[ \t\r\n]+/g, ' ').trim();
 
 describe('my loan model', () => {
@@ -55,6 +71,50 @@ describe('my loan model', () => {
     expect(isMyLoanData(DATA)).toBe(true);
     expect(isMyLoanData({ version: 2 })).toBe(false);
     expect(isMyLoanData('<html>login</html>')).toBe(false);
+  });
+});
+
+describe('working days', () => {
+  it('finds the Orthodox Easter', () => {
+    expect(orthodoxEaster(2026)).toBe('2026-04-12');
+    expect(orthodoxEaster(2027)).toBe('2027-05-02');
+    expect(orthodoxEaster(2031)).toBe('2031-04-13');
+  });
+
+  it('moves a weekend or public holiday to the next working day, like the bank schedule', () => {
+    expect(nextWorkingDay('2026-12-11')).toBe('2026-12-11');
+    expect(nextWorkingDay('2026-10-11')).toBe('2026-10-12');
+    expect(nextWorkingDay('2027-09-11')).toBe('2027-09-13');
+    expect(nextWorkingDay('2028-03-11')).toBe('2028-03-13');
+    expect(nextWorkingDay('2031-04-11')).toBe('2031-04-15');
+    expect(nextWorkingDay('2026-04-10')).toBe('2026-04-14');
+    expect(nextWorkingDay('2026-11-30')).toBe('2026-12-02');
+  });
+
+  it('counts days and reads the local date', () => {
+    expect(daysBetween('2026-12-06', '2026-12-10')).toBe(4);
+    expect(daysBetween('2026-12-31', '2027-01-01')).toBe(1);
+    expect(localToday(new Date(2026, 11, 6, 23, 30))).toBe('2026-12-06');
+  });
+});
+
+describe('following the bank schedule', () => {
+  it('books the rows up to today as payments and keeps the rest as the projection', () => {
+    const data = followSchedule(SCHEDULED, '2024-04-20');
+    expect(data.asOf).toBe('2024-04-11');
+    expect(data.events.at(-1)).toEqual({
+      d: '2024-04-11', loan: 2, kind: 'payment', amount: 130, principal: 100, interest: 30, bal: 6300, scheduled: true
+    });
+    expect(data.insurance.at(-1)).toEqual({ d: '2024-04-11', loan: 2, amount: 6 });
+    expect(data.projection).toEqual([{ d: '2024-05-13', bal: 6200 }, { d: '2024-06-11', bal: 6100 }]);
+    expect(nextScheduled(data)?.d).toBe('2024-05-13');
+    expect(summarize(data).balance).toBe(6300);
+  });
+
+  it('changes nothing before the first row is due', () => {
+    const data = followSchedule(SCHEDULED, '2024-04-10');
+    expect(data.events).toEqual(DATA.events);
+    expect(nextScheduled(data)?.d).toBe('2024-04-11');
   });
 });
 
@@ -90,11 +150,18 @@ describe('MyLoanService', () => {
 describe('MyLoanPage', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  async function render(url: string, response: object) {
+  @Component({ template: 'repayment' })
+  class RepaymentStub {}
+
+  async function render(url: string, response: object, today = '2024-04-20') {
     const fetch = vi.fn().mockResolvedValue(response);
     vi.stubGlobal('fetch', fetch);
     TestBed.configureTestingModule({
-      providers: [{ provide: LOCALE_ID, useValue: 'ro' }, provideRouter([{ path: 'my-loan', component: MyLoanPage }])]
+      providers: [
+        { provide: LOCALE_ID, useValue: 'ro' },
+        { provide: MY_LOAN_TODAY, useValue: () => today },
+        provideRouter([{ path: 'my-loan', component: MyLoanPage }, { path: 'repayment', component: RepaymentStub }])
+      ]
     });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(url);
@@ -119,5 +186,45 @@ describe('MyLoanPage', () => {
     expect(page).toContain('Bank A · 2023');
     expect(page).toContain('Bank B · 2023');
     expect(el.querySelectorAll('tbody tr').length).toBe(2);
+    expect(page).not.toContain('Următoarea rată');
+  });
+
+  const ok = (data: MyLoanData) => ({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve(data) });
+
+  it('counts down to the owner\'s payment day, the 10th or the next working day', async () => {
+    const { el } = await render('/my-loan', ok(SCHEDULED));
+    const page = text(el);
+    expect(page).toContain('Următoarea rată');
+    expect(page).toContain('Plata peste 20 zile');
+    expect(page).toContain('10 mai 2024');
+    expect(page).toContain('banca încasează pe 13 mai 2024');
+    expect(page).toContain('134,90 lei');
+    expect(page).toContain('Ratele de după 10 mar. 2024');
+  });
+
+  it('waits for the bank once the owner has paid', async () => {
+    const { el } = await render('/my-loan', ok(SCHEDULED), '2024-05-11');
+    expect(text(el)).toContain('Banca o încasează peste 2 zile');
+  });
+
+  it('says today and tomorrow in words', async () => {
+    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-10')).el)).toContain('Plata azi');
+    TestBed.resetTestingModule();
+    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-09')).el)).toContain('Plata mâine');
+  });
+
+  it('opens the repayment page with the loan as it stands today', async () => {
+    const { el } = await render('/my-loan', ok(SCHEDULED));
+    const button = [...el.querySelectorAll('button')].find(b => text(b).includes('Simulează'))!;
+    button.click();
+    await new Promise(resolve => setTimeout(resolve));
+    const store = TestBed.inject(LoanStore);
+    expect(store.loan()).toEqual({
+      amount: 6300, months: 2, rate: 5.5, variable: false, fixedMonths: 2, variableRate: 7,
+      insurance: true, insuranceRate: 0.0937, startMonth: '2024-05'
+    });
+    expect(store.repayment()).toEqual(expect.objectContaining({ type: 'linear', effect: 'period' }));
+    expect(store.repayment().items[0]).toEqual(expect.objectContaining({ amount: 10000, afterMonth: 1 }));
+    expect(TestBed.inject(Router).url).toBe('/repayment');
   });
 });

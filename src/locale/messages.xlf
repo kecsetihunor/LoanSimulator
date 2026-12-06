@@ -71,6 +71,9 @@
       <trans-unit id="myLoan.goal" datatype="html">
         <source>Țintă</source>
       </trans-unit>
+      <trans-unit id="myLoan.inDays" datatype="html">
+        <source>peste <x id="DAYS" equiv-text="days"/> zile</source>
+      </trans-unit>
       <trans-unit id="myLoan.insurance" datatype="html">
         <source>Asigurare de viață</source>
       </trans-unit>
@@ -91,6 +94,18 @@
       </trans-unit>
       <trans-unit id="myLoan.login" datatype="html">
         <source>Conectare</source>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPaid" datatype="html">
+        <source>Banca o încasează <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPay" datatype="html">
+        <source>Plata <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPayDate" datatype="html">
+        <source><x id="WEEKDAY" equiv-text="{{ n.weekday // i18n(ph=&quot;WEEKDAY&quot;) }}"/>, <x id="DATE" equiv-text="{{ date(n.payDay) // i18n(ph=&quot;DATE&quot;) }}"/> · banca încasează pe <x id="BANK_DATE" equiv-text="{{ date(n.row.d) // i18n(ph=&quot;BANK_DATE&quot;) }}"/></source>
+      </trans-unit>
+      <trans-unit id="myLoan.nextTitle" datatype="html">
+        <source>Următoarea rată</source>
       </trans-unit>
       <trans-unit id="myLoan.now" datatype="html">
         <source>prezent</source>
@@ -131,14 +146,29 @@
       <trans-unit id="myLoan.retry" datatype="html">
         <source>Încearcă din nou</source>
       </trans-unit>
+      <trans-unit id="myLoan.scheduledNote" datatype="html">
+        <source>Ratele de după <x id="DATE" equiv-text="{{ date(booked.asOf) // i18n(ph=&quot;DATE&quot;) }}"/> sunt luate din graficul de rambursare al băncii și considerate plătite la scadență.</source>
+      </trans-unit>
       <trans-unit id="myLoan.signedOut" datatype="html">
         <source>Pagina este privată.</source>
       </trans-unit>
       <trans-unit id="myLoan.signedOutHint" datatype="html">
         <source>Conectează-te ca să vezi istoricul creditului.</source>
       </trans-unit>
+      <trans-unit id="myLoan.simulate" datatype="html">
+        <source>Simulează o rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="myLoan.simulateHint" datatype="html">
+        <source>Pornește de la soldul de azi, cu ratele rămase și dobânda din contract.</source>
+      </trans-unit>
       <trans-unit id="myLoan.title" datatype="html">
         <source>Creditul meu</source>
+      </trans-unit>
+      <trans-unit id="myLoan.today" datatype="html">
+        <source>azi</source>
+      </trans-unit>
+      <trans-unit id="myLoan.tomorrow" datatype="html">
+        <source>mâine</source>
       </trans-unit>
       <trans-unit id="myLoan.total" datatype="html">
         <source>Total</source>

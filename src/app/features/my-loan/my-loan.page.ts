@@ -1,14 +1,24 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, InjectionToken, LOCALE_ID, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import {
-  LucideBanknote, LucideCalendarCheck, LucideHandCoins, LucideLock, LucideLogIn, LucidePercent, LucideRefreshCw,
-  LucideTriangleAlert, LucideWallet
+  LucideBanknote, LucideCalendarCheck, LucideCalendarClock, LucideHandCoins, LucideLock, LucideLogIn, LucidePercent,
+  LucidePiggyBank, LucideRefreshCw, LucideTriangleAlert, LucideWallet
 } from '@lucide/angular';
 import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
 import { LanguageService } from '@core/settings/language.service';
+import { LoanStore, newRepayment } from '@core/loan/loan-store';
 import { MY_LOAN_LOGIN, MyLoanService } from '@core/my-loan/my-loan.service';
 import {
-  MyLoanData, MyLoanEvent, MyLoanLoan, loanBalance, loanPrepayments, summarize, yearlyTotals
+  MyLoanData, MyLoanEvent, MyLoanLoan, followSchedule, hasScheduledPayments, loanBalance, loanPrepayments, nextScheduled,
+  summarize, yearlyTotals
 } from '@core/my-loan/my-loan.model';
+import { daysBetween, localToday, nextWorkingDay } from '@core/my-loan/working-days';
+
+/** Today's date, 'YYYY-MM-DD'; replaced in tests. */
+export const MY_LOAN_TODAY = new InjectionToken<() => string>('my-loan today', { factory: () => () => localToday() });
+
+/** The owner pays on this day of the month, or on the next working day. */
+const PAYMENT_DAY = 10;
 
 /** SVG drawing area of the line charts; stretched to the box, lines keep their width. */
 const W = 1000;
@@ -39,8 +49,8 @@ function niceStep(max: number, count: number): number {
   selector: 'app-my-loan-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    PageHeaderComponent, LucideBanknote, LucideCalendarCheck, LucideHandCoins, LucideLock, LucideLogIn, LucidePercent,
-    LucideRefreshCw, LucideTriangleAlert, LucideWallet
+    PageHeaderComponent, LucideBanknote, LucideCalendarCheck, LucideCalendarClock, LucideHandCoins, LucideLock, LucideLogIn,
+    LucidePercent, LucidePiggyBank, LucideRefreshCw, LucideTriangleAlert, LucideWallet
   ],
   styles: `
     :host {
@@ -70,6 +80,39 @@ function niceStep(max: number, count: number): number {
     @switch (service.status()) {
       @case ('ready') {
         @if (view(); as v) {
+          <!-- The next regular payment -->
+          @if (next(); as n) {
+            <section class="card mb-6 gap-4" aria-labelledby="next-title">
+              <div class="card-header flex flex-row items-center gap-2 text-sm text-muted-foreground">
+                <svg lucideCalendarClock class="size-4"></svg>
+                <h2 id="next-title" class="font-normal" i18n="@@myLoan.nextTitle">Următoarea rată</h2>
+              </div>
+              <div class="card-content flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div class="space-y-1">
+                  @if (n.paid) {
+                    <p class="tile-value" i18n="@@myLoan.nextPaid">Banca o încasează {{ n.when // i18n(ph="WHEN") }}</p>
+                    <p class="text-sm text-muted-foreground first-letter:uppercase">{{ n.weekday }}, {{ date(n.row.d) }}</p>
+                  } @else {
+                    <p class="tile-value" i18n="@@myLoan.nextPay">Plata {{ n.when // i18n(ph="WHEN") }}</p>
+                    <p class="text-sm text-muted-foreground first-letter:uppercase" i18n="@@myLoan.nextPayDate">{{ n.weekday // i18n(ph="WEEKDAY") }}, {{ date(n.payDay) // i18n(ph="DATE") }} · banca încasează pe {{ date(n.row.d) // i18n(ph="BANK_DATE") }}</p>
+                  }
+                </div>
+                <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-sm md:text-right">
+                  <dt class="text-muted-foreground">{{ partLabel.principal }}</dt><dd class="num text-right">{{ lei2(n.row.principal) }}</dd>
+                  <dt class="text-muted-foreground">{{ partLabel.interest }}</dt><dd class="num text-right">{{ lei2(n.row.interest) }}</dd>
+                  <dt class="text-muted-foreground">{{ partLabel.insurance }}</dt><dd class="num text-right">{{ lei2(n.row.insurance) }}</dd>
+                  <dt class="font-medium" i18n="@@myLoan.total">Total</dt><dd class="num text-right font-medium">{{ lei2(n.total) }}</dd>
+                </dl>
+              </div>
+              <div class="card-content flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+                <p class="text-xs text-muted-foreground" i18n="@@myLoan.simulateHint">Pornește de la soldul de azi, cu ratele rămase și dobânda din contract.</p>
+                <button type="button" class="btn btn-outline" (click)="simulate()">
+                  <svg lucidePiggyBank></svg><span i18n="@@myLoan.simulate">Simulează o rambursare anticipată</span>
+                </button>
+              </div>
+            </section>
+          }
+
           <!-- Headline figures -->
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="card gap-2">
@@ -375,6 +418,9 @@ function niceStep(max: number, count: number): number {
             <svg lucideCalendarCheck class="size-4"></svg>
             <span i18n="@@myLoan.asOf">Date până la {{ date(v.data.asOf) // i18n(ph="DATE") }}.</span>
           </p>
+          @if (next()?.scheduled && service.data(); as booked) {
+            <p class="mt-1 pl-6 text-xs text-muted-foreground" i18n="@@myLoan.scheduledNote">Ratele de după {{ date(booked.asOf) // i18n(ph="DATE") }} sunt luate din graficul de rambursare al băncii și considerate plătite la scadență.</p>
+          }
         }
       }
       @case ('error') {
@@ -421,7 +467,8 @@ export class MyLoanPage {
   protected readonly variableLabel = $localize`:@@myLoan.variable:variabilă`;
 
   private readonly money = new Intl.NumberFormat(this.locale, { maximumFractionDigits: 0 });
-  private readonly compact = new Intl.NumberFormat(this.locale, { notation: 'compact', maximumFractionDigits: 1 });
+  private readonly money2 = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  private readonly compact =new Intl.NumberFormat(this.locale, { notation: 'compact', maximumFractionDigits: 1 });
   private readonly percent = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   private readonly dateFormat = new Intl.DateTimeFormat(this.locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   private readonly monthFormat = new Intl.DateTimeFormat(this.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -435,8 +482,75 @@ export class MyLoanPage {
     if (this.service.status() !== 'ready') void this.service.load();
   }
 
-  protected readonly view = computed(() => {
+  private readonly loanStore = inject(LoanStore);
+  private readonly router = inject(Router);
+  private readonly today = inject(MY_LOAN_TODAY)();
+  private readonly weekday = new Intl.DateTimeFormat(this.locale, { weekday: 'long', timeZone: 'UTC' });
+
+  /** The history as of today: the bank's schedule rows up to today count as paid. */
+  protected readonly data = computed(() => {
     const data = this.service.data();
+    return data ? followSchedule(data, this.today) : null;
+  });
+
+  /**
+   * The next regular payment: the owner pays on the 10th (or the next working day), the bank collects on its own due
+   * date, usually the 11th. Between the two only the bank's date is left to wait for.
+   */
+  protected readonly next = computed(() => {
+    const data = this.data();
+    const row = data && nextScheduled(data);
+    if (!data || !row) return null;
+    const ownDay = nextWorkingDay(`${row.d.slice(0, 8)}${String(PAYMENT_DAY).padStart(2, '0')}`);
+    const payDay = ownDay < row.d ? ownDay : row.d;
+    const paid = this.today > payDay;
+    const target = paid ? row.d : payDay;
+    const days = daysBetween(this.today, target);
+    return {
+      row,
+      payDay,
+      paid,
+      days,
+      when: days === 0 ? $localize`:@@myLoan.today:azi` : days === 1 ? $localize`:@@myLoan.tomorrow:mâine`
+        : $localize`:@@myLoan.inDays:peste ${days}:DAYS: zile`,
+      weekday: this.weekday.format(time(target)),
+      total: row.principal + row.interest + row.insurance,
+      scheduled: hasScheduledPayments(data)
+    };
+  });
+
+  /**
+   * Opens the repayment page with the loan as it stands today: the balance, the payments left, the fixed rate until
+   * it ends and the expected variable rate after it, decreasing payments, and the insurance as a share of the balance.
+   */
+  protected simulate(): void {
+    const data = this.data();
+    const row = data && nextScheduled(data);
+    if (!data?.schedule || !row) return;
+    const loanId = data.schedule.loan;
+    const balance = loanBalance(data, loanId);
+    const rows = data.schedule.rows;
+    const rates = data.rates.filter(r => r.loan === loanId);
+    const current = rates.find(r => r.from <= row.d && row.d < r.to) ?? rates.at(-1);
+    const later = rates.find(r => current && r.from >= current.to);
+    const fixedMonths = later ? rows.filter(r => r.d < later.from).length : 0;
+    this.loanStore.loan.set({
+      amount: Math.round(balance * 100) / 100,
+      months: rows.length,
+      rate: current?.rate ?? 0,
+      variable: !!later && fixedMonths > 0 && fixedMonths < rows.length,
+      fixedMonths: fixedMonths || 1,
+      variableRate: later?.rate ?? current?.rate ?? 0,
+      insurance: row.insurance > 0,
+      insuranceRate: Math.round(row.insurance / balance * 100 * 10000) / 10000,
+      startMonth: row.d.slice(0, 7)
+    });
+    this.loanStore.repayment.set({ type: 'linear', effect: 'period', items: [newRepayment({ amount: 10000, afterMonth: 1 })] });
+    void this.router.navigateByUrl('/repayment');
+  }
+
+  protected readonly view = computed(() => {
+    const data = this.data();
     if (!data) return null;
     return {
       data,
@@ -456,9 +570,9 @@ export class MyLoanPage {
 
   /** Time span of the line charts: the first loan to the end of the projection or the goal, whichever is later. */
   private readonly span = computed(() => {
-    const data = this.service.data();
+    const data = this.data();
     if (!data) return { from: 0, to: 1 };
-    const ends = [data.asOf, data.goal, data.projection.at(-1)?.d, ...data.rates.map(r => r.to)].filter((d): d is string => !!d);
+    const ends = [data.asOf, data.goal, data.projection?.at(-1)?.d, ...data.rates.map(r => r.to)].filter((d): d is string => !!d);
     return { from: time(data.loans[0]?.start ?? data.asOf), to: Math.max(...ends.map(time)) };
   });
 
@@ -480,14 +594,14 @@ export class MyLoanPage {
   });
 
   protected readonly goalX = computed(() => {
-    const goal = this.service.data()?.goal;
+    const goal = this.data()?.goal;
     return goal ? this.x(goal) : null;
   });
 
   // ---- Balance ----
 
   private readonly balanceMax = computed(() => {
-    const data = this.service.data();
+    const data = this.data();
     const max = Math.max(0, ...(data?.loans.map(l => l.amount) ?? []));
     const step = niceStep(max, 5);
     return { top: Math.ceil(max / step) * step || 1, step };
@@ -506,7 +620,7 @@ export class MyLoanPage {
 
   /** A step line per loan: flat between events, straight down at each one. */
   protected readonly balanceLines = computed(() => {
-    const data = this.service.data();
+    const data = this.data();
     if (!data) return [];
     return data.loans.map(loan => {
       const points: string[] = [this.point(loan.start, loan.amount)];
@@ -526,9 +640,9 @@ export class MyLoanPage {
   });
 
   protected readonly projectionLine = computed(() => {
-    const data = this.service.data();
+    const data = this.data();
     const open = data?.loans.find(l => !l.end);
-    if (!data || !open || !data.projection.length) return '';
+    if (!data || !open || !data.projection?.length) return '';
     let bal = loanBalance(data, open.id);
     const points = [this.point(data.asOf, bal)];
     for (const p of data.projection) {
@@ -549,7 +663,7 @@ export class MyLoanPage {
 
   protected readonly balanceTip = computed(() => {
     const hover = this.hoverAt();
-    const data = this.service.data();
+    const data = this.data();
     if (!hover || hover.chart !== 'balance' || !data) return null;
     const { from, to } = this.span();
     const d = iso(from + hover.share * (to - from));
@@ -561,7 +675,7 @@ export class MyLoanPage {
       let value = last?.bal ?? loan.amount;
       let label = this.name(loan);
       if (!loan.end && d > data.asOf) {
-        const p = data.projection.filter(q => q.d <= d).at(-1);
+        const p = data.projection?.filter(q => q.d <= d).at(-1);
         if (p) value = p.bal;
         label += ` (${$localize`:@@myLoan.estimate:estimat`})`;
       }
@@ -592,7 +706,7 @@ export class MyLoanPage {
   // ---- Rates ----
 
   private readonly rateTop = computed(() => {
-    const max = Math.max(0, ...(this.service.data()?.rates.map(r => r.rate) ?? []));
+    const max = Math.max(0, ...(this.data()?.rates.map(r => r.rate) ?? []));
     return Math.ceil(max / 2) * 2 || 2;
   });
 
@@ -609,7 +723,7 @@ export class MyLoanPage {
 
   /** One line per loan, and a separate dashed one where the rate is only an estimate. */
   protected readonly rateLines = computed(() => {
-    const data = this.service.data();
+    const data = this.data();
     if (!data) return [];
     const lines: { key: string; id: number; projected: boolean; points: string }[] = [];
     for (const loan of data.loans) {
@@ -632,7 +746,7 @@ export class MyLoanPage {
 
   protected readonly rateTip = computed(() => {
     const hover = this.hoverAt();
-    const data = this.service.data();
+    const data = this.data();
     if (!hover || hover.chart !== 'rate' || !data) return null;
     const { from, to } = this.span();
     const d = iso(from + hover.share * (to - from));
@@ -669,6 +783,11 @@ export class MyLoanPage {
 
   protected lei(value: number): string {
     return `${this.money.format(value)} lei`;
+  }
+
+  /** With bani, for a single payment. */
+  protected lei2(value: number): string {
+    return `${this.money2.format(value)} lei`;
   }
 
   protected date(d: string): string {

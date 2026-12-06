@@ -14,10 +14,22 @@ export interface MyLoanData {
   events: MyLoanEvent[];
   /** Life insurance premiums tied to the loans. */
   insurance: { d: string; loan: number; amount: number }[];
-  /** Balance after each remaining regular payment, if nothing more is repaid early. */
-  projection: { d: string; bal: number }[];
+  /** Balance after each remaining regular payment, if nothing more is repaid early. Derived from `schedule` when that is present. */
+  projection?: { d: string; bal: number }[];
+  /** The bank's repayment schedule of the open loan, after `asOf`: each row is a regular payment on its due date. */
+  schedule?: { loan: number; rows: MyLoanScheduleRow[] };
   /** Annual interest rate by period; `projected` periods are estimates. */
   rates: MyLoanRate[];
+}
+
+export interface MyLoanScheduleRow {
+  /** Due date in the bank's schedule. */
+  d: string;
+  principal: number;
+  interest: number;
+  insurance: number;
+  /** Balance after the payment. */
+  bal: number;
 }
 
 export interface MyLoanLoan {
@@ -39,6 +51,8 @@ export interface MyLoanEvent {
   principal?: number;
   interest?: number;
   bal: number;
+  /** Taken from the bank's schedule rather than from a statement: assumed to be paid on its due date. */
+  scheduled?: boolean;
 }
 
 export interface MyLoanRate {
@@ -116,7 +130,7 @@ export function summarize(data: MyLoanData): MyLoanSummary {
     prepayments: data.events.filter(e => e.kind === 'prepayment').length,
     balance: open.reduce((s, l) => s + (lastOf(data, l.id)?.bal ?? 0), 0),
     firstAmount: data.loans[0]?.amount ?? 0,
-    payoff: data.projection.at(-1)?.d ?? null
+    payoff: data.projection?.at(-1)?.d ?? null
   };
 }
 
@@ -135,5 +149,37 @@ export function loanBalance(data: MyLoanData, loan: number): number {
 export function isMyLoanData(value: unknown): value is MyLoanData {
   const v = value as MyLoanData | null;
   return !!v && v.version === 1 && Array.isArray(v.loans) && Array.isArray(v.events) && Array.isArray(v.insurance)
-    && Array.isArray(v.projection) && Array.isArray(v.rates) && typeof v.asOf === 'string';
+    && (Array.isArray(v.projection) || Array.isArray(v.schedule?.rows)) && Array.isArray(v.rates) && typeof v.asOf === 'string';
+}
+
+/**
+ * The history as of `today` ('YYYY-MM-DD'): schedule rows whose due date has come count as paid, the rest become the
+ * outlook. Without a schedule the data is returned as it is.
+ */
+export function followSchedule(data: MyLoanData, today: string): MyLoanData {
+  if (!data.schedule) return data;
+  const { loan, rows } = data.schedule;
+  const due = rows.filter(r => r.d > data.asOf && r.d <= today);
+  const later = rows.filter(r => r.d > today);
+  return {
+    ...data,
+    asOf: due.at(-1)?.d ?? data.asOf,
+    events: [...data.events, ...due.map(r => ({
+      d: r.d, loan, kind: 'payment' as const, amount: r.principal + r.interest, principal: r.principal, interest: r.interest,
+      bal: r.bal, scheduled: true
+    }))],
+    insurance: [...data.insurance, ...due.filter(r => r.insurance > 0).map(r => ({ d: r.d, loan, amount: r.insurance }))],
+    projection: later.map(r => ({ d: r.d, bal: r.bal })),
+    schedule: { loan, rows: later }
+  };
+}
+
+/** The first payment still to come, or null once the schedule is done. */
+export function nextScheduled(data: MyLoanData): MyLoanScheduleRow | null {
+  return data.schedule?.rows.find(r => r.d > data.asOf) ?? null;
+}
+
+/** Whether the history holds rows that only come from the bank's schedule. */
+export function hasScheduledPayments(data: MyLoanData): boolean {
+  return data.events.some(e => e.scheduled);
 }

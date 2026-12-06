@@ -569,6 +569,10 @@
         <source>Țintă</source>
         <target>Cél</target>
       </trans-unit>
+      <trans-unit id="myLoan.inDays" datatype="html">
+        <source>peste <x id="DAYS" equiv-text="days"/> zile</source>
+        <target><x id="DAYS" equiv-text="days"/> nap múlva</target>
+      </trans-unit>
       <trans-unit id="myLoan.insurance" datatype="html">
         <source>Asigurare de viață</source>
         <target>Életbiztosítás</target>
@@ -596,6 +600,22 @@
       <trans-unit id="myLoan.login" datatype="html">
         <source>Conectare</source>
         <target>Bejelentkezés</target>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPaid" datatype="html">
+        <source>Banca o încasează <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
+        <target>A bank <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/> vonja le</target>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPay" datatype="html">
+        <source>Plata <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
+        <target>Fizetés <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></target>
+      </trans-unit>
+      <trans-unit id="myLoan.nextPayDate" datatype="html">
+        <source><x id="WEEKDAY" equiv-text="{{ n.weekday // i18n(ph=&quot;WEEKDAY&quot;) }}"/>, <x id="DATE" equiv-text="{{ date(n.payDay) // i18n(ph=&quot;DATE&quot;) }}"/> · banca încasează pe <x id="BANK_DATE" equiv-text="{{ date(n.row.d) // i18n(ph=&quot;BANK_DATE&quot;) }}"/></source>
+        <target><x id="WEEKDAY" equiv-text="{{ n.weekday // i18n(ph=&quot;WEEKDAY&quot;) }}"/>, <x id="DATE" equiv-text="{{ date(n.payDay) // i18n(ph=&quot;DATE&quot;) }}"/> · banki levonás: <x id="BANK_DATE" equiv-text="{{ date(n.row.d) // i18n(ph=&quot;BANK_DATE&quot;) }}"/></target>
+      </trans-unit>
+      <trans-unit id="myLoan.nextTitle" datatype="html">
+        <source>Următoarea rată</source>
+        <target>Következő törlesztés</target>
       </trans-unit>
       <trans-unit id="myLoan.now" datatype="html">
         <source>prezent</source>
@@ -649,6 +669,10 @@
         <source>Încearcă din nou</source>
         <target>Újrapróbálás</target>
       </trans-unit>
+      <trans-unit id="myLoan.scheduledNote" datatype="html">
+        <source>Ratele de după <x id="DATE" equiv-text="{{ date(booked.asOf) // i18n(ph=&quot;DATE&quot;) }}"/> sunt luate din graficul de rambursare al băncii și considerate plătite la scadență.</source>
+        <target>A <x id="DATE" equiv-text="{{ date(booked.asOf) // i18n(ph=&quot;DATE&quot;) }}"/> utáni részletek a bank törlesztési tervéből származnak, és esedékességkor kifizetettnek számítanak.</target>
+      </trans-unit>
       <trans-unit id="myLoan.signedOut" datatype="html">
         <source>Pagina este privată.</source>
         <target>Ez az oldal privát.</target>
@@ -657,9 +681,25 @@
         <source>Conectează-te ca să vezi istoricul creditului.</source>
         <target>Jelentkezz be a hiteltörténet megtekintéséhez.</target>
       </trans-unit>
+      <trans-unit id="myLoan.simulate" datatype="html">
+        <source>Simulează o rambursare anticipată</source>
+        <target>Előtörlesztés szimulálása</target>
+      </trans-unit>
+      <trans-unit id="myLoan.simulateHint" datatype="html">
+        <source>Pornește de la soldul de azi, cu ratele rămase și dobânda din contract.</source>
+        <target>A mai tartozásból indul, a hátralévő részletekkel és a szerződéses kamattal.</target>
+      </trans-unit>
       <trans-unit id="myLoan.title" datatype="html">
         <source>Creditul meu</source>
         <target>Az én hitelem</target>
+      </trans-unit>
+      <trans-unit id="myLoan.today" datatype="html">
+        <source>azi</source>
+        <target>ma</target>
+      </trans-unit>
+      <trans-unit id="myLoan.tomorrow" datatype="html">
+        <source>mâine</source>
+        <target>holnap</target>
       </trans-unit>
       <trans-unit id="myLoan.total" datatype="html">
         <source>Total</source>
