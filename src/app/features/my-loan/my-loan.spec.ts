@@ -1,6 +1,7 @@
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { MyLoanData, isMyLoanData, summarize, yearlyTotals } from '@core/my-loan/my-loan.model';
 import { MyLoanService } from '@core/my-loan/my-loan.service';
 import { MyLoanPage } from './my-loan.page';
@@ -58,20 +59,17 @@ describe('my loan model', () => {
 });
 
 describe('MyLoanService', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    localStorage.clear();
-  });
+  afterEach(() => vi.unstubAllGlobals());
 
-  it('treats a redirect to the login as signed out and remembers nothing', async () => {
+  it('treats a redirect to the login as signed out', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ type: 'opaqueredirect', status: 0, ok: false }));
     const service = TestBed.inject(MyLoanService);
     await service.load();
     expect(service.status()).toBe('signed-out');
-    expect(localStorage.getItem('my-loan')).toBeNull();
+    expect(service.data()).toBeNull();
   });
 
-  it('loads the data and remembers this browser', async () => {
+  it('loads the data without letting the browser cache it', async () => {
     const fetch = vi.fn().mockResolvedValue({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve(DATA) });
     vi.stubGlobal('fetch', fetch);
     const service = TestBed.inject(MyLoanService);
@@ -79,40 +77,43 @@ describe('MyLoanService', () => {
     expect(fetch).toHaveBeenCalledWith('/private/my-loan.json', expect.objectContaining({ redirect: 'manual', cache: 'no-store' }));
     expect(service.status()).toBe('ready');
     expect(service.data()).toEqual(DATA);
-    expect(localStorage.getItem('my-loan')).toBe('1');
   });
 
-  it('does not ask the server in a browser that never opened the page', () => {
-    const fetch = vi.fn();
-    vi.stubGlobal('fetch', fetch);
-    TestBed.inject(MyLoanService).checkIfSeen();
-    expect(fetch).not.toHaveBeenCalled();
+  it('shows an error for a file that is not the loan data', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve('<html>') }));
+    const service = TestBed.inject(MyLoanService);
+    await service.load();
+    expect(service.status()).toBe('error');
   });
 });
 
 describe('MyLoanPage', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  async function render(response: object) {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response));
-    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'ro' }, provideRouter([])] });
-    const fixture = TestBed.createComponent(MyLoanPage);
-    await fixture.whenStable();
+  async function render(url: string, response: object) {
+    const fetch = vi.fn().mockResolvedValue(response);
+    vi.stubGlobal('fetch', fetch);
+    TestBed.configureTestingModule({
+      providers: [{ provide: LOCALE_ID, useValue: 'ro' }, provideRouter([{ path: 'my-loan', component: MyLoanPage }])]
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(url);
     await new Promise(resolve => setTimeout(resolve));
-    await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    harness.detectChanges();
+    return { el: harness.routeNativeElement as HTMLElement, fetch };
   }
 
-  it('offers the login when signed out, and nothing else', async () => {
-    const el = await render({ type: 'opaqueredirect', status: 0, ok: false });
+  it('offers the login when the server redirects to the sign-in, and shows nothing else', async () => {
+    const { el } = await render('/my-loan', { type: 'opaqueredirect', status: 0, ok: false });
     expect(text(el)).toContain('Pagina este privată.');
     expect(el.querySelector('a.btn')!.getAttribute('href')).toBe('/private/login');
     expect(el.querySelector('svg[role="img"]')).toBeNull();
   });
 
-  it('shows the totals, the loans and a row per year', async () => {
-    const el = await render({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve(DATA) });
+  it('shows the totals, the loans and a row per year when the sign-on session is alive', async () => {
+    const { el, fetch } = await render('/my-loan', { type: 'basic', status: 200, ok: true, json: () => Promise.resolve(DATA) });
     const page = text(el);
+    expect(fetch).toHaveBeenCalledTimes(1);
     expect(page).toContain('3.338 lei');
     expect(page).toContain('6.400 lei');
     expect(page).toContain('Bank A · 2023');

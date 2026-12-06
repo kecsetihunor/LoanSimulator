@@ -377,16 +377,6 @@ function niceStep(max: number, count: number): number {
           </p>
         }
       }
-      @case ('signed-out') {
-        <div class="card mx-auto max-w-md items-center gap-4 px-6 text-center">
-          <svg lucideLock class="size-8 text-muted-foreground"></svg>
-          <p class="font-medium" i18n="@@myLoan.signedOut">Pagina este privată.</p>
-          <p class="text-sm text-muted-foreground" i18n="@@myLoan.signedOutHint">Conectează-te ca să vezi istoricul creditului.</p>
-          <a class="btn btn-primary" [href]="loginUrl">
-            <svg lucideLogIn></svg><span i18n="@@myLoan.login">Conectare</span>
-          </a>
-        </div>
-      }
       @case ('error') {
         <div class="card mx-auto max-w-md items-center gap-4 px-6 text-center">
           <svg lucideTriangleAlert class="size-8 text-amber-600 dark:text-amber-400"></svg>
@@ -396,8 +386,18 @@ function niceStep(max: number, count: number): number {
           </button>
         </div>
       }
-      @default {
+      @case ('loading') {
         <p class="text-sm text-muted-foreground" role="status" i18n="@@myLoan.loading">Se încarcă…</p>
+      }
+      @default {
+        <div class="card mx-auto max-w-md items-center gap-4 px-6 text-center">
+          <svg lucideLock class="size-8 text-muted-foreground"></svg>
+          <p class="font-medium" i18n="@@myLoan.signedOut">Pagina este privată.</p>
+          <p class="text-sm text-muted-foreground" i18n="@@myLoan.signedOutHint">Conectează-te ca să vezi istoricul creditului.</p>
+          <a class="btn btn-primary" [href]="loginUrl">
+            <svg lucideLogIn></svg><span i18n="@@myLoan.login">Conectare</span>
+          </a>
+        </div>
       }
     }
   `
@@ -430,6 +430,7 @@ export class MyLoanPage {
   protected readonly hoverAt = signal<{ chart: 'balance' | 'rate'; share: number } | null>(null);
   protected readonly hoverYear = signal<string | null>(null);
 
+  /** Asks the server for the data on opening: it comes if the single sign-on session is alive, otherwise the sign-in card shows. */
   constructor() {
     if (this.service.status() !== 'ready') void this.service.load();
   }
