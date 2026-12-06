@@ -697,6 +697,10 @@
         <source>Compară oferte</source>
         <target>Ajánlatok összehasonlítása</target>
       </trans-unit>
+      <trans-unit id="nav.private" datatype="html">
+        <source>(privat)</source>
+        <target>(zárt)</target>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
         <target>Előtörlesztés</target>

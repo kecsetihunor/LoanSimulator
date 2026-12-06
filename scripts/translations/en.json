@@ -91,6 +91,7 @@
   "myLoan.yearsDescription": "Refinancing is left out: the new loan paid off the old one.",
   "myLoan.yearsTitle": "What I paid each year",
   "nav.myLoan": "My loan",
+  "nav.private": "(private)",
   "repayment.add": "Add a repayment",
   "repayment.afterDateShort": "After the {DATE} payment.",
   "repayment.alsoShorter": "The loan also ends {INTERPOLATION} earlier.",

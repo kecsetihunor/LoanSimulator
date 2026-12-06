@@ -167,6 +167,9 @@
       <trans-unit id="nav.offers" datatype="html">
         <source>Compară oferte</source>
       </trans-unit>
+      <trans-unit id="nav.private" datatype="html">
+        <source>(privat)</source>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>

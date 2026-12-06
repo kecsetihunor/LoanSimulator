@@ -222,6 +222,10 @@
         <source>Compară oferte</source>
         <target>Compare offers</target>
       </trans-unit>
+      <trans-unit id="nav.private" datatype="html">
+        <source>(privat)</source>
+        <target>(private)</target>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
         <target>Early repayment</target>
