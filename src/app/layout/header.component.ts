@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular/cdk/menu';
@@ -10,6 +10,7 @@ import {
 import { LanguageService } from '@core/settings/language.service';
 import { ThemeMode, ThemeService } from '@core/settings/theme.service';
 import { CurrencyService } from '@core/services/currency.service';
+import { MyLoanService } from '@core/my-loan/my-loan.service';
 
 interface NavLink {
   path: string;
@@ -39,7 +40,7 @@ interface NavLink {
         </a>
 
         <nav class="hidden items-center gap-1 md:flex" i18n-aria-label="@@header.nav" aria-label="Pagini">
-          @for (link of links; track link.path) {
+          @for (link of links(); track link.path) {
             <a [routerLink]="link.path" routerLinkActive="!text-foreground bg-accent" ariaCurrentWhenActive="page"
                class="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {{ link.label }}
@@ -127,7 +128,7 @@ interface NavLink {
           </div>
 
           <nav class="grid gap-1" i18n-aria-label="@@header.nav" aria-label="Pagini">
-            @for (link of links; track link.path) {
+            @for (link of links(); track link.path) {
               <a [routerLink]="link.path" routerLinkActive="bg-accent text-foreground" ariaCurrentWhenActive="page"
                  class="rounded-md px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground">
                 {{ link.label }}
@@ -180,6 +181,7 @@ export class HeaderComponent {
   protected readonly theme = inject(ThemeService);
   protected readonly currency = inject(CurrencyService);
   private readonly router = inject(Router);
+  private readonly myLoan = inject(MyLoanService);
 
   protected readonly sheetOpen = signal(false);
   protected readonly url = toSignal(
@@ -191,12 +193,21 @@ export class HeaderComponent {
       })),
     { initialValue: this.router.url });
 
-  protected readonly links: NavLink[] = [
+  private readonly pages: NavLink[] = [
     { path: '/calculator', label: $localize`:@@nav.calculator:Calculator` },
     { path: '/repayment', label: $localize`:@@nav.repayment:Rambursare anticipată` },
     { path: '/offers', label: $localize`:@@nav.offers:Compară oferte` },
     { path: '/about', label: $localize`:@@nav.about:Despre` }
   ];
+  private readonly myLoanLink: NavLink = { path: '/my-loan', label: $localize`:@@nav.myLoan:Creditul meu` };
+
+  /** "My loan" is listed only once its data has loaded, which takes a sign-on; other visitors never see it. */
+  protected readonly links = computed(() =>
+    this.myLoan.status() === 'ready' ? [...this.pages, this.myLoanLink] : this.pages);
+
+  constructor() {
+    this.myLoan.checkIfSeen();
+  }
 
   protected readonly themes: { mode: ThemeMode; label: string }[] = [
     { mode: 'light', label: $localize`:@@theme.light:Luminoasă` },

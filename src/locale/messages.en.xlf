@@ -42,6 +42,170 @@
         <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
         <target>We can keep your loan details in a cookie so they are here on your next visit. We do not use tracking cookies.</target>
       </trans-unit>
+      <trans-unit id="myLoan.amount" datatype="html">
+        <source>Suma</source>
+        <target>Amount</target>
+      </trans-unit>
+      <trans-unit id="myLoan.asOf" datatype="html">
+        <source>Date până la <x id="DATE" equiv-text="{{ date(v.data.asOf) // i18n(ph=&quot;DATE&quot;) }}"/>.</source>
+        <target>Data up to <x id="DATE" equiv-text="{{ date(v.data.asOf) // i18n(ph=&quot;DATE&quot;) }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.balance" datatype="html">
+        <source>Sold rămas</source>
+        <target>Balance left</target>
+      </trans-unit>
+      <trans-unit id="myLoan.balanceAria" datatype="html">
+        <source>Soldul creditului din <x id="AMOUNT" equiv-text="this.lei(s.firstAmount)"/> până la <x id="BALANCE" equiv-text="this.lei(s.balance)"/>.</source>
+        <target>Loan balance from <x id="AMOUNT" equiv-text="this.lei(s.firstAmount)"/> down to <x id="BALANCE" equiv-text="this.lei(s.balance)"/>.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.balanceDescription" datatype="html">
+        <source>Fiecare treaptă este o rambursare anticipată. Linia punctată arată restul creditului doar cu ratele lunare.</source>
+        <target>Each step is an early repayment. The dashed line shows the rest of the loan with the monthly payments only.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.balanceHint" datatype="html">
+        <source>din <x id="AMOUNT" equiv-text="{{ lei(v.summary.firstAmount) // i18n(ph=&quot;AMOUNT&quot;) }}"/> împrumutați în <x id="YEAR" equiv-text="{{ v.firstYear // i18n(ph=&quot;YEAR&quot;) }}"/></source>
+        <target>of <x id="AMOUNT" equiv-text="{{ lei(v.summary.firstAmount) // i18n(ph=&quot;AMOUNT&quot;) }}"/> borrowed in <x id="YEAR" equiv-text="{{ v.firstYear // i18n(ph=&quot;YEAR&quot;) }}"/></target>
+      </trans-unit>
+      <trans-unit id="myLoan.balanceTitle" datatype="html">
+        <source>Cum a scăzut soldul</source>
+        <target>How the balance fell</target>
+      </trans-unit>
+      <trans-unit id="myLoan.closed" datatype="html">
+        <source>Închis</source>
+        <target>Closed</target>
+      </trans-unit>
+      <trans-unit id="myLoan.description" datatype="html">
+        <source>Istoricul creditului meu ipotecar: cât am plătit, cum a scăzut soldul și cum s-a schimbat dobânda. Doar eu văd această pagină.</source>
+        <target>The history of my mortgage: what I paid, how the balance fell and how the interest rate changed. Only I can see this page.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.error" datatype="html">
+        <source>Datele nu au putut fi încărcate.</source>
+        <target>The data could not be loaded.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.estimate" datatype="html">
+        <source>estimat</source>
+        <target>estimate</target>
+      </trans-unit>
+      <trans-unit id="myLoan.fixed" datatype="html">
+        <source>fixă</source>
+        <target>fixed</target>
+      </trans-unit>
+      <trans-unit id="myLoan.goal" datatype="html">
+        <source>Țintă</source>
+        <target>Goal</target>
+      </trans-unit>
+      <trans-unit id="myLoan.insurance" datatype="html">
+        <source>Asigurare de viață</source>
+        <target>Life insurance</target>
+      </trans-unit>
+      <trans-unit id="myLoan.interest" datatype="html">
+        <source>Dobândă</source>
+        <target>Interest</target>
+      </trans-unit>
+      <trans-unit id="myLoan.interestInsurance" datatype="html">
+        <source>Dobândă și asigurare</source>
+        <target>Interest and insurance</target>
+      </trans-unit>
+      <trans-unit id="myLoan.interestInsuranceHint" datatype="html">
+        <source>dobândă <x id="INTEREST" equiv-text="{{ lei(v.summary.interest) // i18n(ph=&quot;INTEREST&quot;) }}"/>, asigurare <x id="INSURANCE" equiv-text="{{ lei(v.summary.insurance) // i18n(ph=&quot;INSURANCE&quot;) }}"/></source>
+        <target>interest <x id="INTEREST" equiv-text="{{ lei(v.summary.interest) // i18n(ph=&quot;INTEREST&quot;) }}"/>, insurance <x id="INSURANCE" equiv-text="{{ lei(v.summary.insurance) // i18n(ph=&quot;INSURANCE&quot;) }}"/></target>
+      </trans-unit>
+      <trans-unit id="myLoan.loading" datatype="html">
+        <source>Se încarcă…</source>
+        <target>Loading…</target>
+      </trans-unit>
+      <trans-unit id="myLoan.loans" datatype="html">
+        <source>Creditele</source>
+        <target>The loans</target>
+      </trans-unit>
+      <trans-unit id="myLoan.login" datatype="html">
+        <source>Conectare</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="myLoan.now" datatype="html">
+        <source>prezent</source>
+        <target>now</target>
+      </trans-unit>
+      <trans-unit id="myLoan.paid" datatype="html">
+        <source>Plătit în total</source>
+        <target>Paid in total</target>
+      </trans-unit>
+      <trans-unit id="myLoan.paidHint" datatype="html">
+        <source>principal, dobândă și asigurare</source>
+        <target>principal, interest and insurance</target>
+      </trans-unit>
+      <trans-unit id="myLoan.prepaid" datatype="html">
+        <source>Rambursat anticipat</source>
+        <target>Paid early</target>
+      </trans-unit>
+      <trans-unit id="myLoan.prepaidHint" datatype="html">
+        <source>în <x id="COUNT" equiv-text="{{ v.summary.prepayments // i18n(ph=&quot;COUNT&quot;) }}"/> plăți</source>
+        <target>in <x id="COUNT" equiv-text="{{ v.summary.prepayments // i18n(ph=&quot;COUNT&quot;) }}"/> payments</target>
+      </trans-unit>
+      <trans-unit id="myLoan.prepayment" datatype="html">
+        <source>Rambursare anticipată</source>
+        <target>Early repayment</target>
+      </trans-unit>
+      <trans-unit id="myLoan.prepayments" datatype="html">
+        <source>Rambursări anticipate</source>
+        <target>Early repayments</target>
+      </trans-unit>
+      <trans-unit id="myLoan.principal" datatype="html">
+        <source>Rate (principal)</source>
+        <target>Payments (principal)</target>
+      </trans-unit>
+      <trans-unit id="myLoan.projection" datatype="html">
+        <source>Doar cu ratele lunare</source>
+        <target>Monthly payments only</target>
+      </trans-unit>
+      <trans-unit id="myLoan.rate" datatype="html">
+        <source>Dobândă</source>
+        <target>Interest</target>
+      </trans-unit>
+      <trans-unit id="myLoan.rateDescription" datatype="html">
+        <source>Dobânda variabilă a urmat IRCC cu marjă fixă; partea punctată este o estimare după perioada fixă.</source>
+        <target>The variable rate followed IRCC with a fixed margin; the dashed part is an estimate after the fixed period.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.rateTitle" datatype="html">
+        <source>Dobânda anuală</source>
+        <target>Annual interest rate</target>
+      </trans-unit>
+      <trans-unit id="myLoan.retry" datatype="html">
+        <source>Încearcă din nou</source>
+        <target>Try again</target>
+      </trans-unit>
+      <trans-unit id="myLoan.signedOut" datatype="html">
+        <source>Pagina este privată.</source>
+        <target>This page is private.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.signedOutHint" datatype="html">
+        <source>Conectează-te ca să vezi istoricul creditului.</source>
+        <target>Sign in to see the loan history.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.title" datatype="html">
+        <source>Creditul meu</source>
+        <target>My loan</target>
+      </trans-unit>
+      <trans-unit id="myLoan.total" datatype="html">
+        <source>Total</source>
+        <target>Total</target>
+      </trans-unit>
+      <trans-unit id="myLoan.variable" datatype="html">
+        <source>variabilă</source>
+        <target>variable</target>
+      </trans-unit>
+      <trans-unit id="myLoan.year" datatype="html">
+        <source>An</source>
+        <target>Year</target>
+      </trans-unit>
+      <trans-unit id="myLoan.yearsDescription" datatype="html">
+        <source>Refinanțarea nu apare: creditul nou a plătit creditul vechi.</source>
+        <target>Refinancing is left out: the new loan paid off the old one.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.yearsTitle" datatype="html">
+        <source>Cât am plătit în fiecare an</source>
+        <target>What I paid each year</target>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
         <target>About</target>
@@ -49,6 +213,10 @@
       <trans-unit id="nav.calculator" datatype="html">
         <source>Calculator</source>
         <target>Calculator</target>
+      </trans-unit>
+      <trans-unit id="nav.myLoan" datatype="html">
+        <source>Creditul meu</source>
+        <target>My loan</target>
       </trans-unit>
       <trans-unit id="nav.offers" datatype="html">
         <source>Compară oferte</source>
@@ -469,6 +637,10 @@
       <trans-unit id="title.calculator" datatype="html">
         <source>Calculator de credit · Simulator credite</source>
         <target>Loan calculator · Loan simulator</target>
+      </trans-unit>
+      <trans-unit id="title.myLoan" datatype="html">
+        <source>Creditul meu · Simulator credite</source>
+        <target>My loan · Loan simulator</target>
       </trans-unit>
       <trans-unit id="title.offers" datatype="html">
         <source>Compară oferte · Simulator credite</source>
