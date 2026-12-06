@@ -728,11 +728,17 @@
       <trans-unit id="about.repaymentTitle" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>
+      <trans-unit id="repayment.add" datatype="html">
+        <source>Adaugă o rambursare</source>
+      </trans-unit>
       <trans-unit id="repayment.after" datatype="html">
         <source>Cu rambursare</source>
       </trans-unit>
       <trans-unit id="repayment.afterDate" datatype="html">
         <source>După rata din <x id="DATE" equiv-text="date"/>. 0 înseamnă înainte de prima rată.</source>
+      </trans-unit>
+      <trans-unit id="repayment.afterDateShort" datatype="html">
+        <source>După rata din <x id="DATE" equiv-text="date"/>.</source>
       </trans-unit>
       <trans-unit id="repayment.afterMonth" datatype="html">
         <source>După luna</source>
@@ -742,6 +748,9 @@
       </trans-unit>
       <trans-unit id="repayment.afterMonthHint" datatype="html">
         <source>0 înseamnă înainte de prima rată; 12 înseamnă după un an.</source>
+      </trans-unit>
+      <trans-unit id="repayment.alsoShorter" datatype="html">
+        <source>Creditul se termină cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme.</source>
       </trans-unit>
       <trans-unit id="repayment.amount" datatype="html">
         <source>Suma rambursată</source>
@@ -770,20 +779,44 @@
       <trans-unit id="repayment.effect" datatype="html">
         <source>Ce vrei să reduci</source>
       </trans-unit>
-      <trans-unit id="repayment.formDescription" datatype="html">
-        <source>Suma pe care o plătești în plus și momentul plății.</source>
+      <trans-unit id="repayment.every" datatype="html">
+        <source>Cât de des</source>
+      </trans-unit>
+      <trans-unit id="repayment.firstMonth" datatype="html">
+        <source>Prima dată după luna</source>
+      </trans-unit>
+      <trans-unit id="repayment.formDescriptionMany" datatype="html">
+        <source>Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</source>
       </trans-unit>
       <trans-unit id="repayment.formTitle" datatype="html">
         <source>Rambursarea</source>
       </trans-unit>
+      <trans-unit id="repayment.itemTitle" datatype="html">
+        <source>Rambursarea <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
+      </trans-unit>
       <trans-unit id="repayment.lower" datatype="html">
         <source>Rata scade de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="repayment.lowerGradually" datatype="html">
+        <source>Rata scade treptat: de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.after.totals.lastPayment | money: currency.selected() }}"/> la final.</source>
+      </trans-unit>
+      <trans-unit id="repayment.monthly" datatype="html">
+        <source>Lunar</source>
+      </trans-unit>
+      <trans-unit id="repayment.monthlyAmount" datatype="html">
+        <source>Suma în plus pe lună</source>
       </trans-unit>
       <trans-unit id="repayment.monthlyPayment" datatype="html">
         <source>Rata lunară</source>
       </trans-unit>
+      <trans-unit id="repayment.once" datatype="html">
+        <source>O dată</source>
+      </trans-unit>
       <trans-unit id="repayment.paidOff" datatype="html">
         <source>Creditul este achitat integral. Felicitări!</source>
+      </trans-unit>
+      <trans-unit id="repayment.remove" datatype="html">
+        <source>Șterge rambursarea</source>
       </trans-unit>
       <trans-unit id="repayment.saved" datatype="html">
         <source>Economisești</source>
@@ -797,14 +830,35 @@
       <trans-unit id="repayment.title" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>
+      <trans-unit id="repayment.totalExtra" datatype="html">
+        <source>Rambursat anticipat</source>
+      </trans-unit>
       <trans-unit id="repayment.totalPaid" datatype="html">
         <source>Total plătit (cu rambursarea)</source>
       </trans-unit>
       <trans-unit id="repayment.type" datatype="html">
         <source>Tipul ratelor</source>
       </trans-unit>
+      <trans-unit id="repayment.until" datatype="html">
+        <source>Ultima dată după luna</source>
+      </trans-unit>
+      <trans-unit id="repayment.untilError" datatype="html">
+        <source>O lună din perioada creditului, cel puțin cât prima.</source>
+      </trans-unit>
+      <trans-unit id="repayment.untilHint" datatype="html">
+        <source>Gol înseamnă până la finalul creditului.</source>
+      </trans-unit>
+      <trans-unit id="repayment.untilPlaceholder" datatype="html">
+        <source>până la final</source>
+      </trans-unit>
       <trans-unit id="repayment.whichSchedule" datatype="html">
         <source>Scadențar afișat</source>
+      </trans-unit>
+      <trans-unit id="repayment.yearly" datatype="html">
+        <source>Anual</source>
+      </trans-unit>
+      <trans-unit id="repayment.yearlyAmount" datatype="html">
+        <source>Suma în plus pe an</source>
       </trans-unit>
     </body>
   </file>

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucidePiggyBank } from '@lucide/angular';
+import { LucideFileDown, LucidePiggyBank, LucidePlus, LucideX } from '@lucide/angular';
 import { RepaymentEffect, RepaymentType, ScheduleRow, compareRepayment } from '@core/loan/loan-engine';
-import { LoanStore } from '@core/loan/loan-store';
+import { LoanStore, MAX_REPAYMENTS, RepaymentEvery, RepaymentField, RepaymentItem, invalidRepaymentFields } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
 import { DurationPipe, MoneyPipe, PercentPipe, formatPaymentMonth } from '@app/shared/format/format';
@@ -21,7 +21,8 @@ type Which = 'before' | 'after';
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
-    EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank],
+    EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank,
+    LucidePlus, LucideX],
   template: `
     <app-page-header
       i18n-title="@@repayment.title" title="Rambursare anticipată"
@@ -38,7 +39,7 @@ type Which = 'before' | 'after';
           <div class="card-header">
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
             <p class="card-description">
-              <ng-container i18n="@@repayment.formDescription">Suma pe care o plătești în plus și momentul plății.</ng-container>
+              <ng-container i18n="@@repayment.formDescriptionMany">Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</ng-container>
               <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
             </p>
           </div>
@@ -48,21 +49,52 @@ type Which = 'before' | 'after';
               <app-segmented [options]="typeOptions" [value]="repayment().type" (valueChange)="store.updateRepayment({ type: $event })"
                              [stretch]="true" i18n-label="@@repayment.type" label="Tipul ratelor" />
             </div>
-            <app-number-field
-              i18n-label="@@repayment.amount" label="Suma rambursată"
-              [value]="repayment().amount" (valueChange)="store.updateRepayment({ amount: $event })"
-              [suffix]="currency.selected().symbol"
-              [invalid]="repayment().amount !== null && repayment().amount! <= 0" [required]="true" [missing]="missingText"
-              i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
-              placeholder="20000" />
-            <app-number-field
-              i18n-label="@@repayment.afterMonth" label="După luna"
-              [value]="repayment().afterMonth" (valueChange)="store.updateRepayment({ afterMonth: $event })"
-              [integer]="true"
-              [invalid]="afterMonthInvalid()" [required]="true" [missing]="missingText"
-              i18n-error="@@repayment.afterMonthError" error="Alege o lună din perioada creditului."
-              [hint]="afterMonthHint()"
-              placeholder="12" />
+            @for (item of repayment().items; track item.id; let i = $index) {
+              <div class="grid gap-4 rounded-lg border p-4" [attr.data-test]="'repayment-' + i">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-medium" i18n="@@repayment.itemTitle">Rambursarea {{ i + 1 }}</h3>
+                  @if (repayment().items.length > 1) {
+                    <button type="button" class="btn btn-ghost btn-icon size-8 text-muted-foreground" (click)="store.removeItem(item.id)"
+                            i18n-aria-label="@@repayment.remove" aria-label="Șterge rambursarea">
+                      <svg lucideX class="size-4"></svg>
+                    </button>
+                  }
+                </div>
+                <app-segmented [options]="everyOptions" [value]="item.every" (valueChange)="setEvery(item, $event)"
+                               [stretch]="true" i18n-label="@@repayment.every" label="Cât de des" />
+                <app-number-field
+                  [label]="item.every === 1 ? monthlyAmountLabel : item.every === 12 ? yearlyAmountLabel : amountLabel"
+                  [value]="item.amount" (valueChange)="store.updateItem(item.id, { amount: $event })"
+                  [suffix]="currency.selected().symbol"
+                  [invalid]="invalid(item).has('amount')" [required]="true" [missing]="missingText"
+                  i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
+                  [placeholder]="item.every ? '500' : '20000'" />
+                <app-number-field
+                  [label]="item.every ? firstMonthLabel : afterMonthLabel"
+                  [value]="item.afterMonth" (valueChange)="store.updateItem(item.id, { afterMonth: $event })"
+                  [integer]="true"
+                  [invalid]="invalid(item).has('afterMonth')" [required]="true" [missing]="missingText"
+                  i18n-error="@@repayment.afterMonthError" error="Alege o lună din perioada creditului."
+                  [hint]="monthHint(item.afterMonth, invalid(item).has('afterMonth'), true)"
+                  placeholder="12" />
+                @if (item.every) {
+                  <app-number-field
+                    i18n-label="@@repayment.until" label="Ultima dată după luna"
+                    [value]="item.until" (valueChange)="store.updateItem(item.id, { until: $event })"
+                    [integer]="true"
+                    [invalid]="invalid(item).has('until')"
+                    i18n-error="@@repayment.untilError" error="O lună din perioada creditului, cel puțin cât prima."
+                    [hint]="item.until === null ? untilEmptyHint : monthHint(item.until, invalid(item).has('until'), false)"
+                    i18n-placeholder="@@repayment.untilPlaceholder" placeholder="până la final" />
+                }
+              </div>
+            }
+            @if (repayment().items.length < maxRepayments) {
+              <button type="button" class="btn btn-outline btn-sm justify-self-start" (click)="store.addItem()">
+                <svg lucidePlus></svg>
+                <span i18n="@@repayment.add">Adaugă o rambursare</span>
+              </button>
+            }
             <div class="grid gap-2">
               <span class="label" i18n="@@repayment.effect">Ce vrei să reduci</span>
               <app-segmented [options]="effectOptions" [value]="repayment().effect" (valueChange)="store.updateRepayment({ effect: $event })"
@@ -85,6 +117,12 @@ type Which = 'before' | 'after';
                 <p class="text-sm text-muted-foreground">
                   @if (result.after.totals.months === 0) {
                     <ng-container i18n="@@repayment.paidOff">Creditul este achitat integral. Felicitări!</ng-container>
+                  } @else if (repayment().effect === 'payment' && several()) {
+                    <!-- Every repayment lowers the payment again; the last ones can also clear the loan early. -->
+                    <ng-container i18n="@@repayment.lowerGradually">Rata scade treptat: de la {{ result.paymentBefore | money: currency.selected() }} la {{ result.after.totals.lastPayment | money: currency.selected() }} la final.</ng-container>
+                    @if (result.monthsSaved > 0) {
+                      <ng-container i18n="@@repayment.alsoShorter">Creditul se termină cu {{ result.monthsSaved | duration }} mai devreme.</ng-container>
+                    }
                   } @else if (result.monthsSaved > 0 && !samePayment()) {
                     <!-- The rate changes right after the repayment, or the loan ends in the next month. -->
                     <ng-container i18n="@@repayment.shorterNewPayment">Termini cu {{ result.monthsSaved | duration }} mai devreme. Rata următoare: {{ result.paymentAfter | money: currency.selected() }} în loc de {{ result.paymentBefore | money: currency.selected() }}.</ng-container>
@@ -134,6 +172,11 @@ type Which = 'before' | 'after';
                       <td class="num text-right font-medium">{{ result.after.totals.insurance | money: currency.selected() }}</td>
                     </tr>
                   }
+                  <tr>
+                    <td class="text-muted-foreground" i18n="@@repayment.totalExtra">Rambursat anticipat</td>
+                    <td class="num text-right">{{ 0 | money: currency.selected() }}</td>
+                    <td class="num text-right font-medium" data-test="total-extra">{{ result.after.totals.extra | money: currency.selected() }}</td>
+                  </tr>
                   <tr>
                     <td class="text-muted-foreground" i18n="@@repayment.totalPaid">Total plătit (cu rambursarea)</td>
                     <td class="num text-right">{{ result.before.totals.paid | money: currency.selected() }}</td>
@@ -210,24 +253,42 @@ export class RepaymentPage {
 
   protected readonly insurance = computed(() => this.store.terms()?.insuranceRate != null);
 
-  /** The chosen month as a date once it is valid, otherwise how the number works. */
-  protected readonly afterMonthHint = computed(() => {
-    const month = this.repayment().afterMonth;
-    const start = this.store.loan().startMonth;
-    if (month === null || this.afterMonthInvalid()) {
+  protected readonly maxRepayments = MAX_REPAYMENTS;
+  protected readonly everyOptions: SegmentOption<RepaymentEvery>[] = [
+    { value: 0, label: $localize`:@@repayment.once:O dată` },
+    { value: 1, label: $localize`:@@repayment.monthly:Lunar` },
+    { value: 12, label: $localize`:@@repayment.yearly:Anual` }
+  ];
+  protected readonly amountLabel = $localize`:@@repayment.amount:Suma rambursată`;
+  protected readonly monthlyAmountLabel = $localize`:@@repayment.monthlyAmount:Suma în plus pe lună`;
+  protected readonly yearlyAmountLabel = $localize`:@@repayment.yearlyAmount:Suma în plus pe an`;
+  protected readonly afterMonthLabel = $localize`:@@repayment.afterMonth:După luna`;
+  protected readonly firstMonthLabel = $localize`:@@repayment.firstMonth:Prima dată după luna`;
+  protected readonly untilEmptyHint = $localize`:@@repayment.untilHint:Gol înseamnă până la finalul creditului.`;
+
+  protected invalid(item: RepaymentItem): Set<RepaymentField> {
+    return invalidRepaymentFields(item, this.store.loan().months);
+  }
+
+  /** A month as the date of that payment once it is valid, otherwise how the number works. */
+  protected monthHint(month: number | null, invalid: boolean, explain: boolean): string {
+    if (month === null || invalid) {
       return $localize`:@@repayment.afterMonthHint:0 înseamnă înainte de prima rată; 12 înseamnă după un an.`;
     }
-    const date = formatPaymentMonth(start, Math.max(month, 1), this.locale, 'long');
-    return month === 0
-      ? $localize`:@@repayment.beforeFirst:Înainte de prima rată (${date}:DATE:).`
-      : $localize`:@@repayment.afterDate:După rata din ${date}:DATE:. 0 înseamnă înainte de prima rată.`;
-  });
+    const date = formatPaymentMonth(this.store.loan().startMonth, Math.max(month, 1), this.locale, 'long');
+    if (month === 0) return $localize`:@@repayment.beforeFirst:Înainte de prima rată (${date}:DATE:).`;
+    return explain
+      ? $localize`:@@repayment.afterDate:După rata din ${date}:DATE:. 0 înseamnă înainte de prima rată.`
+      : $localize`:@@repayment.afterDateShort:După rata din ${date}:DATE:.`;
+  }
 
-  protected readonly afterMonthInvalid = computed(() => {
-    const month = this.repayment().afterMonth;
-    const months = this.store.loan().months;
-    return month !== null && !(Number.isInteger(month) && month >= 0 && (months === null || month < months));
-  });
+  /** A one-off repayment has no last month. */
+  protected setEvery(item: RepaymentItem, every: RepaymentEvery): void {
+    this.store.updateItem(item.id, { every, until: every ? item.until : null });
+  }
+
+  /** More than one payment in total, so a lower payment comes down step by step. */
+  protected readonly several = computed(() => (this.store.extraPayments()?.length ?? 0) > 1);
 
   protected readonly result = computed(() => {
     const terms = this.store.terms();
@@ -238,8 +299,9 @@ export class RepaymentPage {
   /** Whether the next payment's principal and interest stay the same (insurance falls with the balance anyway). */
   protected readonly samePayment = computed(() => {
     const result = this.result();
-    const month = this.store.extraPayments()?.[0]?.afterMonth;
-    if (!result || month === undefined) return true;
+    const extras = this.store.extraPayments();
+    if (!result || !extras) return true;
+    const month = Math.min(...extras.map(e => e.afterMonth));
     const core = (rows: ScheduleRow[]) => rows[month] ? rows[month].principal + rows[month].interest : 0;
     return Math.abs(core(result.after.rows) - core(result.before.rows)) < 0.005;
   });

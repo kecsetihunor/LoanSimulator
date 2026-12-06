@@ -117,7 +117,7 @@ describe('RepaymentPage', () => {
   it('names the new payment when the rate changes right after a shortening repayment', async () => {
     const { el, store, settle } = await render(RepaymentPage);
     store.update({ variable: true, fixedMonths: 36, variableRate: 8 });
-    store.updateRepayment({ afterMonth: 36, amount: 10000 });
+    store.updateItem(store.repayment().items[0].id, { afterMonth: 36, amount: 10000 });
     await settle();
     expect(text(el)).toMatch(/Termini cu 1 an și 8 luni mai devreme\. Rata următoare: 1\.867,82\slei în loc de 1\.892,88\slei\./);
     expect(text(el)).not.toContain('cu aceeași rată');
@@ -130,16 +130,40 @@ describe('RepaymentPage', () => {
     expect(text(el)).toMatch(/Rata scade de la 1\.535,22 lei la 1\.4\d\d,\d\d lei/);
   });
 
+  it('adds a monthly repayment to a one-off one', async () => {
+    const { el, store, settle, button } = await render(RepaymentPage);
+    button('Adaugă o rambursare').click();
+    await settle();
+    const second = () => el.querySelector('[data-test="repayment-1"]')!;
+    (second().querySelectorAll('[role="radio"]')[1] as HTMLButtonElement).click();
+    await settle();
+    expect(text(second())).toContain('Suma în plus pe lună');
+    expect(text(second())).toContain('Ultima dată după luna');
+    store.updateItem(store.repayment().items[1].id, { amount: 500, afterMonth: 1 });
+    await settle();
+    // 20,000 once plus 500 every month: much shorter, and the total prepaid is in the table.
+    expect(text(el)).toMatch(/Termini cu (\d+) (de )?ani/);
+    expect(text(el.querySelector('[data-test="total-extra"]')!)).not.toMatch(/^20\.000,00/);
+  });
+
+  it('says the payment comes down step by step with several lower-payment repayments', async () => {
+    const { el, store, settle } = await render(RepaymentPage);
+    store.updateRepayment({ effect: 'payment' });
+    store.updateItem(store.repayment().items[0].id, { amount: 500, afterMonth: 1, every: 1 });
+    await settle();
+    expect(text(el)).toMatch(/Rata scade treptat: de la 1\.535,22\slei la [\d.,]+\slei la final\./);
+  });
+
   it('congratulates when the loan is paid off', async () => {
     const { el, store, settle } = await render(RepaymentPage);
-    store.updateRepayment({ amount: 300000, afterMonth: 0 });
+    store.updateItem(store.repayment().items[0].id, { amount: 300000, afterMonth: 0 });
     await settle();
     expect(text(el)).toContain('Creditul este achitat integral');
   });
 
   it('flags a month outside the loan', async () => {
     const { el, store, settle } = await render(RepaymentPage);
-    store.updateRepayment({ afterMonth: 400 });
+    store.updateItem(store.repayment().items[0].id, { afterMonth: 400 });
     await settle();
     expect(text(el)).toContain('Alege o lună din perioada creditului.');
     expect(text(el)).toContain('Completează detaliile creditului');
@@ -164,7 +188,7 @@ describe('RepaymentPage', () => {
     store.update({ startMonth: '2027-01' });
     await settle();
     expect(text(el)).toContain('După rata din decembrie 2027.');
-    store.updateRepayment({ afterMonth: 0 });
+    store.updateItem(store.repayment().items[0].id, { afterMonth: 0 });
     await settle();
     expect(text(el)).toContain('Înainte de prima rată (ianuarie 2027).');
   });

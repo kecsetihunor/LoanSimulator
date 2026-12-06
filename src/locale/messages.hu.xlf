@@ -789,6 +789,10 @@
         <source>Dobândă variabilă</source>
         <target>Változó kamat</target>
       </trans-unit>
+      <trans-unit id="repayment.add" datatype="html">
+        <source>Adaugă o rambursare</source>
+        <target>Előtörlesztés hozzáadása</target>
+      </trans-unit>
       <trans-unit id="repayment.after" datatype="html">
         <source>Cu rambursare</source>
         <target>Előtörlesztéssel</target>
@@ -797,9 +801,13 @@
         <source>După rata din <x id="DATE" equiv-text="date"/>. 0 înseamnă înainte de prima rată.</source>
         <target>A <x id="DATE" equiv-text="date"/> havi részlet után. A 0 az első részlet előtti időpontot jelenti.</target>
       </trans-unit>
+      <trans-unit id="repayment.afterDateShort" datatype="html">
+        <source>După rata din <x id="DATE" equiv-text="date"/>.</source>
+        <target>A <x id="DATE" equiv-text="date"/> havi részlet után.</target>
+      </trans-unit>
       <trans-unit id="repayment.afterMonth" datatype="html">
         <source>După luna</source>
-        <target>Hónap, amely után</target>
+        <target>Ennyi hónap után</target>
       </trans-unit>
       <trans-unit id="repayment.afterMonthError" datatype="html">
         <source>Alege o lună din perioada creditului.</source>
@@ -808,6 +816,10 @@
       <trans-unit id="repayment.afterMonthHint" datatype="html">
         <source>0 înseamnă înainte de prima rată; 12 înseamnă după un an.</source>
         <target>A 0 az első részlet előttit jelenti; a 12 egy év utánit.</target>
+      </trans-unit>
+      <trans-unit id="repayment.alsoShorter" datatype="html">
+        <source>Creditul se termină cu <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> mai devreme.</source>
+        <target>A hitel <x id="INTERPOLATION" equiv-text="{{ result.monthsSaved | duration }}"/> korábban lejár.</target>
       </trans-unit>
       <trans-unit id="repayment.amount" datatype="html">
         <source>Suma rambursată</source>
@@ -845,25 +857,57 @@
         <source>Ce vrei să reduci</source>
         <target>Mit szeretnél csökkenteni</target>
       </trans-unit>
-      <trans-unit id="repayment.formDescription" datatype="html">
-        <source>Suma pe care o plătești în plus și momentul plății.</source>
-        <target>A pluszban befizetett összeg és a befizetés időpontja.</target>
+      <trans-unit id="repayment.every" datatype="html">
+        <source>Cât de des</source>
+        <target>Milyen gyakran</target>
+      </trans-unit>
+      <trans-unit id="repayment.firstMonth" datatype="html">
+        <source>Prima dată după luna</source>
+        <target>Először ennyi hónap után</target>
+      </trans-unit>
+      <trans-unit id="repayment.formDescriptionMany" datatype="html">
+        <source>Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</source>
+        <target>Mit fizetsz be pluszban és mikor: egyszer, havonta vagy évente. Több előtörlesztést is megadhatsz.</target>
       </trans-unit>
       <trans-unit id="repayment.formTitle" datatype="html">
         <source>Rambursarea</source>
         <target>Az előtörlesztés</target>
       </trans-unit>
+      <trans-unit id="repayment.itemTitle" datatype="html">
+        <source>Rambursarea <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
+        <target><x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/>. előtörlesztés</target>
+      </trans-unit>
       <trans-unit id="repayment.lower" datatype="html">
         <source>Rata scade de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/>.</source>
         <target>A részlet <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> helyett <x id="INTERPOLATION_1" equiv-text="{{ result.paymentAfter | money: currency.selected() }}"/> lesz.</target>
+      </trans-unit>
+      <trans-unit id="repayment.lowerGradually" datatype="html">
+        <source>Rata scade treptat: de la <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> la <x id="INTERPOLATION_1" equiv-text="{{ result.after.totals.lastPayment | money: currency.selected() }}"/> la final.</source>
+        <target>A részlet fokozatosan csökken: <x id="INTERPOLATION" equiv-text="{{ result.paymentBefore | money: currency.selected() }}"/> helyett a végén <x id="INTERPOLATION_1" equiv-text="{{ result.after.totals.lastPayment | money: currency.selected() }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="repayment.monthly" datatype="html">
+        <source>Lunar</source>
+        <target>Havonta</target>
+      </trans-unit>
+      <trans-unit id="repayment.monthlyAmount" datatype="html">
+        <source>Suma în plus pe lună</source>
+        <target>Havi pluszbefizetés</target>
       </trans-unit>
       <trans-unit id="repayment.monthlyPayment" datatype="html">
         <source>Rata lunară</source>
         <target>Havi részlet</target>
       </trans-unit>
+      <trans-unit id="repayment.once" datatype="html">
+        <source>O dată</source>
+        <target>Egyszer</target>
+      </trans-unit>
       <trans-unit id="repayment.paidOff" datatype="html">
         <source>Creditul este achitat integral. Felicitări!</source>
         <target>A hitelt teljesen visszafizetted. Gratulálunk!</target>
+      </trans-unit>
+      <trans-unit id="repayment.remove" datatype="html">
+        <source>Șterge rambursarea</source>
+        <target>Előtörlesztés törlése</target>
       </trans-unit>
       <trans-unit id="repayment.saved" datatype="html">
         <source>Economisești</source>
@@ -881,6 +925,10 @@
         <source>Rambursare anticipată</source>
         <target>Előtörlesztés</target>
       </trans-unit>
+      <trans-unit id="repayment.totalExtra" datatype="html">
+        <source>Rambursat anticipat</source>
+        <target>Előtörlesztve összesen</target>
+      </trans-unit>
       <trans-unit id="repayment.totalPaid" datatype="html">
         <source>Total plătit (cu rambursarea)</source>
         <target>Összesen fizetve (előtörlesztéssel)</target>
@@ -889,9 +937,33 @@
         <source>Tipul ratelor</source>
         <target>Törlesztés típusa</target>
       </trans-unit>
+      <trans-unit id="repayment.until" datatype="html">
+        <source>Ultima dată după luna</source>
+        <target>Utoljára ennyi hónap után</target>
+      </trans-unit>
+      <trans-unit id="repayment.untilError" datatype="html">
+        <source>O lună din perioada creditului, cel puțin cât prima.</source>
+        <target>A futamidőn belüli hónap, legalább annyi, mint az első.</target>
+      </trans-unit>
+      <trans-unit id="repayment.untilHint" datatype="html">
+        <source>Gol înseamnă până la finalul creditului.</source>
+        <target>Üresen hagyva a futamidő végéig.</target>
+      </trans-unit>
+      <trans-unit id="repayment.untilPlaceholder" datatype="html">
+        <source>până la final</source>
+        <target>a végéig</target>
+      </trans-unit>
       <trans-unit id="repayment.whichSchedule" datatype="html">
         <source>Scadențar afișat</source>
         <target>Megjelenített ütemterv</target>
+      </trans-unit>
+      <trans-unit id="repayment.yearly" datatype="html">
+        <source>Anual</source>
+        <target>Évente</target>
+      </trans-unit>
+      <trans-unit id="repayment.yearlyAmount" datatype="html">
+        <source>Suma în plus pe an</source>
+        <target>Éves pluszbefizetés</target>
       </trans-unit>
       <trans-unit id="schedule.balance" datatype="html">
         <source>Sold rămas</source>

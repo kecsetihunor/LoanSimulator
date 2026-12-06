@@ -17,12 +17,58 @@ export interface LoanForm {
   startMonth: string;
 }
 
-export interface RepaymentForm {
-  type: RepaymentType;
+/** How often a repayment is made: once, every month or every 12 months. */
+export type RepaymentEvery = 0 | 1 | 12;
+
+/** One repayment as typed in; a recurring one repeats from `afterMonth` until `until` (or the end of the loan). */
+export interface RepaymentItem {
+  id: number;
   amount: number | null;
   /** 0 = before the first payment. */
   afterMonth: number | null;
+  every: RepaymentEvery;
+  /** Last month of a recurring repayment; null = until the loan ends. */
+  until: number | null;
+}
+
+export interface RepaymentForm {
+  type: RepaymentType;
   effect: RepaymentEffect;
+  items: RepaymentItem[];
+}
+
+export type RepaymentField = 'amount' | 'afterMonth' | 'until';
+
+export const MAX_REPAYMENTS = 10;
+
+let nextRepaymentId = 1;
+
+export function newRepayment(changes: Partial<Omit<RepaymentItem, 'id'>> = {}): RepaymentItem {
+  return { id: nextRepaymentId++, amount: null, afterMonth: null, every: 0, until: null, ...changes };
+}
+
+/** Fields that are filled in but wrong; empty fields are not reported. */
+export function invalidRepaymentFields(item: RepaymentItem, months: number | null): Set<RepaymentField> {
+  const bad = new Set<RepaymentField>();
+  const inLoan = (m: number) => Number.isInteger(m) && m >= 0 && (months === null || m < months);
+  if (item.amount !== null && !(item.amount > 0)) bad.add('amount');
+  if (item.afterMonth !== null && !inLoan(item.afterMonth)) bad.add('afterMonth');
+  if (item.every && item.until !== null && !(inLoan(item.until) && (item.afterMonth === null || item.until >= item.afterMonth))) {
+    bad.add('until');
+  }
+  return bad;
+}
+
+/** The engine's payments for one repayment, or an empty list while it is incomplete or wrong. */
+export function expandRepayment(item: RepaymentItem, months: number, effect: RepaymentEffect): ExtraPayment[] {
+  if (item.amount === null || item.afterMonth === null || invalidRepaymentFields(item, months).size) return [];
+  const last = item.every ? item.until ?? months - 1 : item.afterMonth;
+  const step = item.every || 1;
+  const payments: ExtraPayment[] = [];
+  for (let month = item.afterMonth; month <= last; month += step) {
+    payments.push({ afterMonth: month, amount: item.amount, effect });
+  }
+  return payments;
 }
 
 export const DEFAULT_LOAN: LoanForm = {
@@ -37,12 +83,9 @@ export const DEFAULT_LOAN: LoanForm = {
   startMonth: nextMonth()
 };
 
-export const DEFAULT_REPAYMENT: RepaymentForm = {
-  type: 'annuity',
-  amount: 20000,
-  afterMonth: 12,
-  effect: 'period'
-};
+export function defaultRepayment(): RepaymentForm {
+  return { type: 'annuity', effect: 'period', items: [newRepayment({ amount: 20000, afterMonth: 12 })] };
+}
 
 export type LoanField = 'amount' | 'months' | 'rate' | 'fixedMonths' | 'variableRate' | 'insuranceRate';
 
@@ -57,7 +100,7 @@ export class LoanStore {
   private readonly cookies = inject(CookieService);
 
   readonly loan = signal<LoanForm>(this.restore());
-  readonly repayment = signal<RepaymentForm>({ ...DEFAULT_REPAYMENT });
+  readonly repayment = signal<RepaymentForm>(defaultRepayment());
 
   /** Terms for the engine, or null while something is missing or invalid. */
   readonly terms = computed<LoanTerms | null>(() => {
@@ -92,12 +135,13 @@ export class LoanStore {
     return bad;
   });
 
+  /** Every repayment that is complete and valid, as the engine's payments; null when there is none. */
   readonly extraPayments = computed<ExtraPayment[] | null>(() => {
     const r = this.repayment();
-    const months = this.loan().months ?? 0;
-    if (r.amount === null || !(r.amount > 0) || r.afterMonth === null) return null;
-    if (!Number.isInteger(r.afterMonth) || r.afterMonth < 0 || r.afterMonth >= months) return null;
-    return [{ afterMonth: r.afterMonth, amount: r.amount, effect: r.effect }];
+    const months = this.loan().months;
+    if (!months) return null;
+    const payments = r.items.flatMap(item => expandRepayment(item, months, r.effect));
+    return payments.length ? payments : null;
   });
 
   constructor() {
@@ -113,8 +157,20 @@ export class LoanStore {
     this.loan.update(current => ({ ...current, ...changes }));
   }
 
-  updateRepayment(changes: Partial<RepaymentForm>): void {
+  updateRepayment(changes: Partial<Pick<RepaymentForm, 'type' | 'effect'>>): void {
     this.repayment.update(current => ({ ...current, ...changes }));
+  }
+
+  updateItem(id: number, changes: Partial<Omit<RepaymentItem, 'id'>>): void {
+    this.repayment.update(r => ({ ...r, items: r.items.map(item => item.id === id ? { ...item, ...changes } : item) }));
+  }
+
+  addItem(): void {
+    this.repayment.update(r => r.items.length >= MAX_REPAYMENTS ? r : { ...r, items: [...r.items, newRepayment()] });
+  }
+
+  removeItem(id: number): void {
+    this.repayment.update(r => r.items.length <= 1 ? r : { ...r, items: r.items.filter(item => item.id !== id) });
   }
 
   /** The loan (and, for the repayment page, the repayment) as query parameters for a shareable link. */
@@ -131,8 +187,11 @@ export class LoanStore {
     if (withRepayment) {
       const r = this.repayment();
       params.set('t', r.type === 'annuity' ? 'e' : 'd');
-      set('x', r.amount);
-      set('m', r.afterMonth);
+      // One "x" per repayment: amount~afterMonth~every~until, empty where not filled in.
+      const n = (v: number | null) => v === null ? '' : String(v);
+      for (const item of r.items) {
+        params.append('x', [n(item.amount), n(item.afterMonth), item.every, item.every ? n(item.until) : ''].join('~'));
+      }
       params.set('e', r.effect === 'period' ? 'p' : 'r');
     }
     return params;
@@ -153,11 +212,21 @@ export class LoanStore {
       startMonth: month(params.get('s'))
     });
     if (params.has('x')) {
+      const items = params.getAll('x').slice(0, MAX_REPAYMENTS).map(text => {
+        const [amount, afterMonth, every, until] = text.split('~').map(part => part.trim() === '' ? null : Number(part));
+        const value = (v: number | null | undefined) => v !== null && v !== undefined && Number.isFinite(v) ? v : null;
+        return newRepayment({
+          amount: value(amount),
+          // Links made before several repayments existed carry the month in "m".
+          afterMonth: text.includes('~') ? value(afterMonth) : num('m') ?? 12,
+          every: every === 1 || every === 12 ? every : 0,
+          until: value(until)
+        });
+      });
       this.repayment.set({
         type: params.get('t') === 'd' ? 'linear' : 'annuity',
-        amount: num('x'),
-        afterMonth: num('m') ?? DEFAULT_REPAYMENT.afterMonth,
-        effect: params.get('e') === 'r' ? 'payment' : 'period'
+        effect: params.get('e') === 'r' ? 'payment' : 'period',
+        items
       });
     }
     return true;
@@ -165,7 +234,7 @@ export class LoanStore {
 
   reset(): void {
     this.loan.set({ ...DEFAULT_LOAN });
-    this.repayment.set({ ...DEFAULT_REPAYMENT });
+    this.repayment.set(defaultRepayment());
   }
 
   private restore(): LoanForm {
