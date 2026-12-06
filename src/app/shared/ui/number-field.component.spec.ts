@@ -59,16 +59,16 @@ describe('NumberFieldComponent', () => {
 
   it('groups thousands at rest and drops the grouping while editing', async () => {
     const { fixture, host, input } = await setup();
-    host.value.set(141083.16);
+    host.value.set(123456.78);
     await fixture.whenStable();
-    expect(input.value).toBe('141,083.16');
+    expect(input.value).toBe('123,456.78');
     input.dispatchEvent(new Event('focus'));
     await fixture.whenStable();
-    expect(input.value).toBe('141083.16');
+    expect(input.value).toBe('123456.78');
     input.dispatchEvent(new Event('blur'));
     await fixture.whenStable();
-    expect(input.value).toBe('141,083.16');
-    expect(host.value()).toBe(141083.16);
+    expect(input.value).toBe('123,456.78');
+    expect(host.value()).toBe(123456.78);
   });
 
   it('marks a required field and says why while it is empty', async () => {

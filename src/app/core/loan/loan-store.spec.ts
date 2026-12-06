@@ -118,17 +118,17 @@ describe('LoanStore', () => {
 
   it('round-trips the loan and the repayment through a shared link', () => {
     const store = TestBed.inject(LoanStore);
-    store.update({ amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
+    store.update({ amount: 123456.78, months: 60, rate: 5.25, insurance: true, startMonth: '2025-03' });
     store.updateRepayment({ type: 'linear', effect: 'payment' });
     store.updateItem(store.repayment().items[0].id, { amount: 50000, afterMonth: 2 });
     store.addItem();
     store.updateItem(store.repayment().items[1].id, { amount: 500, afterMonth: 3, every: 1, until: 40 });
     const params = store.linkParams(true);
-    expect(decodeURIComponent(params.toString())).toBe('a=141083.16&n=68&r=4.64&i=0.03&s=2026-03&t=d&x=50000~2~0~&x=500~3~1~40&e=r');
+    expect(decodeURIComponent(params.toString())).toBe('a=123456.78&n=60&r=5.25&i=0.03&s=2025-03&t=d&x=50000~2~0~&x=500~3~1~40&e=r');
 
     store.reset();
     expect(store.applyLink(params)).toBe(true);
-    expect(store.loan()).toEqual({ ...DEFAULT_LOAN, amount: 141083.16, months: 68, rate: 4.64, insurance: true, startMonth: '2026-03' });
+    expect(store.loan()).toEqual({ ...DEFAULT_LOAN, amount: 123456.78, months: 60, rate: 5.25, insurance: true, startMonth: '2025-03' });
     expect(plain(store.repayment())).toEqual({ type: 'linear', effect: 'payment', items: [
       { amount: 50000, afterMonth: 2, every: 0, until: null },
       { amount: 500, afterMonth: 3, every: 1, until: 40 }

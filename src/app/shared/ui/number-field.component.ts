@@ -5,7 +5,7 @@ let nextId = 0;
 
 /**
  * Text box for numbers that accepts comma or dot decimals and shows an optional unit on the right.
- * Written the page's way ("141.083,16") while at rest, without thousands separators while being edited.
+ * Written the page's way ("123.456,78") while at rest, without thousands separators while being edited.
  */
 @Component({
   selector: 'app-number-field',
