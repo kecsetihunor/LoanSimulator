@@ -12,13 +12,10 @@ import {
   MyLoanData, MyLoanEvent, MyLoanLoan, followSchedule, hasScheduledPayments, loanBalance, loanPrepayments, nextScheduled,
   summarize, yearlyTotals
 } from '@core/my-loan/my-loan.model';
-import { daysBetween, localToday, nextWorkingDay } from '@core/my-loan/working-days';
+import { daysBetween, localToday } from '@core/my-loan/working-days';
 
 /** Today's date, 'YYYY-MM-DD'; replaced in tests. */
 export const MY_LOAN_TODAY = new InjectionToken<() => string>('my-loan today', { factory: () => () => localToday() });
-
-/** The owner pays on this day of the month, or on the next working day. */
-const PAYMENT_DAY = 10;
 
 /** SVG drawing area of the line charts; stretched to the box, lines keep their width. */
 const W = 1000;
@@ -89,13 +86,8 @@ function niceStep(max: number, count: number): number {
               </div>
               <div class="card-content flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div class="space-y-1">
-                  @if (n.paid) {
-                    <p class="tile-value" i18n="@@myLoan.nextPaid">Banca o încasează {{ n.when // i18n(ph="WHEN") }}</p>
-                    <p class="text-sm text-muted-foreground first-letter:uppercase">{{ n.weekday }}, {{ date(n.row.d) }}</p>
-                  } @else {
-                    <p class="tile-value" i18n="@@myLoan.nextPay">Plata {{ n.when // i18n(ph="WHEN") }}</p>
-                    <p class="text-sm text-muted-foreground first-letter:uppercase" i18n="@@myLoan.nextPayDate">{{ n.weekday // i18n(ph="WEEKDAY") }}, {{ date(n.payDay) // i18n(ph="DATE") }} · banca încasează pe {{ date(n.row.d) // i18n(ph="BANK_DATE") }}</p>
-                  }
+                  <p class="tile-value" i18n="@@myLoan.nextDebit">Banca o încasează {{ n.when // i18n(ph="WHEN") }}</p>
+                  <p class="text-sm text-muted-foreground first-letter:uppercase">{{ n.weekday }}, {{ date(n.row.d) }}</p>
                 </div>
                 <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-sm md:text-right">
                   <dt class="text-muted-foreground">{{ partLabel.principal }}</dt><dd class="num text-right">{{ lei2(n.row.principal) }}</dd>
@@ -494,26 +486,20 @@ export class MyLoanPage {
   });
 
   /**
-   * The next regular payment: the owner pays on the 10th (or the next working day), the bank collects on its own due
-   * date, usually the 11th. Between the two only the bank's date is left to wait for.
+   * The next regular payment: the bank takes it from the account on the due date of its schedule, the 11th, or the
+   * next working day when the 11th is a weekend or a public holiday.
    */
   protected readonly next = computed(() => {
     const data = this.data();
     const row = data && nextScheduled(data);
     if (!data || !row) return null;
-    const ownDay = nextWorkingDay(`${row.d.slice(0, 8)}${String(PAYMENT_DAY).padStart(2, '0')}`);
-    const payDay = ownDay < row.d ? ownDay : row.d;
-    const paid = this.today > payDay;
-    const target = paid ? row.d : payDay;
-    const days = daysBetween(this.today, target);
+    const days = daysBetween(this.today, row.d);
     return {
       row,
-      payDay,
-      paid,
       days,
       when: days === 0 ? $localize`:@@myLoan.today:azi` : days === 1 ? $localize`:@@myLoan.tomorrow:mâine`
         : $localize`:@@myLoan.inDays:peste ${days}:DAYS: zile`,
-      weekday: this.weekday.format(time(target)),
+      weekday: this.weekday.format(time(row.d)),
       total: row.principal + row.interest + row.insurance,
       scheduled: hasScheduledPayments(data)
     };

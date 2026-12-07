@@ -601,17 +601,9 @@
         <source>Conectare</source>
         <target>Bejelentkezés</target>
       </trans-unit>
-      <trans-unit id="myLoan.nextPaid" datatype="html">
+      <trans-unit id="myLoan.nextDebit" datatype="html">
         <source>Banca o încasează <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
         <target>A bank <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/> vonja le</target>
-      </trans-unit>
-      <trans-unit id="myLoan.nextPay" datatype="html">
-        <source>Plata <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></source>
-        <target>Fizetés <x id="WHEN" equiv-text="{{ n.when // i18n(ph=&quot;WHEN&quot;) }}"/></target>
-      </trans-unit>
-      <trans-unit id="myLoan.nextPayDate" datatype="html">
-        <source><x id="WEEKDAY" equiv-text="{{ n.weekday // i18n(ph=&quot;WEEKDAY&quot;) }}"/>, <x id="DATE" equiv-text="{{ date(n.payDay) // i18n(ph=&quot;DATE&quot;) }}"/> · banca încasează pe <x id="BANK_DATE" equiv-text="{{ date(n.row.d) // i18n(ph=&quot;BANK_DATE&quot;) }}"/></source>
-        <target><x id="WEEKDAY" equiv-text="{{ n.weekday // i18n(ph=&quot;WEEKDAY&quot;) }}"/>, <x id="DATE" equiv-text="{{ date(n.payDay) // i18n(ph=&quot;DATE&quot;) }}"/> · banki levonás: <x id="BANK_DATE" equiv-text="{{ date(n.row.d) // i18n(ph=&quot;BANK_DATE&quot;) }}"/></target>
       </trans-unit>
       <trans-unit id="myLoan.nextTitle" datatype="html">
         <source>Următoarea rată</source>

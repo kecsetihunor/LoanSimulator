@@ -191,26 +191,20 @@ describe('MyLoanPage', () => {
 
   const ok = (data: MyLoanData) => ({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve(data) });
 
-  it('counts down to the owner\'s payment day, the 10th or the next working day', async () => {
+  it('counts down to the bank\'s due date, the 11th or the next working day', async () => {
     const { el } = await render('/my-loan', ok(SCHEDULED));
     const page = text(el);
     expect(page).toContain('Următoarea rată');
-    expect(page).toContain('Plata peste 20 zile');
-    expect(page).toContain('10 mai 2024');
-    expect(page).toContain('banca încasează pe 13 mai 2024');
+    expect(page).toContain('Banca o încasează peste 23 zile');
+    expect(page).toContain('luni, 13 mai 2024');
     expect(page).toContain('134,90 lei');
     expect(page).toContain('Ratele de după 10 mar. 2024');
   });
 
-  it('waits for the bank once the owner has paid', async () => {
-    const { el } = await render('/my-loan', ok(SCHEDULED), '2024-05-11');
-    expect(text(el)).toContain('Banca o încasează peste 2 zile');
-  });
-
   it('says today and tomorrow in words', async () => {
-    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-10')).el)).toContain('Plata azi');
+    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-13')).el)).toContain('Banca o încasează azi');
     TestBed.resetTestingModule();
-    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-09')).el)).toContain('Plata mâine');
+    expect(text((await render('/my-loan', ok(SCHEDULED), '2024-05-12')).el)).toContain('Banca o încasează mâine');
   });
 
   it('opens the repayment page with the loan as it stands today', async () => {

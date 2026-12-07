@@ -153,14 +153,15 @@ export function isMyLoanData(value: unknown): value is MyLoanData {
 }
 
 /**
- * The history as of `today` ('YYYY-MM-DD'): schedule rows whose due date has come count as paid, the rest become the
- * outlook. Without a schedule the data is returned as it is.
+ * The history as of `today` ('YYYY-MM-DD'): schedule rows whose due date has passed count as paid, the rest become
+ * the outlook. On the due date itself the row is still ahead, since the bank takes it during that day. Without a
+ * schedule the data is returned as it is.
  */
 export function followSchedule(data: MyLoanData, today: string): MyLoanData {
   if (!data.schedule) return data;
   const { loan, rows } = data.schedule;
-  const due = rows.filter(r => r.d > data.asOf && r.d <= today);
-  const later = rows.filter(r => r.d > today);
+  const due = rows.filter(r => r.d > data.asOf && r.d < today);
+  const later = rows.filter(r => r.d >= today);
   return {
     ...data,
     asOf: due.at(-1)?.d ?? data.asOf,
