@@ -109,7 +109,7 @@ import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
           <svg lucidePiggyBank class="size-5"></svg>
           <span i18n="@@about.repaymentLawTitle">Despre rambursarea anticipată</span>
         </h2>
-        <p i18n="@@about.repaymentEffects">După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată.</p>
+        <p i18n="@@about.repaymentEffects">După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată. La ratele descrescătoare dispar lunile acoperite integral de plată, iar suma rămasă se împarte pe lunile care rămân, ca la bancă.</p>
         <p i18n="@@about.repaymentFee">Comisionul de rambursare anticipată este limitat prin lege. În general, la dobânda variabilă banca nu poate cere comision, iar la dobânda fixă comisionul este de cel mult 1% din suma rambursată, sau 0,5% dacă până la final mai rămâne cel mult un an. Condițiile exacte sunt în contractul tău.</p>
       </section>
 

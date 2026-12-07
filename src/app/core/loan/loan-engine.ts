@@ -119,9 +119,9 @@ export function rateForMonth(terms: LoanTerms, month: number): number {
  *
  * The plan is the payment (equal payments) or the principal step (decreasing payments) that clears the real
  * balance by `endMonth`. It is worked out again, on the real balance and keeping `endMonth`, at the start, when
- * the rate changes and after a 'payment' repayment. A 'period' repayment keeps the plan and moves `endMonth`
- * closer instead, the way a bank shortens the loan; a later rate change then spreads the balance over the
- * shortened term.
+ * the rate changes and after a 'payment' repayment. A 'period' repayment moves `endMonth` closer instead, the way a
+ * bank shortens the loan: equal payments keep the payment, decreasing payments drop the months the repayment covers
+ * in full and spread the balance over the rest. A later rate change then spreads the balance over the shortened term.
  */
 export function buildSchedule(terms: LoanTerms, type: RepaymentType, extras: ExtraPayment[] = []): Schedule {
   const problems = validateTerms(terms);
@@ -176,6 +176,9 @@ export function buildSchedule(terms: LoanTerms, type: RepaymentType, extras: Ext
         replan(afterMonth + 1);
       } else {
         endMonth = Math.min(endMonth, afterMonth + monthsNeeded(afterMonth));
+        // With decreasing payments the bank drops the months the repayment covers in full and spreads what is
+        // left over the months that remain, so the principal step falls a little instead of a short last month.
+        if (type === 'linear') replan(afterMonth + 1);
       }
     }
     return paid;

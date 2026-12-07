@@ -318,6 +318,24 @@ describe('loan engine', () => {
       });
     }
 
+    it('drops the months a decreasing-payment repayment covers in full and spreads the rest, like the bank', () => {
+      // 12,000 over 12 months: 1,000 a month. 4,700 covers 4 months; the 7,300 left is spread over the 8 that remain.
+      const { rows, totals } = buildSchedule(fixed(12000, 12, 5), 'linear', [{ afterMonth: 0, amount: 4700, effect: 'period' }]);
+      expect(totals.months).toBe(8);
+      rows.forEach(row => expect(row.principal).toBeCloseTo(912.5, 8));
+      expect(totals.interest).toBeCloseTo(7300 * 5 / 1200 * 4.5, 8);
+    });
+
+    it('drops only whole months during the loan and spreads the rest over the months left', () => {
+      // 120,000 over 60 months: 2,000 a month. After month 6, 108,000 is left over 54 months; 5,100 covers 2 of them,
+      // so the 102,900 left is spread over 52 months.
+      const { rows, totals } = buildSchedule(fixed(120000, 60, 5), 'linear', [{ afterMonth: 6, amount: 5100, effect: 'period' }]);
+      expect(totals.months).toBe(58);
+      expect(rows[5].principal).toBeCloseTo(2000, 8);
+      expect(rows[6].principal).toBeCloseTo(102900 / 52, 8);
+      expect(rows.at(-1)!.principal).toBeCloseTo(102900 / 52, 8);
+    });
+
     it('ignores zero repayments', () => {
       const result = compareRepayment(fixed(1200, 12, 5), 'annuity', [{ afterMonth: 0, amount: 0, effect: 'period' }]);
 

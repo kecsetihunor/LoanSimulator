@@ -1159,8 +1159,8 @@
         <target>Your data</target>
       </trans-unit>
       <trans-unit id="about.repaymentEffects" datatype="html">
-        <source>După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată.</source>
-        <target>After an early repayment you can choose a shorter term with the same payment, which usually saves more interest, or a lower payment until the same end date. If the term was shortened and the rate changes afterwards, the new payment is worked out over the shortened term.</target>
+        <source>După o rambursare anticipată poți alege între o perioadă mai scurtă cu aceeași rată, care de obicei economisește mai multă dobândă, și o rată mai mică până la aceeași dată. Dacă perioada s-a scurtat și apoi se schimbă dobânda, noua rată se calculează pe perioada scurtată. La ratele descrescătoare dispar lunile acoperite integral de plată, iar suma rămasă se împarte pe lunile care rămân, ca la bancă.</source>
+        <target>After an early repayment you can choose a shorter term with the same payment, which usually saves more interest, or a lower payment until the same end date. If the term was shortened and the rate changes afterwards, the new payment is worked out over the shortened term. With decreasing payments, the months the repayment covers in full drop off and the rest of the balance is spread over the months that remain, as the bank does.</target>
       </trans-unit>
       <trans-unit id="about.repaymentFee" datatype="html">
         <source>Comisionul de rambursare anticipată este limitat prin lege. În general, la dobânda variabilă banca nu poate cere comision, iar la dobânda fixă comisionul este de cel mult 1% din suma rambursată, sau 0,5% dacă până la final mai rămâne cel mult un an. Condițiile exacte sunt în contractul tău.</source>

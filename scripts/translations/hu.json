@@ -33,7 +33,7 @@
   "about.privacyLocal": "Minden számítás a böngésződben történik. Nincs felhasználói fiók, számítási szerver vagy látogatottsági statisztika.",
   "about.privacySaved": "Csak ha elfogadod a sütiket, akkor marad meg ebben a böngészőben az utolsó hitel és a beírt ajánlatok, hogy legközelebb is megtaláld őket. A böngésző beállításaiban törölheted őket.",
   "about.privacyTitle": "Az adataid",
-  "about.repaymentEffects": "Előtörlesztés után választhatsz: rövidebb futamidő ugyanakkora részlettel, ami általában több kamatot spórol, vagy alacsonyabb részlet változatlan lejárattal. Ha a futamidő lerövidült, és utána változik a kamat, az új részletet a lerövidített futamidőre számoljuk.",
+  "about.repaymentEffects": "Előtörlesztés után választhatsz: rövidebb futamidő ugyanakkora részlettel, ami általában több kamatot spórol, vagy alacsonyabb részlet változatlan lejárattal. Ha a futamidő lerövidült, és utána változik a kamat, az új részletet a lerövidített futamidőre számoljuk. Csökkenő részleteknél azok a hónapok esnek ki, amelyeket a befizetés teljesen fedez, a maradék tartozás pedig a megmaradt hónapokra oszlik el, ahogy a bank is számolja.",
   "about.repaymentFee": "Az előtörlesztési díjat törvény korlátozza. Általában változó kamatnál a bank nem kérhet díjat, fix kamatnál pedig legfeljebb az előtörlesztett összeg 1%-át, illetve 0,5%-át, ha a lejáratig legfeljebb egy év van hátra. A pontos feltételek a szerződésedben vannak.",
   "about.repaymentLawTitle": "Az előtörlesztésről",
   "about.repaymentText": "Fizess be pluszban bármelyik hónapban, és hasonlítsd össze: rövidebb futamidő vagy alacsonyabb részlet.",

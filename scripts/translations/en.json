@@ -29,7 +29,7 @@
   "about.privacyLocal": "All calculations run in your browser. There is no account, no calculation server and no visitor tracking.",
   "about.privacySaved": "Only if you accept cookies are the last loan and the offers you entered kept in this browser, so you find them next time. You can delete them in the browser settings.",
   "about.privacyTitle": "Your data",
-  "about.repaymentEffects": "After an early repayment you can choose a shorter term with the same payment, which usually saves more interest, or a lower payment until the same end date. If the term was shortened and the rate changes afterwards, the new payment is worked out over the shortened term.",
+  "about.repaymentEffects": "After an early repayment you can choose a shorter term with the same payment, which usually saves more interest, or a lower payment until the same end date. If the term was shortened and the rate changes afterwards, the new payment is worked out over the shortened term. With decreasing payments, the months the repayment covers in full drop off and the rest of the balance is spread over the months that remain, as the bank does.",
   "about.repaymentFee": "The early repayment fee is capped by law. Generally a bank may not charge one on a variable rate, and on a fixed rate it is at most 1% of the amount repaid, or 0.5% if at most one year is left. The exact terms are in your contract.",
   "about.repaymentLawTitle": "About early repayment",
   "about.shareText": "Copy a link with the values you entered and send it to someone: it opens exactly the same calculation.",
