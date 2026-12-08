@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CookieService } from '@core/services/cookie.service';
 import { clearCookies } from '@app/testing/clear-cookies';
-import { DEFAULT_LOAN, LoanStore, RepaymentForm, expandRepayment, newRepayment } from './loan-store';
+import { DEFAULT_LOAN, LoanStore, RepaymentForm, expandRepayment, invalidRepaymentFields, newRepayment } from './loan-store';
 
 /** The repayment form without the generated ids, for comparing. */
 const plain = (r: RepaymentForm) => ({ ...r, items: r.items.map(({ id, ...item }) => item) });
@@ -102,6 +102,19 @@ describe('LoanStore', () => {
     expect(months(newRepayment({ amount: 500, afterMonth: 10, every: 1, until: 5 }))).toEqual([]);
   });
 
+  it('repeats a repayment every few months, like every quarter', () => {
+    const months = (item: Parameters<typeof expandRepayment>[0], loan = 300) => expandRepayment(item, loan, 'period').map(p => p.afterMonth);
+    expect(months(newRepayment({ amount: 3000, afterMonth: 3, every: 3, custom: true, until: 15 }))).toEqual([3, 6, 9, 12, 15]);
+    expect(months(newRepayment({ amount: 3000, afterMonth: 6, every: 6, custom: true }), 30)).toEqual([6, 12, 18, 24]);
+    // The interval is still empty: nothing yet, and nothing reported as wrong.
+    expect(months(newRepayment({ amount: 3000, afterMonth: 3, every: null, custom: true }))).toEqual([]);
+    expect(invalidRepaymentFields(newRepayment({ every: null, custom: true }), 300).size).toBe(0);
+    // A typed-in interval is a whole number of months, at least 1 and shorter than the loan.
+    for (const every of [0, 2.5, 300]) {
+      expect(invalidRepaymentFields(newRepayment({ every, custom: true }), 300).has('every')).toBe(true);
+    }
+  });
+
   it('adds every valid repayment and skips the incomplete ones', () => {
     const store = create();
     store.addItem();
@@ -133,6 +146,23 @@ describe('LoanStore', () => {
       { amount: 50000, afterMonth: 2, every: 0, until: null },
       { amount: 500, afterMonth: 3, every: 1, until: 40 }
     ] });
+  });
+
+  it('keeps an interval of a few months in a shared link', () => {
+    const store = TestBed.inject(LoanStore);
+    store.update({ amount: 100000, months: 120, rate: 6 });
+    store.updateItem(store.repayment().items[0].id, { amount: 3000, afterMonth: 3, every: 3, custom: true });
+    store.addItem();
+    store.updateItem(store.repayment().items[1].id, { amount: 1000, afterMonth: 1, every: null, custom: true });
+    const params = store.linkParams(true);
+    expect(params.getAll('x')).toEqual(['3000~3~3~', '1000~1~~']);
+
+    store.reset();
+    store.applyLink(params);
+    expect(plain(store.repayment()).items).toEqual([
+      { amount: 3000, afterMonth: 3, every: 3, custom: true, until: null },
+      { amount: 1000, afterMonth: 1, every: null, custom: true, until: null }
+    ]);
   });
 
   it('still opens links made before several repayments existed', () => {

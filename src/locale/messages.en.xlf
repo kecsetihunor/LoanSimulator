@@ -1242,6 +1242,10 @@
         <source>Durata</source>
         <target>Term</target>
       </trans-unit>
+      <trans-unit id="repayment.eachTimeAmount" datatype="html">
+        <source>Suma în plus de fiecare dată</source>
+        <target>Extra each time</target>
+      </trans-unit>
       <trans-unit id="repayment.effect" datatype="html">
         <source>Ce vrei să reduci</source>
         <target>What to reduce</target>
@@ -1250,17 +1254,33 @@
         <source>Cât de des</source>
         <target>How often</target>
       </trans-unit>
+      <trans-unit id="repayment.everyMonths" datatype="html">
+        <source>La X luni</source>
+        <target>Every X months</target>
+      </trans-unit>
       <trans-unit id="repayment.firstMonth" datatype="html">
         <source>Prima dată după luna</source>
         <target>First after month</target>
       </trans-unit>
       <trans-unit id="repayment.formDescriptionMany" datatype="html">
-        <source>Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</source>
-        <target>What you pay on top and when: once, monthly or yearly. You can add several repayments.</target>
+        <source>Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</source>
+        <target>What you pay on top and when: once, monthly, every few months or yearly. You can add several repayments.</target>
       </trans-unit>
       <trans-unit id="repayment.formTitle" datatype="html">
         <source>Rambursarea</source>
         <target>Repayment</target>
+      </trans-unit>
+      <trans-unit id="repayment.interval" datatype="html">
+        <source>La câte luni</source>
+        <target>Every how many months</target>
+      </trans-unit>
+      <trans-unit id="repayment.intervalError" datatype="html">
+        <source>Un număr întreg de luni, mai mic decât durata creditului.</source>
+        <target>A whole number of months, shorter than the loan.</target>
+      </trans-unit>
+      <trans-unit id="repayment.intervalHint" datatype="html">
+        <source>De exemplu 3 = trimestrial, 6 = semestrial.</source>
+        <target>For example 3 = quarterly, 6 = every half year.</target>
       </trans-unit>
       <trans-unit id="repayment.itemTitle" datatype="html">
         <source>Rambursarea <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
@@ -1285,6 +1305,10 @@
       <trans-unit id="repayment.monthlyPayment" datatype="html">
         <source>Rata lunară</source>
         <target>Monthly payment</target>
+      </trans-unit>
+      <trans-unit id="repayment.monthsSuffix" datatype="html">
+        <source>luni</source>
+        <target>months</target>
       </trans-unit>
       <trans-unit id="repayment.once" datatype="html">
         <source>O dată</source>

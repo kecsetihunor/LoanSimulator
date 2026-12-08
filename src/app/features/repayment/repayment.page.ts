@@ -15,6 +15,8 @@ import { LoanFormComponent } from '../calculator/loan-form.component';
 import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
 
 type Which = 'before' | 'after';
+/** How often a repayment repeats, as picked in the form; 'custom' shows a field for the number of months. */
+type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
 
 /** How much an early repayment saves, compared with keeping the original schedule. */
 @Component({
@@ -39,7 +41,7 @@ type Which = 'before' | 'after';
           <div class="card-header">
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
             <p class="card-description">
-              <ng-container i18n="@@repayment.formDescriptionMany">Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</ng-container>
+              <ng-container i18n="@@repayment.formDescriptionMany">Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</ng-container>
               <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
             </p>
           </div>
@@ -60,24 +62,34 @@ type Which = 'before' | 'after';
                     </button>
                   }
                 </div>
-                <app-segmented [options]="everyOptions" [value]="item.every" (valueChange)="setEvery(item, $event)"
+                <app-segmented [options]="repeatOptions" [value]="repeat(item)" (valueChange)="setRepeat(item, $event)"
                                [stretch]="true" i18n-label="@@repayment.every" label="Cât de des" />
+                @if (item.custom) {
+                  <app-number-field
+                    i18n-label="@@repayment.interval" label="La câte luni"
+                    [value]="item.every" (valueChange)="store.updateItem(item.id, { every: $event })"
+                    [integer]="true" [suffix]="monthsSuffix"
+                    [invalid]="invalid(item).has('every')" [required]="true" [missing]="missingText"
+                    i18n-error="@@repayment.intervalError" error="Un număr întreg de luni, mai mic decât durata creditului."
+                    i18n-hint="@@repayment.intervalHint" hint="De exemplu 3 = trimestrial, 6 = semestrial."
+                    placeholder="3" />
+                }
                 <app-number-field
-                  [label]="item.every === 1 ? monthlyAmountLabel : item.every === 12 ? yearlyAmountLabel : amountLabel"
+                  [label]="item.custom ? eachTimeAmountLabel : item.every === 1 ? monthlyAmountLabel : item.every === 12 ? yearlyAmountLabel : amountLabel"
                   [value]="item.amount" (valueChange)="store.updateItem(item.id, { amount: $event })"
                   [suffix]="currency.selected().symbol"
                   [invalid]="invalid(item).has('amount')" [required]="true" [missing]="missingText"
                   i18n-error="@@form.amountError" error="Introdu o sumă mai mare decât 0."
-                  [placeholder]="item.every ? '500' : '20000'" />
+                  [placeholder]="item.every !== 0 ? '500' : '20000'" />
                 <app-number-field
-                  [label]="item.every ? firstMonthLabel : afterMonthLabel"
+                  [label]="item.every !== 0 ? firstMonthLabel : afterMonthLabel"
                   [value]="item.afterMonth" (valueChange)="store.updateItem(item.id, { afterMonth: $event })"
                   [integer]="true"
                   [invalid]="invalid(item).has('afterMonth')" [required]="true" [missing]="missingText"
                   i18n-error="@@repayment.afterMonthError" error="Alege o lună din perioada creditului."
                   [hint]="monthHint(item.afterMonth, invalid(item).has('afterMonth'), true)"
                   placeholder="12" />
-                @if (item.every) {
+                @if (item.every !== 0) {
                   <app-number-field
                     i18n-label="@@repayment.until" label="Ultima dată după luna"
                     [value]="item.until" (valueChange)="store.updateItem(item.id, { until: $event })"
@@ -254,11 +266,14 @@ export class RepaymentPage {
   protected readonly insurance = computed(() => this.store.terms()?.insuranceRate != null);
 
   protected readonly maxRepayments = MAX_REPAYMENTS;
-  protected readonly everyOptions: SegmentOption<RepaymentEvery>[] = [
-    { value: 0, label: $localize`:@@repayment.once:O dată` },
-    { value: 1, label: $localize`:@@repayment.monthly:Lunar` },
-    { value: 12, label: $localize`:@@repayment.yearly:Anual` }
+  protected readonly repeatOptions: SegmentOption<Repeat>[] = [
+    { value: 'once', label: $localize`:@@repayment.once:O dată` },
+    { value: 'monthly', label: $localize`:@@repayment.monthly:Lunar` },
+    { value: 'custom', label: $localize`:@@repayment.everyMonths:La X luni` },
+    { value: 'yearly', label: $localize`:@@repayment.yearly:Anual` }
   ];
+  protected readonly monthsSuffix = $localize`:@@repayment.monthsSuffix:luni`;
+  protected readonly eachTimeAmountLabel = $localize`:@@repayment.eachTimeAmount:Suma în plus de fiecare dată`;
   protected readonly amountLabel = $localize`:@@repayment.amount:Suma rambursată`;
   protected readonly monthlyAmountLabel = $localize`:@@repayment.monthlyAmount:Suma în plus pe lună`;
   protected readonly yearlyAmountLabel = $localize`:@@repayment.yearlyAmount:Suma în plus pe an`;
@@ -282,9 +297,14 @@ export class RepaymentPage {
       : $localize`:@@repayment.afterDateShort:După rata din ${date}:DATE:.`;
   }
 
-  /** A one-off repayment has no last month. */
-  protected setEvery(item: RepaymentItem, every: RepaymentEvery): void {
-    this.store.updateItem(item.id, { every, until: every ? item.until : null });
+  protected repeat(item: RepaymentItem): Repeat {
+    return item.custom ? 'custom' : item.every === 1 ? 'monthly' : item.every === 12 ? 'yearly' : 'once';
+  }
+
+  /** A one-off repayment has no last month; a typed-in interval starts at every 3 months. */
+  protected setRepeat(item: RepaymentItem, repeat: Repeat): void {
+    const every: RepaymentEvery = { once: 0, monthly: 1, yearly: 12, custom: item.custom ? item.every : 3 }[repeat];
+    this.store.updateItem(item.id, { every, custom: repeat === 'custom', until: every !== 0 ? item.until : null });
   }
 
   /** More than one payment in total, so a lower payment comes down step by step. */

@@ -17,8 +17,11 @@ export interface LoanForm {
   startMonth: string;
 }
 
-/** How often a repayment is made: once, every month or every 12 months. */
-export type RepaymentEvery = 0 | 1 | 12;
+/**
+ * How often a repayment is made, in months: 0 = once, 1 = every month, 12 = every year, or any other number of
+ * months (3 = every quarter). null while a typed-in interval is still empty.
+ */
+export type RepaymentEvery = number | null;
 
 /** One repayment as typed in; a recurring one repeats from `afterMonth` until `until` (or the end of the loan). */
 export interface RepaymentItem {
@@ -27,6 +30,8 @@ export interface RepaymentItem {
   /** 0 = before the first payment. */
   afterMonth: number | null;
   every: RepaymentEvery;
+  /** The interval is typed in ("every 3 months") rather than picked as monthly or yearly. */
+  custom?: boolean;
   /** Last month of a recurring repayment; null = until the loan ends. */
   until: number | null;
 }
@@ -37,7 +42,7 @@ export interface RepaymentForm {
   items: RepaymentItem[];
 }
 
-export type RepaymentField = 'amount' | 'afterMonth' | 'until';
+export type RepaymentField = 'amount' | 'afterMonth' | 'every' | 'until';
 
 export const MAX_REPAYMENTS = 10;
 
@@ -53,7 +58,11 @@ export function invalidRepaymentFields(item: RepaymentItem, months: number | nul
   const inLoan = (m: number) => Number.isInteger(m) && m >= 0 && (months === null || m < months);
   if (item.amount !== null && !(item.amount > 0)) bad.add('amount');
   if (item.afterMonth !== null && !inLoan(item.afterMonth)) bad.add('afterMonth');
-  if (item.every && item.until !== null && !(inLoan(item.until) && (item.afterMonth === null || item.until >= item.afterMonth))) {
+  // A typed-in interval is a whole number of months shorter than the loan.
+  if (item.custom && item.every !== null && !(Number.isInteger(item.every) && item.every >= 1 && (months === null || item.every < months))) {
+    bad.add('every');
+  }
+  if (item.every !== 0 && item.until !== null && !(inLoan(item.until) && (item.afterMonth === null || item.until >= item.afterMonth))) {
     bad.add('until');
   }
   return bad;
@@ -61,7 +70,7 @@ export function invalidRepaymentFields(item: RepaymentItem, months: number | nul
 
 /** The engine's payments for one repayment, or an empty list while it is incomplete or wrong. */
 export function expandRepayment(item: RepaymentItem, months: number, effect: RepaymentEffect): ExtraPayment[] {
-  if (item.amount === null || item.afterMonth === null || invalidRepaymentFields(item, months).size) return [];
+  if (item.amount === null || item.afterMonth === null || item.every === null || invalidRepaymentFields(item, months).size) return [];
   const last = item.every ? item.until ?? months - 1 : item.afterMonth;
   const step = item.every || 1;
   const payments: ExtraPayment[] = [];
@@ -190,7 +199,7 @@ export class LoanStore {
       // One "x" per repayment: amount~afterMonth~every~until, empty where not filled in.
       const n = (v: number | null) => v === null ? '' : String(v);
       for (const item of r.items) {
-        params.append('x', [n(item.amount), n(item.afterMonth), item.every, item.every ? n(item.until) : ''].join('~'));
+        params.append('x', [n(item.amount), n(item.afterMonth), n(item.every), item.every !== 0 ? n(item.until) : ''].join('~'));
       }
       params.set('e', r.effect === 'period' ? 'p' : 'r');
     }
@@ -213,13 +222,17 @@ export class LoanStore {
     });
     if (params.has('x')) {
       const items = params.getAll('x').slice(0, MAX_REPAYMENTS).map(text => {
-        const [amount, afterMonth, every, until] = text.split('~').map(part => part.trim() === '' ? null : Number(part));
+        const parts = text.split('~');
+        const [amount, afterMonth, every, until] = parts.map(part => part.trim() === '' ? null : Number(part));
         const value = (v: number | null | undefined) => v !== null && v !== undefined && Number.isFinite(v) ? v : null;
+        const custom = (every === null && parts.length > 2) || (Number.isInteger(every) && every! > 1 && every !== 12);
         return newRepayment({
+          ...(custom ? { custom } : {}),
           amount: value(amount),
           // Links made before several repayments existed carry the month in "m".
           afterMonth: text.includes('~') ? value(afterMonth) : num('m') ?? 12,
-          every: every === 1 || every === 12 ? every : 0,
+          // Any whole number of months repeats; an empty interval is a typed-in one not filled in yet.
+          every: every === null && parts.length > 2 ? null : Number.isInteger(every) && every! > 0 ? every! : 0,
           until: value(until)
         });
       });

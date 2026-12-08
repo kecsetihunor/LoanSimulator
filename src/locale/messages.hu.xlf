@@ -1057,6 +1057,10 @@
         <source>Durata</source>
         <target>Futamidő</target>
       </trans-unit>
+      <trans-unit id="repayment.eachTimeAmount" datatype="html">
+        <source>Suma în plus de fiecare dată</source>
+        <target>Pluszbefizetés alkalmanként</target>
+      </trans-unit>
       <trans-unit id="repayment.effect" datatype="html">
         <source>Ce vrei să reduci</source>
         <target>Mit szeretnél csökkenteni</target>
@@ -1065,17 +1069,33 @@
         <source>Cât de des</source>
         <target>Milyen gyakran</target>
       </trans-unit>
+      <trans-unit id="repayment.everyMonths" datatype="html">
+        <source>La X luni</source>
+        <target>X havonta</target>
+      </trans-unit>
       <trans-unit id="repayment.firstMonth" datatype="html">
         <source>Prima dată după luna</source>
         <target>Először ennyi hónap után</target>
       </trans-unit>
       <trans-unit id="repayment.formDescriptionMany" datatype="html">
-        <source>Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</source>
-        <target>Mit fizetsz be pluszban és mikor: egyszer, havonta vagy évente. Több előtörlesztést is megadhatsz.</target>
+        <source>Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</source>
+        <target>Mit fizetsz be pluszban és mikor: egyszer, havonta, néhány havonta vagy évente. Több előtörlesztést is megadhatsz.</target>
       </trans-unit>
       <trans-unit id="repayment.formTitle" datatype="html">
         <source>Rambursarea</source>
         <target>Az előtörlesztés</target>
+      </trans-unit>
+      <trans-unit id="repayment.interval" datatype="html">
+        <source>La câte luni</source>
+        <target>Hány havonta</target>
+      </trans-unit>
+      <trans-unit id="repayment.intervalError" datatype="html">
+        <source>Un număr întreg de luni, mai mic decât durata creditului.</source>
+        <target>Egész számú hónap, kevesebb, mint a futamidő.</target>
+      </trans-unit>
+      <trans-unit id="repayment.intervalHint" datatype="html">
+        <source>De exemplu 3 = trimestrial, 6 = semestrial.</source>
+        <target>Például 3 = negyedévente, 6 = félévente.</target>
       </trans-unit>
       <trans-unit id="repayment.itemTitle" datatype="html">
         <source>Rambursarea <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
@@ -1100,6 +1120,10 @@
       <trans-unit id="repayment.monthlyPayment" datatype="html">
         <source>Rata lunară</source>
         <target>Havi részlet</target>
+      </trans-unit>
+      <trans-unit id="repayment.monthsSuffix" datatype="html">
+        <source>luni</source>
+        <target>hónap</target>
       </trans-unit>
       <trans-unit id="repayment.once" datatype="html">
         <source>O dată</source>

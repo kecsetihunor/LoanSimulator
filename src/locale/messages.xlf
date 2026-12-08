@@ -932,20 +932,35 @@
       <trans-unit id="repayment.duration" datatype="html">
         <source>Durata</source>
       </trans-unit>
+      <trans-unit id="repayment.eachTimeAmount" datatype="html">
+        <source>Suma în plus de fiecare dată</source>
+      </trans-unit>
       <trans-unit id="repayment.effect" datatype="html">
         <source>Ce vrei să reduci</source>
       </trans-unit>
       <trans-unit id="repayment.every" datatype="html">
         <source>Cât de des</source>
       </trans-unit>
+      <trans-unit id="repayment.everyMonths" datatype="html">
+        <source>La X luni</source>
+      </trans-unit>
       <trans-unit id="repayment.firstMonth" datatype="html">
         <source>Prima dată după luna</source>
       </trans-unit>
       <trans-unit id="repayment.formDescriptionMany" datatype="html">
-        <source>Ce plătești în plus și când: o dată, lunar sau anual. Poți adăuga mai multe rambursări.</source>
+        <source>Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</source>
       </trans-unit>
       <trans-unit id="repayment.formTitle" datatype="html">
         <source>Rambursarea</source>
+      </trans-unit>
+      <trans-unit id="repayment.interval" datatype="html">
+        <source>La câte luni</source>
+      </trans-unit>
+      <trans-unit id="repayment.intervalError" datatype="html">
+        <source>Un număr întreg de luni, mai mic decât durata creditului.</source>
+      </trans-unit>
+      <trans-unit id="repayment.intervalHint" datatype="html">
+        <source>De exemplu 3 = trimestrial, 6 = semestrial.</source>
       </trans-unit>
       <trans-unit id="repayment.itemTitle" datatype="html">
         <source>Rambursarea <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
@@ -964,6 +979,9 @@
       </trans-unit>
       <trans-unit id="repayment.monthlyPayment" datatype="html">
         <source>Rata lunară</source>
+      </trans-unit>
+      <trans-unit id="repayment.monthsSuffix" datatype="html">
+        <source>luni</source>
       </trans-unit>
       <trans-unit id="repayment.once" datatype="html">
         <source>O dată</source>
