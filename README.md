@@ -2,8 +2,6 @@
 
 A fast, clean loan calculator built with Angular and styled in the [shadcn/ui](https://ui.shadcn.com/) design language. Calculate payments, plan early repayments and compare bank offers, in Romanian, Hungarian and English.
 
-Live: [loan.hunorlab.com](https://loan.hunorlab.com)
-
 ## Features
 
 **Calculator**
