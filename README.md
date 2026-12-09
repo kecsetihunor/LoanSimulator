@@ -1,207 +1,92 @@
-# 💰 Loan Simulator
+# Loan Simulator
 
-**A modern Angular application for calculating and comparing loan payments with beautiful dark theme UI.**
+A fast, clean loan calculator built with Angular and styled in the [shadcn/ui](https://ui.shadcn.com/) design language. Calculate payments, plan early repayments and compare bank offers, in Romanian, Hungarian and English.
 
-> Built for learning Angular development, internationalization, and professional UI/UX design.
+Live: [loan.hunorlab.com](https://loan.hunorlab.com)
 
----
+## Features
 
-## 📋 Table of Contents
+**Calculator**
+- Fixed rate, or fixed then variable (typical for Romanian mortgages)
+- Equal (annuity) and decreasing payments side by side, with the savings shown
+- Total interest, total cost and estimated APR (DAE)
+- Optional life insurance, calculated on the remaining balance
+- Dated schedules (monthly or yearly), PDF export and shareable links
 
-- [Purpose](#-purpose)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-- [Project Structure](#-project-structure)
-- [Learning Outcomes](#-learning-outcomes)
-- [Roadmap](#-roadmap)
-- [License](#-license)
+**Early repayment**
+- One-off, monthly or yearly extra payments, or a repeat every few months
+- Choose a **shorter term** or a **lower payment**, and see both schedules with a balance chart
 
----
+**Compare offers**
+- Enter several bank offers (fees, insurance, early repayment fee, variable rate) and rank them
+- Save, share, export to PDF or open any offer in the calculator
 
-## 🎯 Purpose
+**My loan**
+- A personal page that follows a real bank schedule: countdown to the next debit and prepayment simulation
+- Data is loaded at runtime from a private, authenticated location and is **not part of this repository or the public build**
 
-This project was created to learn and demonstrate:
+**Design**
+- shadcn/ui-style components, Geist fonts, emerald accent
+- Light, dark and system themes
+- Responsive, with a slide-in menu on phones
 
-- **Angular 22** standalone components, signals and zoneless change detection
-- **Clean, accessible UI** following the [shadcn/ui](https://ui.shadcn.com/) design language, in light and dark mode
-- **Internationalization (i18n)** with multiple languages
-- **Component architecture** and separation of concerns
-- **Real-time calculations** backed by a single, well-tested loan engine
+## Tech stack
 
----
+| | |
+|:--|:--|
+| Angular 22 | Standalone components, signals, zoneless, built-in control flow |
+| Tailwind CSS 4 | Styling with shadcn/ui design tokens |
+| Angular CDK, Lucide | Accessible menus, icons |
+| pdfmake | PDF export, loaded on demand |
+| `@angular/localize` | i18n: Romanian (source), Hungarian, English |
+| Vitest | Unit tests |
 
-## ✨ Features
+## Getting started
 
-### 💳 Loan Calculator
-- Monthly payment with a **fixed rate**, or **fixed then variable** (like most Romanian mortgages)
-- **Equal** (annuity) and **decreasing** (linear) payments side by side, with the cheaper one highlighted
-- Total interest, total to pay and **estimated APR (DAE)**
-- Optional **life insurance** as a monthly percentage of the remaining balance
+Requires Node `^22.22.3` or `^24.15` and npm 10+.
 
-### 💸 Early Repayment
-- Pay extra after any month and compare: **shorter term** or **lower monthly payment**
-- Savings, before/after comparison and both schedules
-
-### 📊 Repayment Schedules
-- Monthly or yearly view, with rate changes and extra payments marked
-- **PDF export**
-
-### 🎨 UI
-- shadcn/ui-style components, Geist fonts, **light / dark / system** theme
-- Responsive layout with a slide-in menu on phones
-- Language, currency and theme menus in the header
-
-### 🌐 Multi-language Support
-- Romanian (default) and English, each as its own build
-- The language menu keeps you on the same page
-
----
-
-## 📸 Screenshots
-
-*Add screenshots of your app here*
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|:-----------|:--------|
-| **Angular 22** | Frontend framework (standalone, signals, zoneless) |
-| **TypeScript** | Programming language |
-| **Tailwind CSS 4** | Styling, with shadcn/ui design tokens |
-| **Angular CDK** | Accessible menus and focus trapping |
-| **Lucide** | Icons |
-| **Geist / Geist Mono** | Fonts |
-| **pdfmake** | PDF export (loaded on demand) |
-| **@angular/localize** | Internationalization |
-| **Vitest** | Unit tests |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-node ^22.22.3 or ^24.15
-npm >= 10.x
-
-### Installation
-
-1. **Clone the repository**
-
+```bash
 git clone https://github.com/kecsetihunor/LoanSimulator.git
 cd LoanSimulator
-
-
-2. **Install dependencies**
-
 npm install
+npm start          # http://localhost:4200 (Romanian)
+npm test           # unit tests
+npm run build      # production build, all locales
+```
 
+To serve another language during development, add `--configuration=en` or `--configuration=hu`.
 
-3. **Run development server** (Romanian; add `--configuration=en` for English)
+The build writes one folder per language to `dist/frontend/browser`. Serve `ro` at the site root, `en` under `/en/` and `hu` under `/hu/`, with unknown paths falling back to each folder's `index.html`.
 
-npm start
+## Translations
 
+Romanian is the source language. After changing any text:
 
-4. **Open in browser**
+```bash
+npx ng extract-i18n
+node scripts/apply-translations.js hu en
+```
 
-http://localhost:4200
+Translations live in `scripts/translations/{hu,en}.json`.
 
+## Project structure
 
-### Tests
+```
+src/app/
+├── core/       Loan engine (all calculations), shared state, services, settings
+├── features/   calculator, repayment, offers, my-loan, about
+├── layout/     Header, cookie consent
+└── shared/     Formatting pipes, UI building blocks
+src/locale/     Translation files (.xlf)
+scripts/        Translation tooling
+```
 
-npm test
+All calculations go through a single, well-tested loan engine, so every page agrees on the numbers.
 
+## Contributing
 
-### Build for Production
+Suggestions and issues are welcome.
 
-Build with all locales
-npm run build
+## Author
 
-The output is in `dist/frontend/browser`: deploy the `ro` folder at the site root and the `en` folder under `/en/`, with unknown paths falling back to each folder's `index.html`.
-
-**Romanian:** `https://your-site/`  
-**English:** `https://your-site/en/`
-
----
-
-## 📁 Project Structure
-
-src/
-├── app/
-│ ├── core/
-│ │ ├── loan/ # Loan engine (all calculations) and shared loan state
-│ │ ├── services/ # Cookies, currency, PDF export
-│ │ └── settings/ # Theme and language
-│ ├── features/
-│ │ ├── calculator/ # Calculator page and the shared loan form
-│ │ ├── repayment/ # Early repayment page
-│ │ └── about/ # About page
-│ ├── layout/ # Header and cookie consent
-│ ├── shared/ # Formatting pipes and UI building blocks
-│ ├── app.component.ts # Root component
-│ ├── app.config.ts # App configuration
-│ └── app.routes.ts # Routing configuration
-├── locale/
-│ └── messages.en.xlf # English translations
-├── styles.css # Tailwind setup and theme tokens
-└── index.html
-
-
----
-
-## 📚 Learning Outcomes
-
-This project demonstrates:
-
-- ✅ **Standalone components** (no NgModule)
-- ✅ **Signals** for state and two-way binding
-- ✅ **Service-based architecture** for business logic
-- ✅ **Angular routing** and lazy loading
-- ✅ **i18n workflow** with extraction and compilation
-- ✅ **Custom theming** with CSS variables
-- ✅ **Responsive design** principles
-
----
-
-## 🗺️ Roadmap
-
-Future features planned:
-
-- [x] **Advanced Calculator** - Fixed + variable interest rates
-- [ ] **Loan Comparison** - Compare multiple loan scenarios
-- [ ] **Charts & Graphs** - Visual payment breakdowns
-- [x] **PDF Export** - Download amortization schedules
-- [x] **Currency Support** - Multiple currencies (EUR, RON, USD)
-- [x] **Save Calculations** - Cookie persistence, with consent
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🤝 Contributing
-
-This is a learning project, but suggestions are welcome! Feel free to:
-
-- Open an issue for bugs or feature requests
-- Submit a pull request with improvements
-- Share feedback on code structure
-
----
-
-## 👨‍💻 Author
-
-**Hunor Kecseti**
-
-- GitHub: [@kecsetihunor](https://github.com/kecsetihunor)
-
----
-
-**⭐ If you found this helpful, please give it a star!**
+[Hunor Kecseti](https://github.com/kecsetihunor)
