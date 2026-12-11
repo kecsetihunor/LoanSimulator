@@ -52,6 +52,8 @@ function niceStep(max: number, count: number): number {
   styles: `
     :host {
       --loan-1: #257de0; --loan-2: #f47230; --loan-3: #00b894;
+      /* The paid-back bar shares the open loan's green, so the page keeps one green. */
+      --progress: var(--loan-3);
       --part-principal: #008a17; --part-prepayment: #6a4ce2; --part-interest: #ec4647; --part-insurance: #ee7fac;
     }
     :host-context(.dark) {
@@ -156,7 +158,7 @@ function niceStep(max: number, count: number): number {
                 <div class="relative pt-1 pb-8">
                   <div class="h-4 overflow-hidden rounded-[4px] bg-muted" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                        [attr.aria-valuenow]="pr.round" [attr.aria-valuetext]="pr.label" [attr.aria-label]="progressAria">
-                    <div class="h-full rounded-[4px] bg-[var(--part-principal)]" [style.width.%]="pr.share"></div>
+                    <div class="h-full rounded-[4px] bg-[var(--progress)]" [style.width.%]="pr.share"></div>
                   </div>
                   <span class="absolute top-0 h-6 w-0.5 -translate-x-1/2 rounded-full bg-foreground" [style.left.%]="pr.share" aria-hidden="true"></span>
                   <span class="num absolute top-7 text-sm font-semibold" [style.left.%]="pr.share" [style.transform]="pr.labelShift"
@@ -164,7 +166,7 @@ function niceStep(max: number, count: number): number {
                 </div>
                 <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
                   <span class="flex items-center gap-2">
-                    <span class="swatch bg-[var(--part-principal)]"></span>
+                    <span class="swatch bg-[var(--progress)]"></span>
                     <span class="text-muted-foreground" i18n="@@myLoan.progressPaid">Rambursat</span>
                     <span class="num font-medium">{{ lei(pr.paid) }}</span>
                   </span>
