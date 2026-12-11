@@ -145,6 +145,39 @@ function niceStep(max: number, count: number): number {
             </div>
           </div>
 
+          <!-- How much of the first loan has been paid back -->
+          @if (progress(); as pr) {
+            <section class="card mt-6 gap-4" aria-labelledby="progress-title">
+              <div class="card-header">
+                <h2 id="progress-title" class="card-title" i18n="@@myLoan.progressTitle">Cât am rambursat</h2>
+                <p class="card-description" i18n="@@myLoan.progressDescription">Din {{ lei(v.summary.firstAmount) // i18n(ph="AMOUNT") }} împrumutați în {{ v.firstYear // i18n(ph="YEAR") }}, prin rate, rambursări anticipate și refinanțări.</p>
+              </div>
+              <div class="card-content">
+                <div class="relative pt-1 pb-8">
+                  <div class="h-4 overflow-hidden rounded-[4px] bg-muted" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                       [attr.aria-valuenow]="pr.round" [attr.aria-valuetext]="pr.label" [attr.aria-label]="progressAria">
+                    <div class="h-full rounded-[4px] bg-[var(--part-principal)]" [style.width.%]="pr.share"></div>
+                  </div>
+                  <span class="absolute top-0 h-6 w-0.5 -translate-x-1/2 rounded-full bg-foreground" [style.left.%]="pr.share" aria-hidden="true"></span>
+                  <span class="num absolute top-7 text-sm font-semibold" [style.left.%]="pr.share" [style.transform]="pr.labelShift"
+                        aria-hidden="true">{{ pr.label }}</span>
+                </div>
+                <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
+                  <span class="flex items-center gap-2">
+                    <span class="swatch bg-[var(--part-principal)]"></span>
+                    <span class="text-muted-foreground" i18n="@@myLoan.progressPaid">Rambursat</span>
+                    <span class="num font-medium">{{ lei(pr.paid) }}</span>
+                  </span>
+                  <span class="flex items-center gap-2">
+                    <span class="swatch bg-muted ring-1 ring-border"></span>
+                    <span class="text-muted-foreground" i18n="@@myLoan.progressLeft">Mai am de plătit</span>
+                    <span class="num font-medium">{{ lei(pr.left) }}</span>
+                  </span>
+                </div>
+              </div>
+            </section>
+          }
+
           <!-- The loans one after the other -->
           <h2 class="mt-10 mb-4 text-lg font-semibold" i18n="@@myLoan.loans">Creditele</h2>
           <div class="grid gap-4 md:grid-cols-3">
@@ -461,6 +494,8 @@ export class MyLoanPage {
   private readonly money = new Intl.NumberFormat(this.locale, { maximumFractionDigits: 0 });
   private readonly money2 = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   private readonly compact =new Intl.NumberFormat(this.locale, { notation: 'compact', maximumFractionDigits: 1 });
+  private readonly share = new Intl.NumberFormat(this.locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  protected readonly progressAria = $localize`:@@myLoan.progressAria:Cât din credit am rambursat`;
   private readonly percent = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   private readonly dateFormat = new Intl.DateTimeFormat(this.locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   private readonly monthFormat = new Intl.DateTimeFormat(this.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -552,6 +587,21 @@ export class MyLoanPage {
         balance: loanBalance(data, loan.id)
       }))
     };
+  });
+
+  /**
+   * Share of the first loan paid back so far: the balance left against the amount first borrowed. Refinancing moved
+   * the debt without paying it, so the first amount is the right base for the whole journey.
+   */
+  protected readonly progress = computed(() => {
+    const s = this.view()?.summary;
+    if (!s || !(s.firstAmount > 0)) return null;
+    const left = Math.max(0, s.balance);
+    const paid = Math.max(0, s.firstAmount - left);
+    const share = Math.min(100, paid / s.firstAmount * 100);
+    // The value sits under the marker, kept inside the bar near either end.
+    const labelShift = share < 8 ? 'translateX(0)' : share > 92 ? 'translateX(-100%)' : 'translateX(-50%)';
+    return { paid, left, share, round: Math.round(share), label: this.share.format(share / 100), labelShift };
   });
 
   /** Time span of the line charts: the first loan to the end of the projection or the goal, whichever is later. */

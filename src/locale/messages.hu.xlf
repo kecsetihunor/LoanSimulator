@@ -641,6 +641,26 @@
         <source>Rate (principal)</source>
         <target>Részletek (tőke)</target>
       </trans-unit>
+      <trans-unit id="myLoan.progressAria" datatype="html">
+        <source>Cât din credit am rambursat</source>
+        <target>A hitel visszafizetett része</target>
+      </trans-unit>
+      <trans-unit id="myLoan.progressDescription" datatype="html">
+        <source>Din <x id="AMOUNT" equiv-text="{{ lei(v.summary.firstAmount) // i18n(ph=&quot;AMOUNT&quot;) }}"/> împrumutați în <x id="YEAR" equiv-text="{{ v.firstYear // i18n(ph=&quot;YEAR&quot;) }}"/>, prin rate, rambursări anticipate și refinanțări.</source>
+        <target>A <x id="YEAR" equiv-text="{{ v.firstYear // i18n(ph=&quot;YEAR&quot;) }}"/>-ban felvett <x id="AMOUNT" equiv-text="{{ lei(v.summary.firstAmount) // i18n(ph=&quot;AMOUNT&quot;) }}"/> hitelből, részletekkel, előtörlesztésekkel és kiváltásokkal együtt.</target>
+      </trans-unit>
+      <trans-unit id="myLoan.progressLeft" datatype="html">
+        <source>Mai am de plătit</source>
+        <target>Még hátravan</target>
+      </trans-unit>
+      <trans-unit id="myLoan.progressPaid" datatype="html">
+        <source>Rambursat</source>
+        <target>Visszafizetve</target>
+      </trans-unit>
+      <trans-unit id="myLoan.progressTitle" datatype="html">
+        <source>Cât am rambursat</source>
+        <target>Mennyit fizettem már vissza</target>
+      </trans-unit>
       <trans-unit id="myLoan.projection" datatype="html">
         <source>Doar cu ratele lunare</source>
         <target>Csak havi részletekkel</target>

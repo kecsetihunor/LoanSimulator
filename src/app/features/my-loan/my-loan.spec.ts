@@ -189,6 +189,18 @@ describe('MyLoanPage', () => {
     expect(page).not.toContain('Următoarea rată');
   });
 
+  it('shows how much of the first loan has been paid back', async () => {
+    const { el } = await render('/my-loan', { type: 'basic', status: 200, ok: true, json: () => Promise.resolve(DATA) });
+    // 10,000 borrowed, 6,400 left: 3,600 paid back, 36%.
+    const bar = el.querySelector('[role="progressbar"]')!;
+    expect(bar.getAttribute('aria-valuenow')).toBe('36');
+    expect(bar.getAttribute('aria-valuetext')!.replace(/\s/g, ' ')).toBe('36,0 %');
+    const page = text(el);
+    // The label and the amount are separate spans with a gap between them, not a space.
+    expect(page).toContain('Rambursat3.600 lei');
+    expect(page).toContain('Mai am de plătit6.400 lei');
+  });
+
   const ok = (data: MyLoanData) => ({ type: 'basic', status: 200, ok: true, json: () => Promise.resolve(data) });
 
   it('counts down to the bank\'s due date, the 11th or the next working day', async () => {

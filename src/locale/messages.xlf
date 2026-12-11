@@ -125,6 +125,21 @@
       <trans-unit id="myLoan.principal" datatype="html">
         <source>Rate (principal)</source>
       </trans-unit>
+      <trans-unit id="myLoan.progressAria" datatype="html">
+        <source>Cât din credit am rambursat</source>
+      </trans-unit>
+      <trans-unit id="myLoan.progressDescription" datatype="html">
+        <source>Din <x id="AMOUNT" equiv-text="{{ lei(v.summary.firstAmount) // i18n(ph=&quot;AMOUNT&quot;) }}"/> împrumutați în <x id="YEAR" equiv-text="{{ v.firstYear // i18n(ph=&quot;YEAR&quot;) }}"/>, prin rate, rambursări anticipate și refinanțări.</source>
+      </trans-unit>
+      <trans-unit id="myLoan.progressLeft" datatype="html">
+        <source>Mai am de plătit</source>
+      </trans-unit>
+      <trans-unit id="myLoan.progressPaid" datatype="html">
+        <source>Rambursat</source>
+      </trans-unit>
+      <trans-unit id="myLoan.progressTitle" datatype="html">
+        <source>Cât am rambursat</source>
+      </trans-unit>
       <trans-unit id="myLoan.projection" datatype="html">
         <source>Doar cu ratele lunare</source>
       </trans-unit>
