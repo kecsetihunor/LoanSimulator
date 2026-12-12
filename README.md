@@ -19,10 +19,6 @@ A fast, clean loan calculator built with Angular and styled in the [shadcn/ui](h
 - Enter several bank offers (fees, insurance, early repayment fee, variable rate) and rank them
 - Save, share, export to PDF or open any offer in the calculator
 
-**My loan**
-- A personal page that follows a real bank schedule: countdown to the next debit and prepayment simulation
-- Data is loaded at runtime from a private, authenticated location and is **not part of this repository or the public build**
-
 **Design**
 - shadcn/ui-style components, Geist fonts, emerald accent
 - Light, dark and system themes
@@ -72,7 +68,7 @@ Translations live in `scripts/translations/{hu,en}.json`.
 ```
 src/app/
 ├── core/       Loan engine (all calculations), shared state, services, settings
-├── features/   calculator, repayment, offers, my-loan, about
+├── features/   calculator, repayment, offers, about
 ├── layout/     Header, cookie consent
 └── shared/     Formatting pipes, UI building blocks
 src/locale/     Translation files (.xlf)

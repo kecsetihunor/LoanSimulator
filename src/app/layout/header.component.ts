@@ -5,7 +5,7 @@ import { CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular
 import { A11yModule } from '@angular/cdk/a11y';
 import { filter, map } from 'rxjs';
 import {
-  LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideLock, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX
+  LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX
 } from '@lucide/angular';
 import { LanguageService } from '@core/settings/language.service';
 import { ThemeMode, ThemeService } from '@core/settings/theme.service';
@@ -14,8 +14,6 @@ import { CurrencyService } from '@core/services/currency.service';
 interface NavLink {
   path: string;
   label: string;
-  /** Only for the owner: shown with a padlock. */
-  locked?: boolean;
 }
 
 /** Sticky top bar: pages on the left, currency, language and theme on the right; a slide-in menu on phones. */
@@ -23,7 +21,7 @@ interface NavLink {
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterLinkActive, CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger, A11yModule,
-    LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideLock, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX],
+    LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX],
   host: { '(document:keydown.escape)': 'sheetOpen.set(false)' },
   template: `
     <header class="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -45,10 +43,6 @@ interface NavLink {
             <a [routerLink]="link.path" routerLinkActive="!text-foreground bg-accent" ariaCurrentWhenActive="page"
                class="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {{ link.label }}
-              @if (link.locked) {
-                <svg lucideLock class="ml-1 inline size-3.5 align-[-0.1em]" aria-hidden="true"></svg>
-                <span class="sr-only" i18n="@@nav.private">(privat)</span>
-              }
             </a>
           }
         </nav>
@@ -137,10 +131,6 @@ interface NavLink {
               <a [routerLink]="link.path" routerLinkActive="bg-accent text-foreground" ariaCurrentWhenActive="page"
                  class="rounded-md px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground">
                 {{ link.label }}
-                @if (link.locked) {
-                  <svg lucideLock class="ml-1 inline size-4 align-[-0.1em]" aria-hidden="true"></svg>
-                  <span class="sr-only" i18n="@@nav.private">(privat)</span>
-                }
               </a>
             }
           </nav>
@@ -205,7 +195,6 @@ export class HeaderComponent {
     { path: '/calculator', label: $localize`:@@nav.calculator:Calculator` },
     { path: '/repayment', label: $localize`:@@nav.repayment:Rambursare anticipată` },
     { path: '/offers', label: $localize`:@@nav.offers:Compară oferte` },
-    { path: '/my-loan', label: $localize`:@@nav.myLoan:Creditul meu`, locked: true },
     { path: '/about', label: $localize`:@@nav.about:Despre` }
   ];
 

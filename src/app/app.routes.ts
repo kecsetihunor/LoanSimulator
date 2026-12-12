@@ -21,11 +21,6 @@ export const routes: Routes = [
     loadComponent: () => import('@app/features/about/about.page').then(m => m.AboutPage),
     title: $localize`:@@title.about:Despre · Simulator credite`
   },
-  {
-    path: 'my-loan',
-    loadComponent: () => import('@app/features/my-loan/my-loan.page').then(m => m.MyLoanPage),
-    title: $localize`:@@title.myLoan:Creditul meu · Simulator credite`
-  },
   // Addresses of the previous version.
   { path: 'simple', redirectTo: 'calculator' },
   {
