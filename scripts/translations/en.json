@@ -49,6 +49,7 @@
   "about.termSchedule": "Repayment schedule",
   "about.termScheduleText": "The table of every payment: date, principal, interest and remaining balance.",
   "about.variableMethodTitle": "Variable rate",
+  "pdf.totalRow": "Total",
   "repayment.add": "Add a repayment",
   "repayment.afterDateShort": "After the {DATE} payment.",
   "repayment.alsoShorter": "The loan also ends {INTERPOLATION} earlier.",

@@ -287,9 +287,11 @@ describe('OffersPage', () => {
     const report = vi.spyOn(TestBed.inject(DownloadPdfService), 'downloadReport').mockResolvedValue();
     button('PDF').click();
     expect(report).toHaveBeenCalledOnce();
-    const sections = report.mock.lastCall![1];
+    const [name, title, sections] = report.mock.lastCall!;
+    expect([name, title]).toEqual(['offers', 'Compară oferte']);
     expect(sections.map(s => s.title)).toEqual(['Creditul', 'Rezultat', 'Detalii', 'Costul în timp']);
     expect(sections[1].text).toMatch(/^Cea mai ieftină până la final: Oferta 2, cu .* mai puțin decât Oferta 1.$/);
+    expect(sections[1].highlight).toBe(true);
     expect(sections[3].table!.rows).toHaveLength(4);
   });
 

@@ -43,6 +43,51 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "Inter_400Regular.ttf",
+                "input": "node_modules/@expo-google-fonts/inter/400Regular",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "Inter_600SemiBold.ttf",
+                "input": "node_modules/@expo-google-fonts/inter/600SemiBold",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "LICENSE_FONT",
+                "input": "node_modules/@expo-google-fonts/inter",
+                "output": "pdf-fonts/licenses/inter"
+              },
+              {
+                "glob": "SpaceGrotesk_500Medium.ttf",
+                "input": "node_modules/@expo-google-fonts/space-grotesk/500Medium",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "SpaceGrotesk_700Bold.ttf",
+                "input": "node_modules/@expo-google-fonts/space-grotesk/700Bold",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "LICENSE_FONT",
+                "input": "node_modules/@expo-google-fonts/space-grotesk",
+                "output": "pdf-fonts/licenses/space-grotesk"
+              },
+              {
+                "glob": "JetBrainsMono_400Regular.ttf",
+                "input": "node_modules/@expo-google-fonts/jetbrains-mono/400Regular",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "JetBrainsMono_700Bold.ttf",
+                "input": "node_modules/@expo-google-fonts/jetbrains-mono/700Bold",
+                "output": "pdf-fonts"
+              },
+              {
+                "glob": "LICENSE_FONT",
+                "input": "node_modules/@expo-google-fonts/jetbrains-mono",
+                "output": "pdf-fonts/licenses/jetbrains-mono"
               }
             ],
             "styles": [

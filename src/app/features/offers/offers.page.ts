@@ -443,6 +443,7 @@ export class OffersPage {
           : this.horizon() === this.months()
             ? $localize`:@@offers.pdfVerdictWhole:Cea mai ieftină până la final: ${v.winner}:WINNER:, cu ${money(v.saving)}:SAVING: mai puțin decât ${v.second}:SECOND:.`
             : $localize`:@@offers.pdfVerdictFor:Cea mai ieftină dacă păstrezi creditul ${this.horizonText()}:HORIZON:: ${v.winner}:WINNER:, cu ${money(v.saving)}:SAVING: mai puțin decât ${v.second}:SECOND:.`,
+        highlight: true,
         details: items.map(i => [i.name, this.summary(i.form)] as [string, string])
       },
       {
@@ -461,7 +462,7 @@ export class OffersPage {
         }
       }
     ];
-    this.pdf.downloadReport('offers', sections);
+    this.pdf.downloadReport('offers', $localize`:@@offers.title:Compară oferte`, sections);
   }
 
   protected readonly missingText = $localize`:@@offers.missing:Obligatoriu ca să apară în rezultat.`;

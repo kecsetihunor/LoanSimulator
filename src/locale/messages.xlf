@@ -446,6 +446,9 @@
       <trans-unit id="pdf.title" datatype="html">
         <source>Detalii credit</source>
       </trans-unit>
+      <trans-unit id="pdf.totalRow" datatype="html">
+        <source>Total</source>
+      </trans-unit>
       <trans-unit id="pdf.type" datatype="html">
         <source>Tip rate</source>
       </trans-unit>

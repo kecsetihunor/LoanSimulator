@@ -194,6 +194,7 @@
   "pdf.rate": "Kamat",
   "pdf.restMonths": "a hátralévő {MONTHS}",
   "pdf.title": "A hitel adatai",
+  "pdf.totalRow": "Összesen",
   "pdf.type": "Törlesztés típusa",
   "pdf.variableRate": "Változó kamat",
   "repayment.add": "Előtörlesztés hozzáadása",

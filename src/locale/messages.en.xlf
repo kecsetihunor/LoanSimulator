@@ -594,6 +594,10 @@
         <source>Detalii credit</source>
         <target>Loan details</target>
       </trans-unit>
+      <trans-unit id="pdf.totalRow" datatype="html">
+        <source>Total</source>
+        <target>Total</target>
+      </trans-unit>
       <trans-unit id="pdf.type" datatype="html">
         <source>Tip rate</source>
         <target>Payment type</target>
