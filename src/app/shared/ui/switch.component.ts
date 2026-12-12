@@ -20,7 +20,7 @@ let nextId = 0;
         [id]="id"
         [attr.aria-checked]="checked()"
         (click)="checked.set(!checked())"
-        class="peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        class="peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         [class]="checked() ? 'bg-primary' : 'bg-input dark:bg-input/80'">
         <span
           class="pointer-events-none block size-4 rounded-full ring-0 transition-transform"

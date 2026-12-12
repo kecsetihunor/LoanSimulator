@@ -20,8 +20,8 @@ A fast, clean loan calculator built with Angular and styled in the [shadcn/ui](h
 - Save, share, export to PDF or open any offer in the calculator
 
 **Design**
-- shadcn/ui-style components, Geist fonts, emerald accent
-- Light, dark and system themes
+- HunorLab design system: amber brand colour, teal for success, Space Grotesk / Inter / JetBrains Mono
+- Dark by default, with light and system themes
 - Responsive, with a slide-in menu on phones
 
 ## Tech stack
@@ -29,7 +29,7 @@ A fast, clean loan calculator built with Angular and styled in the [shadcn/ui](h
 | | |
 |:--|:--|
 | Angular 22 | Standalone components, signals, zoneless, built-in control flow |
-| Tailwind CSS 4 | Styling with shadcn/ui design tokens |
+| Tailwind CSS 4 | HunorLab design tokens on shadcn/ui-style components |
 | Angular CDK, Lucide | Accessible menus, icons |
 | pdfmake | PDF export, loaded on demand |
 | `@angular/localize` | i18n: Romanian (source), Hungarian, English |

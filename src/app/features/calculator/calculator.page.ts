@@ -57,7 +57,7 @@ interface Option {
                 </div>
                 <div class="grid gap-1 border-t pt-4 sm:ml-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
                   <p class="text-sm text-muted-foreground" i18n="@@calculator.firstHigher">dar prima rată este mai mare cu</p>
-                  <p class="num text-xl font-semibold text-amber-600 dark:text-amber-400">{{ firstDifference() | money: currency.selected() }}</p>
+                  <p class="num text-xl font-semibold text-brand-text">{{ firstDifference() | money: currency.selected() }}</p>
                 </div>
               </div>
             </section>

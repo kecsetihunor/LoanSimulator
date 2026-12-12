@@ -162,7 +162,7 @@ import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
       </section>
 
       <p class="flex gap-3 rounded-lg border bg-muted/50 px-4 py-3 text-foreground">
-        <svg lucideTriangleAlert class="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400"></svg>
+        <svg lucideTriangleAlert class="mt-0.5 size-4 shrink-0 text-brand-text"></svg>
         <span i18n="@@about.disclaimer">Rezultatele sunt orientative și nu sunt o ofertă sau un sfat financiar. Pentru cifrele exacte, cere băncii scadențarul și formularul de informații precontractuale.</span>
       </p>
     </div>

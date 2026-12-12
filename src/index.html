@@ -6,13 +6,16 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <meta name="theme-color" content="#0E1116">
   <script>
     // Apply the saved theme before the app starts, so the page never flashes the wrong colours.
+    // Dark is the HunorLab default; 'theme.v2' replaced 'theme' when that default changed.
     (function () {
       try {
-        var mode = localStorage.getItem('theme') || 'system';
+        var mode = localStorage.getItem('theme.v2') || 'dark';
         var dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}

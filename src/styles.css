@@ -3,65 +3,88 @@
 /* Dark mode follows the .dark class on <html> (set by ThemeService and the script in index.html). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* shadcn/ui "neutral" tokens with an emerald accent (primary, ring, success, chart-1) */
+/*
+ * HunorLab design system (hunorlab-brand/ds/project/tokens.json). Dark is the default theme.
+ * The brand tokens come first; the shadcn-style names below them map onto those, so the templates keep working.
+ * Brand rules: one brand colour (amber) for fills, focus and the mark, always with dark text on it (on-amber);
+ * teal for success; danger only for state; hairlines (line) instead of shadows.
+ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.508 0.118 165.612);
-  --primary-foreground: oklch(0.979 0.021 166.113);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.696 0.17 162.48);
-  --success: oklch(0.508 0.118 165.612);
-  --chart-1: oklch(0.508 0.118 165.612);
-  --chart-2: oklch(0.6 0.118 184.704);
+  --hl-ground: #F7F5F0;
+  --hl-surface: #FFFFFF;
+  --hl-raised: #EFEBE3;
+  --hl-line: #DDD8CE;
+  --hl-ink: #14181F;
+  --hl-muted: #5A6370;
+  --hl-amber: #F2A541;
+  --hl-amber-text: #8A4B0F;
+  --hl-amber-soft: #F6D9A8;
+  --hl-on-amber: #14181F;
+  --hl-teal: #1F7F73;
+  --hl-danger: #B3261E;
+
+  /* Chart series, checked for colour-blind separation and contrast against the surface (dataviz validator). */
+  --series-blue: #2F6FD0;
+  --series-amber: #B8650F;
+  --series-teal: #0B8A78;
+  --series-violet: #8E4EC6;
+
+  --radius: 10px;
+  --background: var(--hl-ground);
+  --foreground: var(--hl-ink);
+  --card: var(--hl-surface);
+  --card-foreground: var(--hl-ink);
+  --popover: var(--hl-surface);
+  --popover-foreground: var(--hl-ink);
+  --primary: var(--hl-amber);
+  --primary-foreground: var(--hl-on-amber);
+  --brand-text: var(--hl-amber-text);
+  --brand-soft: var(--hl-amber-soft);
+  --secondary: var(--hl-raised);
+  --secondary-foreground: var(--hl-ink);
+  --muted: var(--hl-raised);
+  --muted-foreground: var(--hl-muted);
+  --accent: var(--hl-raised);
+  --accent-foreground: var(--hl-ink);
+  --destructive: var(--hl-danger);
+  --border: var(--hl-line);
+  --input: var(--hl-line);
+  --ring: var(--hl-amber);
+  --success: var(--hl-teal);
+  --chart-1: var(--series-teal);
+  --chart-2: var(--series-blue);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.262 0.051 172.552);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.596 0.145 163.225);
-  --success: oklch(0.765 0.177 163.223);
-  --chart-1: oklch(0.696 0.17 162.48);
-  --chart-2: oklch(0.696 0.17 162.48);
+  --hl-ground: #0E1116;
+  --hl-surface: #161B22;
+  --hl-raised: #1E252F;
+  --hl-line: #262E3A;
+  --hl-ink: #E9EDF2;
+  --hl-muted: #9AA4B2;
+  --hl-amber-text: #F2A541;
+  --hl-amber-soft: #4A3418;
+  --hl-teal: #3CC2B0;
+  --hl-danger: #F0766B;
+
+  --series-blue: #5B9CF5;
+  --series-amber: #D4862A;
+  --series-teal: #27A897;
+  --series-violet: #B77FE0;
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  /* radius-sm 6px on controls, radius-md 10px on cards (HunorLab); mapped onto the Tailwind names in use. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,6 +93,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -93,7 +118,10 @@
     @apply scroll-smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans text-[15px] leading-[22px] antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -106,15 +134,15 @@
     @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-all outline-none select-none
       focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0;
   }
-  .btn-primary { @apply bg-primary text-primary-foreground shadow-xs hover:bg-primary/90; }
-  .btn-outline { @apply border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50; }
+  .btn-primary { @apply bg-primary font-semibold text-primary-foreground hover:bg-primary/85; }
+  .btn-outline { @apply border bg-background hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50; }
   .btn-ghost { @apply hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50; }
   .btn-sm { @apply h-8 gap-1.5 rounded-md px-3; }
   .btn-icon { @apply size-9 px-0; }
 
-  .card { @apply flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm; }
+  .card { @apply flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground; }
   .card-header { @apply grid gap-1.5 px-6; }
-  .card-title { @apply leading-none font-semibold; }
+  .card-title { @apply font-display leading-tight font-semibold; }
   .card-description { @apply text-sm text-muted-foreground; }
   .card-content { @apply px-6; }
 
@@ -123,13 +151,13 @@
   .error { @apply text-[0.8rem] text-destructive; }
 
   .input {
-    @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none
+    @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base transition-[color,box-shadow] outline-none
       placeholder:text-muted-foreground md:text-sm dark:bg-input/30
       focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
       aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40;
   }
 
-  .badge { @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+  .badge { @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
 
   .menu {
     @apply z-50 min-w-40 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md;
@@ -146,7 +174,7 @@
   @apply font-mono tabular-nums;
 }
 
-/* Range slider in the neutral palette */
+/* Range slider in the brand palette */
 input[type="range"] {
   @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary;
 }

@@ -12,12 +12,12 @@ let nextId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid gap-2">
-      <label class="label" [for]="id">{{ label() }}@if (required()) {<span class="-ml-1.5 text-amber-600 dark:text-amber-400" aria-hidden="true">*</span>}</label>
+      <label class="label" [for]="id">{{ label() }}@if (required()) {<span class="-ml-1.5 text-brand-text" aria-hidden="true">*</span>}</label>
       <div class="relative">
         <input
           class="input num"
           [class.pr-12]="suffix()"
-          [class.border-amber-500]="isMissing()"
+          [class.border-primary]="isMissing()"
           [attr.aria-required]="required() || null"
           [id]="id"
           [value]="text()"
@@ -36,7 +36,7 @@ let nextId = 0;
       @if (invalid() && error()) {
         <p class="error" [id]="id + '-hint'">{{ error() }}</p>
       } @else if (isMissing()) {
-        <p class="hint text-amber-600 dark:text-amber-400" [id]="id + '-hint'">{{ missing() }}</p>
+        <p class="hint text-brand-text" [id]="id + '-hint'">{{ missing() }}</p>
       } @else if (hint()) {
         <p class="hint" [id]="id + '-hint'">{{ hint() }}</p>
       }

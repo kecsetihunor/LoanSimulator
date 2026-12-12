@@ -18,7 +18,7 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
           <h2 class="card-title" i18n="@@form.title">Detalii credit</h2>
           <p class="card-description">
             <ng-container i18n="@@form.description">Rezultatele se actualizează pe măsură ce scrii.</ng-container>
-            <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+            <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
           </p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm -mt-1 text-muted-foreground" (click)="store.reset()">

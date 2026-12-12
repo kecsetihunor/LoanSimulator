@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The header logo: Lucide "landmark" (ISC licence) on the emerald accent. -->
-  <rect width="32" height="32" rx="7" fill="#00bc7d"/>
-  <g transform="translate(5 5) scale(.9167)" fill="none" stroke="#002c22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 18v-7"/>
-    <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/>
-    <path d="M14 18v-7"/>
-    <path d="M18 18v-7"/>
-    <path d="M3 22h18"/>
-    <path d="M6 18v-7"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" rx="14" fill="#0E1116"/><g transform="translate(6.4 5.2) scale(0.8)" fill="none" stroke="#F2A541" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58 V30 L9 17"/><path d="M15.5 23.5 V9"/><path d="M22 30 V14"/><path d="M42 58 V30 L55 17"/><path d="M48.5 23.5 V9"/><path d="M42 30 V14"/><path d="M22 45 H42"/></g></svg>

@@ -5,7 +5,7 @@ import { CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular
 import { A11yModule } from '@angular/cdk/a11y';
 import { filter, map } from 'rxjs';
 import {
-  LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX
+  LucideCheck, LucideChevronDown, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX
 } from '@lucide/angular';
 import { LanguageService } from '@core/settings/language.service';
 import { ThemeMode, ThemeService } from '@core/settings/theme.service';
@@ -21,7 +21,7 @@ interface NavLink {
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterLinkActive, CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger, A11yModule,
-    LucideCheck, LucideChevronDown, LucideLandmark, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX],
+    LucideCheck, LucideChevronDown, LucideLanguages, LucideMenu, LucideMonitor, LucideMoon, LucideSun, LucideX],
   host: { '(document:keydown.escape)': 'sheetOpen.set(false)' },
   template: `
     <header class="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -31,10 +31,9 @@ interface NavLink {
           <svg lucideMenu class="size-5"></svg>
         </button>
 
-        <a routerLink="/" class="mr-4 flex items-center gap-2 font-semibold">
-          <span class="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <svg lucideLandmark class="size-4"></svg>
-          </span>
+        <a routerLink="/" class="mr-4 flex items-center gap-2 font-display font-bold">
+          <!-- HunorLab app icon (hunorlab-brand): the amber mark on its ground tile, readable on both themes. -->
+          <svg class="size-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E1116"/><g transform="translate(6.4 5.2) scale(0.8)" fill="none" stroke="#F2A541" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58 V30 L9 17"/><path d="M15.5 23.5 V9"/><path d="M22 30 V14"/><path d="M42 58 V30 L55 17"/><path d="M48.5 23.5 V9"/><path d="M42 30 V14"/><path d="M22 45 H42"/></g></svg>
           <span i18n="@@app.name">Simulator credite</span>
         </a>
 
@@ -119,7 +118,7 @@ interface NavLink {
                role="dialog" aria-modal="true" i18n-aria-label="@@header.menu" aria-label="Meniu"
                cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
           <div class="flex items-center justify-between">
-            <span class="font-semibold" i18n="@@app.name">Simulator credite</span>
+            <span class="font-display font-bold" i18n="@@app.name">Simulator credite</span>
             <button type="button" class="btn btn-ghost btn-icon -mr-2" (click)="sheetOpen.set(false)"
                     i18n-aria-label="@@header.closeMenu" aria-label="Închide meniul">
               <svg lucideX class="size-5"></svg>

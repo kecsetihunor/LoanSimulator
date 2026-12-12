@@ -33,12 +33,12 @@ describe('LanguageService', () => {
 
 describe('ThemeService', () => {
   afterEach(() => {
-    localStorage.removeItem('theme');
+    localStorage.removeItem('theme.v2');
     TestBed.inject(DOCUMENT).documentElement.classList.remove('dark');
   });
 
-  it('follows the system by default', () => {
-    expect(TestBed.inject(ThemeService).mode()).toBe('system');
+  it('is dark by default (HunorLab)', () => {
+    expect(TestBed.inject(ThemeService).mode()).toBe('dark');
   });
 
   it('applies and remembers the chosen theme', () => {
@@ -48,21 +48,21 @@ describe('ThemeService', () => {
     theme.mode.set('dark');
     TestBed.tick();
     expect(root.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem('theme')).toBe('dark');
+    expect(localStorage.getItem('theme.v2')).toBe('dark');
 
     theme.mode.set('light');
     TestBed.tick();
     expect(root.classList.contains('dark')).toBe(false);
-    expect(localStorage.getItem('theme')).toBe('light');
+    expect(localStorage.getItem('theme.v2')).toBe('light');
   });
 
   it('restores the saved theme', () => {
-    localStorage.setItem('theme', 'dark');
-    expect(TestBed.inject(ThemeService).mode()).toBe('dark');
+    localStorage.setItem('theme.v2', 'light');
+    expect(TestBed.inject(ThemeService).mode()).toBe('light');
   });
 
   it('ignores an unknown saved value', () => {
-    localStorage.setItem('theme', 'purple');
-    expect(TestBed.inject(ThemeService).mode()).toBe('system');
+    localStorage.setItem('theme.v2', 'purple');
+    expect(TestBed.inject(ThemeService).mode()).toBe('dark');
   });
 });

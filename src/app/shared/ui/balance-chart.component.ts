@@ -19,7 +19,7 @@ const H = 100;
         <ng-container i18n="@@repayment.before">Fără rambursare</ng-container>
       </span>
       <span class="flex items-center gap-2">
-        <span class="w-5 border-t-2 border-primary"></span>
+        <span class="w-5 border-t-2 border-(--series-amber)"></span>
         <ng-container i18n="@@repayment.after">Cu rambursare</ng-container>
       </span>
     </div>
@@ -37,7 +37,7 @@ const H = 100;
         }
         <polyline [attr.points]="beforeLine()" fill="none" class="stroke-muted-foreground" stroke-width="2" stroke-dasharray="6 4"
                   stroke-linejoin="round" vector-effect="non-scaling-stroke" />
-        <polyline [attr.points]="afterLine()" fill="none" class="stroke-primary" stroke-width="2.5"
+        <polyline [attr.points]="afterLine()" fill="none" class="stroke-(--series-amber)" stroke-width="2.5"
                   stroke-linejoin="round" vector-effect="non-scaling-stroke" />
       </svg>
       <div></div>

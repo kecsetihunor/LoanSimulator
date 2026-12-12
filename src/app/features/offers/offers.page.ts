@@ -58,7 +58,7 @@ interface DetailRow {
             <h2 class="card-title" i18n="@@offers.loanTitle">Creditul</h2>
             <p class="card-description">
               <ng-container i18n="@@offers.loanDescription">La fel pentru toate ofertele, și aceleași valori ca în calculator.</ng-container>
-              <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+              <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
             </p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm -mt-1 text-muted-foreground" (click)="offers.reset()">
@@ -181,7 +181,7 @@ interface DetailRow {
       }
 
       @if (excluded().length) {
-        <ul class="grid gap-1 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm" role="status" data-test="excluded">
+        <ul class="grid gap-1 rounded-lg border border-primary/50 bg-brand-soft/30 px-4 py-3 text-sm" role="status" data-test="excluded">
           @for (item of excluded(); track item.id) {
             <li><ng-container i18n="@@offers.excluded"><strong>{{ item.name }}</strong> nu apare în comparație. De completat sau corectat: {{ item.fields }}.</ng-container></li>
           }
@@ -309,7 +309,7 @@ interface DetailRow {
                     <div class="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)_auto] items-center gap-3 text-sm">
                       <span class="truncate text-muted-foreground">{{ bar.name }}</span>
                       <div class="h-3 rounded-full bg-muted">
-                        <div class="h-3 rounded-full" [class]="bar.best ? 'bg-primary' : 'bg-muted-foreground/40'" [style.width.%]="bar.share"></div>
+                        <div class="h-3 rounded-full" [class]="bar.best ? 'bg-(--series-amber)' : 'bg-muted-foreground/40'" [style.width.%]="bar.share"></div>
                       </div>
                       <span class="num text-right" [class.text-success]="bar.best" [class.font-semibold]="bar.best">{{ bar.cost | money: currency.selected() }}</span>
                     </div>

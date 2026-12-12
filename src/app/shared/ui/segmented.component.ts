@@ -23,7 +23,7 @@ export interface SegmentOption<T> {
                 (click)="value.set(option.value)"
                 (keydown)="onKey($event, i)"
                 class="inline-flex h-full flex-1 items-center justify-center rounded-md border border-transparent px-2 text-[13px] font-medium sm:px-3 sm:text-sm whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                [class]="option.value === value() ? 'bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30' : 'hover:text-foreground'">
+                [class]="option.value === value() ? 'bg-card text-foreground ring-1 ring-border dark:bg-input/30' : 'hover:text-foreground'">
           @if (option.short) {
             <span class="sm:hidden" aria-hidden="true">{{ option.short }}</span>
             <span class="max-sm:hidden">{{ option.label }}</span>

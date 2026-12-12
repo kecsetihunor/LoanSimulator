@@ -42,7 +42,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
             <p class="card-description">
               <ng-container i18n="@@repayment.formDescriptionMany">Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</ng-container>
-              <span class="block"><span class="text-amber-600 dark:text-amber-400" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
+              <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
             </p>
           </div>
           <div class="card-content grid gap-5">

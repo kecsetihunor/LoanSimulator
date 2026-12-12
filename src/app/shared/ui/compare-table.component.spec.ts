@@ -25,7 +25,7 @@ describe('CompareTableComponent', () => {
     const firstRow = [...el.querySelectorAll('tbody tr')][0];
     const cells = [...firstRow.querySelectorAll('td')].map(text);
     expect(cells).toEqual(['1', '1,535.22', '1,979.17', '+443.95', '+443.95', '249,610.61', '249,166.67']);
-    expect(firstRow.querySelectorAll('td')[3].className).toContain('text-amber');
+    expect(firstRow.querySelectorAll('td')[3].className).toContain('text-brand-text');
   });
 
   it('ends with the total difference in paid amounts', async () => {

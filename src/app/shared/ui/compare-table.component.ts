@@ -197,6 +197,6 @@ export class CompareTableComponent {
 
   /** Amber while decreasing payments cost more, green once they cost less. */
   protected tone(value: number): string {
-    return value > 0.005 ? 'text-amber-600 dark:text-amber-400' : value < -0.005 ? 'text-success' : '';
+    return value > 0.005 ? 'text-brand-text' : value < -0.005 ? 'text-success' : '';
   }
 }

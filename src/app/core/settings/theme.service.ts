@@ -2,7 +2,10 @@ import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
-/** Light, dark or follow the operating system. Saved in localStorage as 'theme'. */
+/** A new key, so everyone starts on the dark default once; the old 'theme' value was saved automatically. */
+const KEY = 'theme.v2';
+
+/** Light, dark or follow the operating system; dark by default (HunorLab). Saved in localStorage as 'theme.v2'. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
@@ -18,17 +21,17 @@ export class ThemeService {
       const dark = mode === 'dark' || (mode === 'system' && this.systemDark());
       this.document.documentElement.classList.toggle('dark', dark);
       try {
-        localStorage.setItem('theme', mode);
+        localStorage.setItem(KEY, mode);
       } catch { /* storage can be blocked; the theme still applies for this visit */ }
     });
   }
 
   private load(): ThemeMode {
     try {
-      const saved = localStorage.getItem('theme');
-      return saved === 'light' || saved === 'dark' ? saved : 'system';
+      const saved = localStorage.getItem(KEY);
+      return saved === 'light' || saved === 'system' ? saved : 'dark';
     } catch {
-      return 'system';
+      return 'dark';
     }
   }
 }
