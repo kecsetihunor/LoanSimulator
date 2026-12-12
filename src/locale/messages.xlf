@@ -348,16 +348,16 @@
         <source>Sistem</source>
       </trans-unit>
       <trans-unit id="title.about" datatype="html">
-        <source>Despre · Simulator credite</source>
+        <source>Despre · Calculator de credit</source>
       </trans-unit>
       <trans-unit id="title.calculator" datatype="html">
-        <source>Calculator de credit · Simulator credite</source>
+        <source>Calculator de credit</source>
       </trans-unit>
       <trans-unit id="title.offers" datatype="html">
-        <source>Compară oferte · Simulator credite</source>
+        <source>Compară oferte · Calculator de credit</source>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
-        <source>Rambursare anticipată · Simulator credite</source>
+        <source>Rambursare anticipată · Calculator de credit</source>
       </trans-unit>
       <trans-unit id="type.annuity" datatype="html">
         <source>Rate egale</source>
@@ -450,7 +450,7 @@
         <source>Tip rate</source>
       </trans-unit>
       <trans-unit id="app.name" datatype="html">
-        <source>Simulator credite</source>
+        <source>Calculator de credit</source>
       </trans-unit>
       <trans-unit id="pdf.firstMonths" datatype="html">
         <source>primele <x id="MONTHS" equiv-text="months(terms.variable.fixedMonths)"/></source>
@@ -585,7 +585,7 @@
         <source>Calculator de credit</source>
       </trans-unit>
       <trans-unit id="about.description" datatype="html">
-        <source>Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
+        <source>Calculator de credit te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
       </trans-unit>
       <trans-unit id="about.differenceDates" datatype="html">
         <source>Data primei rate și a tragerii creditului pot face ca prima lună să aibă mai multe sau mai puține zile de dobândă.</source>

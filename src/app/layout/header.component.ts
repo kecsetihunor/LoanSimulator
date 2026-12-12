@@ -34,7 +34,7 @@ interface NavLink {
         <a routerLink="/" class="mr-4 flex items-center gap-2 font-display font-bold">
           <!-- HunorLab app icon (hunorlab-brand): the amber mark on its ground tile, readable on both themes. -->
           <svg class="size-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E1116"/><g transform="translate(6.4 5.2) scale(0.8)" fill="none" stroke="#F2A541" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58 V30 L9 17"/><path d="M15.5 23.5 V9"/><path d="M22 30 V14"/><path d="M42 58 V30 L55 17"/><path d="M48.5 23.5 V9"/><path d="M42 30 V14"/><path d="M22 45 H42"/></g></svg>
-          <span i18n="@@app.name">Simulator credite</span>
+          <span i18n="@@app.name">Calculator de credit</span>
         </a>
 
         <nav class="hidden items-center gap-1 md:flex" i18n-aria-label="@@header.nav" aria-label="Pagini">
@@ -118,7 +118,7 @@ interface NavLink {
                role="dialog" aria-modal="true" i18n-aria-label="@@header.menu" aria-label="Meniu"
                cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
           <div class="flex items-center justify-between">
-            <span class="font-display font-bold" i18n="@@app.name">Simulator credite</span>
+            <span class="font-display font-bold" i18n="@@app.name">Calculator de credit</span>
             <button type="button" class="btn btn-ghost btn-icon -mr-2" (click)="sheetOpen.set(false)"
                     i18n-aria-label="@@header.closeMenu" aria-label="Închide meniul">
               <svg lucideX class="size-5"></svg>

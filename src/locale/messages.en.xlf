@@ -463,20 +463,20 @@
         <target>System</target>
       </trans-unit>
       <trans-unit id="title.about" datatype="html">
-        <source>Despre · Simulator credite</source>
-        <target>About · Loan simulator</target>
+        <source>Despre · Calculator de credit</source>
+        <target>About · Loan calculator</target>
       </trans-unit>
       <trans-unit id="title.calculator" datatype="html">
-        <source>Calculator de credit · Simulator credite</source>
-        <target>Loan calculator · Loan simulator</target>
+        <source>Calculator de credit</source>
+        <target>Loan calculator</target>
       </trans-unit>
       <trans-unit id="title.offers" datatype="html">
-        <source>Compară oferte · Simulator credite</source>
-        <target>Compare offers · Loan simulator</target>
+        <source>Compară oferte · Calculator de credit</source>
+        <target>Compare offers · Loan calculator</target>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
-        <source>Rambursare anticipată · Simulator credite</source>
-        <target>Early repayment · Loan simulator</target>
+        <source>Rambursare anticipată · Calculator de credit</source>
+        <target>Early repayment · Loan calculator</target>
       </trans-unit>
       <trans-unit id="type.annuity" datatype="html">
         <source>Rate egale</source>
@@ -599,8 +599,8 @@
         <target>Payment type</target>
       </trans-unit>
       <trans-unit id="app.name" datatype="html">
-        <source>Simulator credite</source>
-        <target>Loan simulator</target>
+        <source>Calculator de credit</source>
+        <target>Loan calculator</target>
       </trans-unit>
       <trans-unit id="pdf.firstMonths" datatype="html">
         <source>primele <x id="MONTHS" equiv-text="months(terms.variable.fixedMonths)"/></source>
@@ -779,8 +779,8 @@
         <target>Loan calculator</target>
       </trans-unit>
       <trans-unit id="about.description" datatype="html">
-        <source>Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
-        <target>Loan simulator helps you understand what a loan costs and how to pay less for it. Everything is calculated in your browser; your data is not sent anywhere.</target>
+        <source>Calculator de credit te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
+        <target>Loan calculator helps you understand what a loan costs and how to pay less for it. Everything is calculated in your browser; your data is not sent anywhere.</target>
       </trans-unit>
       <trans-unit id="about.differenceDates" datatype="html">
         <source>Data primei rate și a tragerii creditului pot face ca prima lună să aibă mai multe sau mai puține zile de dobândă.</source>

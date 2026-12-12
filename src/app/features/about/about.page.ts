@@ -21,7 +21,7 @@ import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
     <app-page-header
       i18n-title="@@about.title" title="Despre aplicație"
       i18n-description="@@about.description"
-      description="Simulator credite te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri." />
+      description="Calculator de credit te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri." />
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <a routerLink="/calculator" class="card gap-3 transition-colors hover:bg-accent/50">
