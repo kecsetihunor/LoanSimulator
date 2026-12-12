@@ -142,7 +142,7 @@
 
   .card { @apply flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground; }
   .card-header { @apply grid gap-1.5 px-6; }
-  .card-title { @apply font-display leading-tight font-semibold; }
+  .card-title { @apply font-display text-lg leading-6 font-semibold; }
   .card-description { @apply text-sm text-muted-foreground; }
   .card-content { @apply px-6; }
 
