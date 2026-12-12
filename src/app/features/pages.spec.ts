@@ -10,6 +10,8 @@ import { CalculatorPage } from './calculator/calculator.page';
 import { RepaymentPage } from './repayment/repayment.page';
 import { OffersPage } from './offers/offers.page';
 import { OfferStore } from '@core/loan/offer-store';
+import { RefinanceStore } from '@core/loan/refinance-store';
+import { RefinancePage } from './refinance/refinance.page';
 
 // Collapses ordinary whitespace only, so the non-breaking space in amounts stays.
 const text = (el: Element) => el.textContent!.replace(/[ \t\r\n]+/g, ' ').trim();
@@ -223,6 +225,97 @@ describe('RepaymentPage', () => {
     expect(lines).toHaveLength(2);
     expect(el.querySelector('app-balance-chart svg')!.getAttribute('aria-label')).toBe('Soldul rămas: fără rambursare 300 luni, cu rambursare 257 luni.');
     expect(button('Comparație')).toBeUndefined();
+  });
+});
+
+describe('Target date on the RepaymentPage', () => {
+  beforeEach(() => clearCookies());
+
+  const pick = (select: HTMLSelectElement, value: string) => {
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+  };
+
+  it('works out the monthly amount for a target and puts the plan into the repayment form', async () => {
+    const { el, store, settle, button } = await render(RepaymentPage);
+    store.update({ startMonth: '2027-01' });
+    await settle();
+    const card = el.querySelector('[data-test="target-plan"]')!;
+    const [month, year] = [...card.querySelectorAll('select')];
+    pick(month, '12');
+    pick(year, '2036');
+    await settle();
+    const result = text(card.querySelector('[data-test="target-result"]')!);
+    expect(result).toContain('Plătește în plus în fiecare lună');
+    expect(result).toMatch(/Termini în (noiembrie|decembrie) 2036/);
+
+    button('Folosește acest plan').click();
+    await settle();
+    const items = store.repayment().items;
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ afterMonth: 1, every: 1, until: null });
+    expect(items[0].amount! % 1).toBe(0);
+    expect(store.repayment().effect).toBe('period');
+    // The result next to it now ends by the target: 120 payments from January 2027.
+    expect(text(el)).toContain('Planul este în formularul de rambursare');
+    expect(text(el)).toMatch(/Termini cu 15 ani( și \d+ (luni|lună))? mai devreme/);
+  });
+
+  it('says when the loan already ends by the target', async () => {
+    const { el, store, settle } = await render(RepaymentPage);
+    store.update({ startMonth: '2027-01', months: 24 });
+    await settle();
+    const [, year] = [...el.querySelectorAll<HTMLSelectElement>('[data-test="target-plan"] select')];
+    pick(year, '2028');
+    await settle();
+    expect(text(el.querySelector('[data-test="target-plan"]')!)).toContain('Creditul se termină până atunci și fără plăți în plus.');
+  });
+});
+
+describe('RefinancePage', () => {
+  beforeEach(() => clearCookies());
+
+  it('weighs the example move and says when its costs are earned back', async () => {
+    const { el } = await render(RefinancePage);
+    const verdict = text(el.querySelector('[data-test="verdict"]')!);
+    expect(verdict).toContain('Merită să muți creditul.');
+    expect(verdict).toMatch(/Costurile mutării, 3\.500,00.lei, se recuperează după 1 an și 1 lună\./);
+    const rows = [...el.querySelectorAll('[data-test="compare"] tbody tr')].map(text);
+    expect(rows[3]).toBe('Costurile mutării 0,00 lei 3.500,00 lei'.replace(/ lei/g, '\u00a0lei'));
+    expect(el.querySelectorAll('[data-test="chart"] > div')).toHaveLength(5);
+  });
+
+  it('advises against a move to a dearer loan, and waits for missing fields', async () => {
+    const { el, settle } = await render(RefinancePage);
+    const store = TestBed.inject(RefinanceStore);
+    store.updateNext({ rate: 9, variable: false });
+    await settle();
+    expect(text(el.querySelector('[data-test="verdict"]')!)).toContain('Nu merită să muți creditul.');
+    store.update({ balance: null });
+    await settle();
+    expect(el.querySelector('[data-test="results"]')).toBeNull();
+    expect(el.querySelector('[data-test="incomplete"]')).not.toBeNull();
+  });
+
+  it('flags a fixed period longer than the new loan', async () => {
+    const { el, settle } = await render(RefinancePage);
+    TestBed.inject(RefinanceStore).updateNext({ fixedMonths: 300 });
+    await settle();
+    expect(text(el.querySelector('[data-test="next"]')!)).toContain('Mai scurtă decât perioada creditului.');
+  });
+
+  it('downloads the comparison as PDF and Excel', async () => {
+    const { button } = await render(RefinancePage);
+    const report = vi.spyOn(TestBed.inject(DownloadPdfService), 'downloadReport').mockResolvedValue();
+    const excel = vi.spyOn(TestBed.inject(DownloadXlsxService), 'downloadReport').mockResolvedValue();
+    button('PDF').click();
+    button('Excel').click();
+    expect(excel.mock.lastCall).toEqual(report.mock.lastCall);
+    const [name, title, sections] = report.mock.lastCall!;
+    expect([name, title]).toEqual(['refinance', 'Refinanțare']);
+    expect(sections.map(s => s.title)).toEqual(['Ce mai ai de plătit', 'Rezultat', 'Rămâi sau muți', 'Costul în timp']);
+    expect(sections[1].text).toMatch(/^Merită să muți creditul\. Economisești în total .*\. Costurile mutării se recuperează după 1 an și 1 lună\.$/);
+    expect(sections[2].table!.rows).toHaveLength(9);
   });
 });
 

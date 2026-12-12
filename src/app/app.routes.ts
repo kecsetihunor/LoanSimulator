@@ -17,6 +17,11 @@ export const routes: Routes = [
     title: $localize`:@@title.offers:Compară oferte · Calculator de credit`
   },
   {
+    path: 'refinance',
+    loadComponent: () => import('@app/features/refinance/refinance.page').then(m => m.RefinancePage),
+    title: $localize`:@@title.refinance:Refinanțare · Calculator de credit`
+  },
+  {
     path: 'about',
     loadComponent: () => import('@app/features/about/about.page').then(m => m.AboutPage),
     title: $localize`:@@title.about:Despre · Calculator de credit`

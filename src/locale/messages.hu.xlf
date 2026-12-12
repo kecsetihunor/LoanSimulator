@@ -529,6 +529,10 @@
         <source>Compară oferte</source>
         <target>Ajánlatok összehasonlítása</target>
       </trans-unit>
+      <trans-unit id="nav.refinance" datatype="html">
+        <source>Refinanțare</source>
+        <target>Hitelkiváltás</target>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
         <target>Előtörlesztés</target>
@@ -792,6 +796,154 @@
       <trans-unit id="pdf.variableRate" datatype="html">
         <source>Dobândă variabilă</source>
         <target>Változó kamat</target>
+      </trans-unit>
+      <trans-unit id="refinance.atEnd" datatype="html">
+        <source>Până la final</source>
+        <target>A végéig</target>
+      </trans-unit>
+      <trans-unit id="refinance.balance" datatype="html">
+        <source>Sold rămas</source>
+        <target>Fennálló tőketartozás</target>
+      </trans-unit>
+      <trans-unit id="refinance.balanceDescription" datatype="html">
+        <source>Din ultimul extras sau din aplicația băncii: soldul rămas și câte rate mai sunt.</source>
+        <target>A legutóbbi kivonatról vagy a bank alkalmazásából: a fennálló tőketartozás és a hátralévő részletek száma.</target>
+      </trans-unit>
+      <trans-unit id="refinance.balanceTitle" datatype="html">
+        <source>Ce mai ai de plătit</source>
+        <target>Ami még hátravan</target>
+      </trans-unit>
+      <trans-unit id="refinance.breakEven" datatype="html">
+        <source>Costurile mutării, <x id="INTERPOLATION" equiv-text="{{ r.oneOff | money: currency.selected() }}"/>, se recuperează după <x id="INTERPOLATION_1" equiv-text="{{ r.breakEven | duration }}"/>. Dacă vinzi sau închizi creditul mai devreme, pierzi.</source>
+        <target>A váltás költsége, <x id="INTERPOLATION" equiv-text="{{ r.oneOff | money: currency.selected() }}"/>, <x id="INTERPOLATION_1" equiv-text="{{ r.breakEven | duration }}"/> alatt térül meg. Ha előbb eladod az ingatlant vagy lezárod a hitelt, veszítesz rajta.</target>
+      </trans-unit>
+      <trans-unit id="refinance.breakEvenShort" datatype="html">
+        <source>Costurile mutării se recuperează după <x id="DURATION" equiv-text="formatDuration(r.breakEven, this.locale)"/>.</source>
+        <target>A váltás költsége <x id="DURATION" equiv-text="formatDuration(r.breakEven, this.locale)"/> alatt térül meg.</target>
+      </trans-unit>
+      <trans-unit id="refinance.chartDescription" datatype="html">
+        <source>Cât ai plătit peste sold după atâta timp, cu costurile mutării incluse.</source>
+        <target>Mennyit fizettél a tőketartozáson felül ennyi idő alatt, a váltás költségeivel együtt.</target>
+      </trans-unit>
+      <trans-unit id="refinance.compareDescription" datatype="html">
+        <source>De azi până la ultima rată. Costul este tot ce plătești peste sold.</source>
+        <target>Mától az utolsó részletig. A költség minden, amit a tőketartozáson felül fizetsz.</target>
+      </trans-unit>
+      <trans-unit id="refinance.compareTitle" datatype="html">
+        <source>Rămâi sau muți</source>
+        <target>Maradok vagy váltok</target>
+      </trans-unit>
+      <trans-unit id="refinance.currentDescription" datatype="html">
+        <source>Dobânda de acum și ce mai rămâne din perioada fixă.</source>
+        <target>A mostani kamat, és amennyi a fix kamatozású időszakból még hátravan.</target>
+      </trans-unit>
+      <trans-unit id="refinance.currentFixedRate" datatype="html">
+        <source>Dobânda fixă de acum</source>
+        <target>A mostani fix kamat</target>
+      </trans-unit>
+      <trans-unit id="refinance.currentTitle" datatype="html">
+        <source>Creditul actual</source>
+        <target>A mostani hitel</target>
+      </trans-unit>
+      <trans-unit id="refinance.description" datatype="html">
+        <source>Compară ce mai ai de plătit la creditul actual cu oferta altei bănci, cu toate costurile mutării: comision de rambursare, evaluare, notar.</source>
+        <target>Vesd össze, mennyit fizetnél még a mostani hiteledre, és mennyit egy másik bank ajánlatával, a váltás minden költségével együtt: előtörlesztési díj, értékbecslés, közjegyző.</target>
+      </trans-unit>
+      <trans-unit id="refinance.earlyFeeHint" datatype="html">
+        <source>Cât cere banca actuală pentru închiderea creditului, din sold. La dobândă variabilă de obicei 0.</source>
+        <target>Amennyit a mostani bank a hitel lezárásáért kér, a tőketartozás százalékában. Változó kamatnál általában 0.</target>
+      </trans-unit>
+      <trans-unit id="refinance.earlyOnly" datatype="html">
+        <source>Noul credit iese mai ieftin doar o vreme, din luna <x id="INTERPOLATION" equiv-text="{{ r.breakEven }}"/>; pe toată perioada costă mai mult.</source>
+        <target>Az új hitel csak egy ideig olcsóbb, a(z) <x id="INTERPOLATION" equiv-text="{{ r.breakEven }}"/>. hónaptól; a teljes futamidőre többe kerül.</target>
+      </trans-unit>
+      <trans-unit id="refinance.fixedLeft" datatype="html">
+        <source>Luni rămase cu dobândă fixă</source>
+        <target>Hátralévő fix kamatozású hónapok</target>
+      </trans-unit>
+      <trans-unit id="refinance.grantingFee" datatype="html">
+        <source>Analiză și acordare</source>
+        <target>Hitelbírálat és folyósítás</target>
+      </trans-unit>
+      <trans-unit id="refinance.incomplete" datatype="html">
+        <source>Completează câmpurile obligatorii pentru comparație.</source>
+        <target>Töltsd ki a kötelező mezőket az összehasonlításhoz.</target>
+      </trans-unit>
+      <trans-unit id="refinance.keep" datatype="html">
+        <source>Rămân</source>
+        <target>Maradok</target>
+      </trans-unit>
+      <trans-unit id="refinance.longerHint" datatype="html">
+        <source>Mai lung decât acum: rata scade, dar plătești dobândă mai mult timp.</source>
+        <target>Hosszabb a mostaninál: a részlet csökken, de tovább fizetsz kamatot.</target>
+      </trans-unit>
+      <trans-unit id="refinance.monthlyFees" datatype="html">
+        <source>Comisioane lunare</source>
+        <target>Havi díjak</target>
+      </trans-unit>
+      <trans-unit id="refinance.monthsLeft" datatype="html">
+        <source>Rate rămase</source>
+        <target>Hátralévő részletek</target>
+      </trans-unit>
+      <trans-unit id="refinance.move" datatype="html">
+        <source>Mut creditul</source>
+        <target>Kiváltom</target>
+      </trans-unit>
+      <trans-unit id="refinance.moveCosts" datatype="html">
+        <source>Costurile mutării, plătite o dată</source>
+        <target>A váltás egyszeri költségei</target>
+      </trans-unit>
+      <trans-unit id="refinance.nextDescription" datatype="html">
+        <source>Pentru soldul rămas, de la noua bancă.</source>
+        <target>Az új banktól, a fennálló tőketartozásra.</target>
+      </trans-unit>
+      <trans-unit id="refinance.nextMonths" datatype="html">
+        <source>Perioada noului credit</source>
+        <target>Az új hitel futamideje</target>
+      </trans-unit>
+      <trans-unit id="refinance.nextTitle" datatype="html">
+        <source>Oferta nouă</source>
+        <target>Az új ajánlat</target>
+      </trans-unit>
+      <trans-unit id="refinance.notaryFee" datatype="html">
+        <source>Notar</source>
+        <target>Közjegyző</target>
+      </trans-unit>
+      <trans-unit id="refinance.note" datatype="html">
+        <source>Estimare: dobânda variabilă poate urca sau coborî, iar băncile pot cere și alte costuri. Cere oferta scrisă (FISE) și verifică DAE.</source>
+        <target>Becslés: a változó kamat emelkedhet vagy csökkenhet, és a bankok más költségeket is kérhetnek. Kérj írásos ajánlatot, és nézd meg a THM-et.</target>
+      </trans-unit>
+      <trans-unit id="refinance.notWorth" datatype="html">
+        <source>Nu merită să muți creditul. Te-ar costa în plus</source>
+        <target>Nem éri meg kiváltani a hitelt. Ennyivel többe kerülne</target>
+      </trans-unit>
+      <trans-unit id="refinance.oneOff" datatype="html">
+        <source>Costurile mutării</source>
+        <target>A váltás költségei</target>
+      </trans-unit>
+      <trans-unit id="refinance.otherFee" datatype="html">
+        <source>Altele</source>
+        <target>Egyéb</target>
+      </trans-unit>
+      <trans-unit id="refinance.otherFeeHint" datatype="html">
+        <source>Carte funciară, ipotecă, broker.</source>
+        <target>Telekkönyv, jelzálog bejegyzése, alkusz.</target>
+      </trans-unit>
+      <trans-unit id="refinance.title" datatype="html">
+        <source>Refinanțare</source>
+        <target>Hitelkiváltás</target>
+      </trans-unit>
+      <trans-unit id="refinance.totalCost" datatype="html">
+        <source>Cost total</source>
+        <target>Teljes költség</target>
+      </trans-unit>
+      <trans-unit id="refinance.valuationFee" datatype="html">
+        <source>Evaluarea locuinței</source>
+        <target>Értékbecslés</target>
+      </trans-unit>
+      <trans-unit id="refinance.worth" datatype="html">
+        <source>Merită să muți creditul. Economisești în total</source>
+        <target>Megéri kiváltani a hitelt. Összesen ennyit spórolsz</target>
       </trans-unit>
       <trans-unit id="repayment.add" datatype="html">
         <source>Adaugă o rambursare</source>
@@ -1097,6 +1249,74 @@
         <source>Total de plată</source>
         <target>Teljes visszafizetendő összeg</target>
       </trans-unit>
+      <trans-unit id="target.afterMonthError" datatype="html">
+        <source>O lună înainte de luna țintă.</source>
+        <target>A cél hónap előtti hónap legyen.</target>
+      </trans-unit>
+      <trans-unit id="target.applied" datatype="html">
+        <source>Planul este în formularul de rambursare; rezultatul de alături îl arată.</source>
+        <target>A terv bekerült az előtörlesztés űrlapba; az eredmény mellette látszik.</target>
+      </trans-unit>
+      <trans-unit id="target.apply" datatype="html">
+        <source>Folosește acest plan</source>
+        <target>Ezt a tervet használom</target>
+      </trans-unit>
+      <trans-unit id="target.date" datatype="html">
+        <source>Vreau să termin în</source>
+        <target>Ekkorra szeretném befejezni</target>
+      </trans-unit>
+      <trans-unit id="target.dateHint" datatype="html">
+        <source>Fără plăți în plus, creditul se termină în <x id="INTERPOLATION" equiv-text="{{ range.end }}"/>.</source>
+        <target>Előtörlesztés nélkül az utolsó részlet: <x id="INTERPOLATION" equiv-text="{{ range.end }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="target.description" datatype="html">
+        <source>Alege luna în care vrei să achiți creditul și cât de des poți plăti în plus. Calculăm suma necesară, cu perioada redusă.</source>
+        <target>Válaszd ki, melyik hónapban szeretnéd lezárni a hitelt, és milyen gyakran tudsz pluszban fizetni. Kiszámoljuk a szükséges összeget, futamidő-csökkentéssel.</target>
+      </trans-unit>
+      <trans-unit id="target.introEvery" datatype="html">
+        <source>Plătește în plus la fiecare <x id="MONTHS" equiv-text="this.interval()"/> luni</source>
+        <target>Fizess be pluszban <x id="MONTHS" equiv-text="this.interval()"/> havonta</target>
+      </trans-unit>
+      <trans-unit id="target.introMonthly" datatype="html">
+        <source>Plătește în plus în fiecare lună</source>
+        <target>Fizess be pluszban havonta</target>
+      </trans-unit>
+      <trans-unit id="target.introOnce" datatype="html">
+        <source>Plătește o singură dată</source>
+        <target>Fizess be egyszer</target>
+      </trans-unit>
+      <trans-unit id="target.introYearly" datatype="html">
+        <source>Plătește în plus în fiecare an</source>
+        <target>Fizess be pluszban évente</target>
+      </trans-unit>
+      <trans-unit id="target.invalid" datatype="html">
+        <source>Prima plată în plus trebuie să fie înainte de luna țintă.</source>
+        <target>Az első plusz befizetésnek a cél hónap előtt kell lennie.</target>
+      </trans-unit>
+      <trans-unit id="target.month" datatype="html">
+        <source>Luna țintă</source>
+        <target>Cél hónap</target>
+      </trans-unit>
+      <trans-unit id="target.needLoan" datatype="html">
+        <source>Completează mai întâi datele creditului.</source>
+        <target>Előbb töltsd ki a hitel adatait.</target>
+      </trans-unit>
+      <trans-unit id="target.notNeeded" datatype="html">
+        <source>Creditul se termină până atunci și fără plăți în plus.</source>
+        <target>A hitel előtörlesztés nélkül is lejár addig.</target>
+      </trans-unit>
+      <trans-unit id="target.summary" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ r.count }}"/> plăți, în total <x id="INTERPOLATION_1" equiv-text="{{ r.total | money: currency.selected() }}"/>. Termini în <x id="INTERPOLATION_2" equiv-text="{{ endDate(r.comparison.after.totals.months) }}"/>, cu <x id="INTERPOLATION_3" equiv-text="{{ r.comparison.monthsSaved | duration }}"/> mai devreme, și economisești <x id="INTERPOLATION_4" equiv-text="{{ r.comparison.saved | money: currency.selected() }}"/> la dobândă și asigurare.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ r.count }}"/> befizetés, összesen <x id="INTERPOLATION_1" equiv-text="{{ r.total | money: currency.selected() }}"/>. <x id="INTERPOLATION_2" equiv-text="{{ endDate(r.comparison.after.totals.months) }}"/> hónapban végzel, <x id="INTERPOLATION_3" equiv-text="{{ r.comparison.monthsSaved | duration }}"/> korábban, és <x id="INTERPOLATION_4" equiv-text="{{ r.comparison.saved | money: currency.selected() }}"/> kamatot és biztosítást spórolsz.</target>
+      </trans-unit>
+      <trans-unit id="target.title" datatype="html">
+        <source>Până când vrei să termini?</source>
+        <target>Mikorra akarod kifizetni?</target>
+      </trans-unit>
+      <trans-unit id="target.year" datatype="html">
+        <source>Anul țintă</source>
+        <target>Cél év</target>
+      </trans-unit>
       <trans-unit id="theme.dark" datatype="html">
         <source>Întunecată</source>
         <target>Sötét</target>
@@ -1120,6 +1340,10 @@
       <trans-unit id="title.offers" datatype="html">
         <source>Compară oferte · Calculator de credit</source>
         <target>Ajánlatok összehasonlítása · Hitelszimulátor</target>
+      </trans-unit>
+      <trans-unit id="title.refinance" datatype="html">
+        <source>Refinanțare · Calculator de credit</source>
+        <target>Hitelkiváltás · Hitelszimulátor</target>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
         <source>Rambursare anticipată · Calculator de credit</source>

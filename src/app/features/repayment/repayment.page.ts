@@ -14,6 +14,7 @@ import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component'
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
 import { LoanFormComponent } from '../calculator/loan-form.component';
 import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
+import { TargetPlanComponent } from './target-plan.component';
 
 type Which = 'before' | 'after';
 /** How often a repayment repeats, as picked in the form; 'custom' shows a field for the number of months. */
@@ -25,7 +26,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
     EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank,
-    LucidePlus, LucideX],
+    LucidePlus, LucideX, TargetPlanComponent],
   template: `
     <app-page-header
       i18n-title="@@repayment.title" title="Rambursare anticipată"
@@ -38,7 +39,8 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
     <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
       <app-loan-form class="lg:col-start-1 lg:row-start-1" />
 
-        <section class="card lg:col-start-1 lg:row-start-2">
+      <div class="grid gap-6 lg:col-start-1 lg:row-start-2">
+        <section class="card">
           <div class="card-header">
             <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
             <p class="card-description">
@@ -116,6 +118,9 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
             </div>
           </div>
         </section>
+
+        <app-target-plan />
+      </div>
 
       <div class="grid min-w-0 grid-cols-1 gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         @if (result(); as result) {

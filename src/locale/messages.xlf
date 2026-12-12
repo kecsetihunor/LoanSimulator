@@ -41,6 +41,9 @@
       <trans-unit id="nav.offers" datatype="html">
         <source>Compară oferte</source>
       </trans-unit>
+      <trans-unit id="nav.refinance" datatype="html">
+        <source>Refinanțare</source>
+      </trans-unit>
       <trans-unit id="nav.repayment" datatype="html">
         <source>Rambursare anticipată</source>
       </trans-unit>
@@ -338,6 +341,57 @@
       <trans-unit id="form.monthsSuffix" datatype="html">
         <source>luni</source>
       </trans-unit>
+      <trans-unit id="target.afterMonthError" datatype="html">
+        <source>O lună înainte de luna țintă.</source>
+      </trans-unit>
+      <trans-unit id="target.applied" datatype="html">
+        <source>Planul este în formularul de rambursare; rezultatul de alături îl arată.</source>
+      </trans-unit>
+      <trans-unit id="target.apply" datatype="html">
+        <source>Folosește acest plan</source>
+      </trans-unit>
+      <trans-unit id="target.date" datatype="html">
+        <source>Vreau să termin în</source>
+      </trans-unit>
+      <trans-unit id="target.dateHint" datatype="html">
+        <source>Fără plăți în plus, creditul se termină în <x id="INTERPOLATION" equiv-text="{{ range.end }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="target.description" datatype="html">
+        <source>Alege luna în care vrei să achiți creditul și cât de des poți plăti în plus. Calculăm suma necesară, cu perioada redusă.</source>
+      </trans-unit>
+      <trans-unit id="target.introEvery" datatype="html">
+        <source>Plătește în plus la fiecare <x id="MONTHS" equiv-text="this.interval()"/> luni</source>
+      </trans-unit>
+      <trans-unit id="target.introMonthly" datatype="html">
+        <source>Plătește în plus în fiecare lună</source>
+      </trans-unit>
+      <trans-unit id="target.introOnce" datatype="html">
+        <source>Plătește o singură dată</source>
+      </trans-unit>
+      <trans-unit id="target.introYearly" datatype="html">
+        <source>Plătește în plus în fiecare an</source>
+      </trans-unit>
+      <trans-unit id="target.invalid" datatype="html">
+        <source>Prima plată în plus trebuie să fie înainte de luna țintă.</source>
+      </trans-unit>
+      <trans-unit id="target.month" datatype="html">
+        <source>Luna țintă</source>
+      </trans-unit>
+      <trans-unit id="target.needLoan" datatype="html">
+        <source>Completează mai întâi datele creditului.</source>
+      </trans-unit>
+      <trans-unit id="target.notNeeded" datatype="html">
+        <source>Creditul se termină până atunci și fără plăți în plus.</source>
+      </trans-unit>
+      <trans-unit id="target.summary" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ r.count }}"/> plăți, în total <x id="INTERPOLATION_1" equiv-text="{{ r.total | money: currency.selected() }}"/>. Termini în <x id="INTERPOLATION_2" equiv-text="{{ endDate(r.comparison.after.totals.months) }}"/>, cu <x id="INTERPOLATION_3" equiv-text="{{ r.comparison.monthsSaved | duration }}"/> mai devreme, și economisești <x id="INTERPOLATION_4" equiv-text="{{ r.comparison.saved | money: currency.selected() }}"/> la dobândă și asigurare.</source>
+      </trans-unit>
+      <trans-unit id="target.title" datatype="html">
+        <source>Până când vrei să termini?</source>
+      </trans-unit>
+      <trans-unit id="target.year" datatype="html">
+        <source>Anul țintă</source>
+      </trans-unit>
       <trans-unit id="theme.dark" datatype="html">
         <source>Întunecată</source>
       </trans-unit>
@@ -355,6 +409,9 @@
       </trans-unit>
       <trans-unit id="title.offers" datatype="html">
         <source>Compară oferte · Calculator de credit</source>
+      </trans-unit>
+      <trans-unit id="title.refinance" datatype="html">
+        <source>Refinanțare · Calculator de credit</source>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
         <source>Rambursare anticipată · Calculator de credit</source>
@@ -736,6 +793,117 @@
       </trans-unit>
       <trans-unit id="about.repaymentTitle" datatype="html">
         <source>Rambursare anticipată</source>
+      </trans-unit>
+      <trans-unit id="refinance.atEnd" datatype="html">
+        <source>Până la final</source>
+      </trans-unit>
+      <trans-unit id="refinance.balance" datatype="html">
+        <source>Sold rămas</source>
+      </trans-unit>
+      <trans-unit id="refinance.balanceDescription" datatype="html">
+        <source>Din ultimul extras sau din aplicația băncii: soldul rămas și câte rate mai sunt.</source>
+      </trans-unit>
+      <trans-unit id="refinance.balanceTitle" datatype="html">
+        <source>Ce mai ai de plătit</source>
+      </trans-unit>
+      <trans-unit id="refinance.breakEven" datatype="html">
+        <source>Costurile mutării, <x id="INTERPOLATION" equiv-text="{{ r.oneOff | money: currency.selected() }}"/>, se recuperează după <x id="INTERPOLATION_1" equiv-text="{{ r.breakEven | duration }}"/>. Dacă vinzi sau închizi creditul mai devreme, pierzi.</source>
+      </trans-unit>
+      <trans-unit id="refinance.breakEvenShort" datatype="html">
+        <source>Costurile mutării se recuperează după <x id="DURATION" equiv-text="formatDuration(r.breakEven, this.locale)"/>.</source>
+      </trans-unit>
+      <trans-unit id="refinance.chartDescription" datatype="html">
+        <source>Cât ai plătit peste sold după atâta timp, cu costurile mutării incluse.</source>
+      </trans-unit>
+      <trans-unit id="refinance.compareDescription" datatype="html">
+        <source>De azi până la ultima rată. Costul este tot ce plătești peste sold.</source>
+      </trans-unit>
+      <trans-unit id="refinance.compareTitle" datatype="html">
+        <source>Rămâi sau muți</source>
+      </trans-unit>
+      <trans-unit id="refinance.currentDescription" datatype="html">
+        <source>Dobânda de acum și ce mai rămâne din perioada fixă.</source>
+      </trans-unit>
+      <trans-unit id="refinance.currentFixedRate" datatype="html">
+        <source>Dobânda fixă de acum</source>
+      </trans-unit>
+      <trans-unit id="refinance.currentTitle" datatype="html">
+        <source>Creditul actual</source>
+      </trans-unit>
+      <trans-unit id="refinance.description" datatype="html">
+        <source>Compară ce mai ai de plătit la creditul actual cu oferta altei bănci, cu toate costurile mutării: comision de rambursare, evaluare, notar.</source>
+      </trans-unit>
+      <trans-unit id="refinance.earlyFeeHint" datatype="html">
+        <source>Cât cere banca actuală pentru închiderea creditului, din sold. La dobândă variabilă de obicei 0.</source>
+      </trans-unit>
+      <trans-unit id="refinance.earlyOnly" datatype="html">
+        <source>Noul credit iese mai ieftin doar o vreme, din luna <x id="INTERPOLATION" equiv-text="{{ r.breakEven }}"/>; pe toată perioada costă mai mult.</source>
+      </trans-unit>
+      <trans-unit id="refinance.fixedLeft" datatype="html">
+        <source>Luni rămase cu dobândă fixă</source>
+      </trans-unit>
+      <trans-unit id="refinance.grantingFee" datatype="html">
+        <source>Analiză și acordare</source>
+      </trans-unit>
+      <trans-unit id="refinance.incomplete" datatype="html">
+        <source>Completează câmpurile obligatorii pentru comparație.</source>
+      </trans-unit>
+      <trans-unit id="refinance.keep" datatype="html">
+        <source>Rămân</source>
+      </trans-unit>
+      <trans-unit id="refinance.longerHint" datatype="html">
+        <source>Mai lung decât acum: rata scade, dar plătești dobândă mai mult timp.</source>
+      </trans-unit>
+      <trans-unit id="refinance.monthlyFees" datatype="html">
+        <source>Comisioane lunare</source>
+      </trans-unit>
+      <trans-unit id="refinance.monthsLeft" datatype="html">
+        <source>Rate rămase</source>
+      </trans-unit>
+      <trans-unit id="refinance.move" datatype="html">
+        <source>Mut creditul</source>
+      </trans-unit>
+      <trans-unit id="refinance.moveCosts" datatype="html">
+        <source>Costurile mutării, plătite o dată</source>
+      </trans-unit>
+      <trans-unit id="refinance.nextDescription" datatype="html">
+        <source>Pentru soldul rămas, de la noua bancă.</source>
+      </trans-unit>
+      <trans-unit id="refinance.nextMonths" datatype="html">
+        <source>Perioada noului credit</source>
+      </trans-unit>
+      <trans-unit id="refinance.nextTitle" datatype="html">
+        <source>Oferta nouă</source>
+      </trans-unit>
+      <trans-unit id="refinance.notaryFee" datatype="html">
+        <source>Notar</source>
+      </trans-unit>
+      <trans-unit id="refinance.note" datatype="html">
+        <source>Estimare: dobânda variabilă poate urca sau coborî, iar băncile pot cere și alte costuri. Cere oferta scrisă (FISE) și verifică DAE.</source>
+      </trans-unit>
+      <trans-unit id="refinance.notWorth" datatype="html">
+        <source>Nu merită să muți creditul. Te-ar costa în plus</source>
+      </trans-unit>
+      <trans-unit id="refinance.oneOff" datatype="html">
+        <source>Costurile mutării</source>
+      </trans-unit>
+      <trans-unit id="refinance.otherFee" datatype="html">
+        <source>Altele</source>
+      </trans-unit>
+      <trans-unit id="refinance.otherFeeHint" datatype="html">
+        <source>Carte funciară, ipotecă, broker.</source>
+      </trans-unit>
+      <trans-unit id="refinance.title" datatype="html">
+        <source>Refinanțare</source>
+      </trans-unit>
+      <trans-unit id="refinance.totalCost" datatype="html">
+        <source>Cost total</source>
+      </trans-unit>
+      <trans-unit id="refinance.valuationFee" datatype="html">
+        <source>Evaluarea locuinței</source>
+      </trans-unit>
+      <trans-unit id="refinance.worth" datatype="html">
+        <source>Merită să muți creditul. Economisești în total</source>
       </trans-unit>
       <trans-unit id="repayment.add" datatype="html">
         <source>Adaugă o rambursare</source>

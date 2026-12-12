@@ -26,7 +26,7 @@ interface NavLink {
   template: `
     <header class="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-6">
-        <button type="button" class="btn btn-ghost btn-icon -ml-2 md:hidden" (click)="sheetOpen.set(true)"
+        <button type="button" class="btn btn-ghost btn-icon -ml-2 lg:hidden" (click)="sheetOpen.set(true)"
                 i18n-aria-label="@@header.openMenu" aria-label="Deschide meniul" [attr.aria-expanded]="sheetOpen()">
           <svg lucideMenu class="size-5"></svg>
         </button>
@@ -37,16 +37,16 @@ interface NavLink {
           <span i18n="@@app.name">Calculator de credit</span>
         </a>
 
-        <nav class="hidden items-center gap-1 md:flex" i18n-aria-label="@@header.nav" aria-label="Pagini">
+        <nav class="hidden items-center gap-1 lg:flex" i18n-aria-label="@@header.nav" aria-label="Pagini">
           @for (link of links; track link.path) {
             <a [routerLink]="link.path" routerLinkActive="!text-foreground bg-accent" ariaCurrentWhenActive="page"
-               class="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+               class="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {{ link.label }}
             </a>
           }
         </nav>
 
-        <div class="ml-auto hidden items-center gap-1 md:flex">
+        <div class="ml-auto hidden items-center gap-1 lg:flex">
           <button type="button" class="btn btn-ghost btn-sm" [cdkMenuTriggerFor]="currencyMenu"
                   i18n-aria-label="@@header.currency" aria-label="Monedă">
             <span class="num">{{ currency.selected().code }}</span>
@@ -112,7 +112,7 @@ interface NavLink {
     </ng-template>
 
     @if (sheetOpen()) {
-      <div class="fixed inset-0 z-50 md:hidden">
+      <div class="fixed inset-0 z-50 lg:hidden">
         <div class="absolute inset-0 bg-black/50" (click)="sheetOpen.set(false)" aria-hidden="true"></div>
         <aside class="absolute inset-y-0 left-0 flex w-[85%] max-w-xs flex-col gap-6 overflow-y-auto border-r bg-background p-6 shadow-lg"
                role="dialog" aria-modal="true" i18n-aria-label="@@header.menu" aria-label="Meniu"
@@ -194,6 +194,7 @@ export class HeaderComponent {
     { path: '/calculator', label: $localize`:@@nav.calculator:Calculator` },
     { path: '/repayment', label: $localize`:@@nav.repayment:Rambursare anticipată` },
     { path: '/offers', label: $localize`:@@nav.offers:Compară oferte` },
+    { path: '/refinance', label: $localize`:@@nav.refinance:Refinanțare` },
     { path: '/about', label: $localize`:@@nav.about:Despre` }
   ];
 
