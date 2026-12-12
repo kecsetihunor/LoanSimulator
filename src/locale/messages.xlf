@@ -395,6 +395,12 @@
       <trans-unit id="unit.yearsAndMonths" datatype="html">
         <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
       </trans-unit>
+      <trans-unit id="xlsx.scheduleSheetNote" datatype="html">
+        <source>Scadențarul complet este pe foaia „<x id="SHEET" equiv-text="title"/>”.</source>
+      </trans-unit>
+      <trans-unit id="xlsx.summarySheet" datatype="html">
+        <source>Rezumat</source>
+      </trans-unit>
       <trans-unit id="schedule.lastPayment" datatype="html">
         <source>ultima rată în <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></source>
       </trans-unit>
@@ -699,10 +705,10 @@
         <source>Compară oferte</source>
       </trans-unit>
       <trans-unit id="about.pdfText" datatype="html">
-        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</source>
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF sau ca fișier Excel, cu cifrele gata de calcul.</source>
       </trans-unit>
       <trans-unit id="about.pdfTitle" datatype="html">
-        <source>Scadențar și PDF</source>
+        <source>Scadențar, PDF și Excel</source>
       </trans-unit>
       <trans-unit id="about.privacyLink" datatype="html">
         <source>Linkul de partajare conține valorile introduse. Oricine are linkul le poate vedea, așa că trimite-l doar cui vrei.</source>

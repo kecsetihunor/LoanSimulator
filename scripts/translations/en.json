@@ -24,7 +24,8 @@
   "about.offersMethodTitle": "Comparing offers",
   "about.offersText": "Up to four offers from different banks, with their fees, and the cheapest one depending on how long you keep the loan.",
   "about.offersTitle": "Compare offers",
-  "about.pdfText": "See every month or yearly totals, and download the schedule or the offer comparison as a PDF.",
+  "about.pdfText": "See every month or yearly totals, and download the schedule or the offer comparison as a PDF or as an Excel file, with numbers you can calculate with.",
+  "about.pdfTitle": "Schedule, PDF and Excel",
   "about.privacyLink": "A shared link contains the values you entered. Anyone with the link can see them, so send it only to people you choose.",
   "about.privacyLocal": "All calculations run in your browser. There is no account, no calculation server and no visitor tracking.",
   "about.privacySaved": "Only if you accept cookies are the last loan and the offers you entered kept in this browser, so you find them next time. You can delete them in the browser settings.",
@@ -74,5 +75,7 @@
   "repayment.untilHint": "Empty means until the loan ends.",
   "repayment.untilPlaceholder": "until the end",
   "repayment.yearly": "Yearly",
-  "repayment.yearlyAmount": "Extra per year"
+  "repayment.yearlyAmount": "Extra per year",
+  "xlsx.scheduleSheetNote": "The full schedule is on the “{SHEET}” sheet.",
+  "xlsx.summarySheet": "Summary"
 }

@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { LoanStore } from '@core/loan/loan-store';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
+import { DownloadXlsxService } from '@core/services/download-xlsx.service';
 import { clearCookies } from '@app/testing/clear-cookies';
 import { AboutPage } from './about/about.page';
 import { CalculatorPage } from './calculator/calculator.page';
@@ -16,13 +17,14 @@ const text = (el: Element) => el.textContent!.replace(/[ \t\r\n]+/g, ' ').trim()
 async function render<T>(page: new (...args: any[]) => T) {
   TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'ro' }, provideRouter([])] });
   const download = vi.spyOn(TestBed.inject(DownloadPdfService), 'download').mockResolvedValue();
+  const excel = vi.spyOn(TestBed.inject(DownloadXlsxService), 'download').mockResolvedValue();
   const fixture = TestBed.createComponent(page);
   await fixture.whenStable();
   const el: HTMLElement = fixture.nativeElement;
   const store = TestBed.inject(LoanStore);
   const settle = () => fixture.whenStable();
   const button = (label: string) => [...el.querySelectorAll('button')].find(b => (b.getAttribute('aria-label') ?? text(b)) === label)!;
-  return { fixture, el, store, settle, button, download };
+  return { fixture, el, store, settle, button, download, excel };
 }
 
 describe('CalculatorPage', () => {
@@ -75,6 +77,7 @@ describe('CalculatorPage', () => {
     expect(el.querySelector('app-compare-table')).not.toBeNull();
     expect(el.querySelector('app-schedule-table')).toBeNull();
     expect(button('PDF')).toBeUndefined();
+    expect(button('Excel')).toBeUndefined();
     expect(text(el.querySelector('app-compare-table tbody tr')!)).toContain('+443,95');
   });
 
@@ -100,10 +103,25 @@ describe('CalculatorPage', () => {
     expect(download.mock.lastCall![0].type).toBe('annuity');
     expect(download.mock.lastCall![0].schedule.rows).toHaveLength(300);
   });
+
+  it('downloads the same schedule as an Excel file', async () => {
+    const { button, download, excel } = await render(CalculatorPage);
+    button('Excel').click();
+    button('PDF').click();
+    expect(excel).toHaveBeenCalledOnce();
+    expect(excel.mock.lastCall![0]).toEqual(download.mock.lastCall![0]);
+  });
 });
 
 describe('RepaymentPage', () => {
   beforeEach(() => clearCookies());
+
+  it('downloads the schedule with the early repayment as an Excel file', async () => {
+    const { button, excel } = await render(RepaymentPage);
+    button('Excel').click();
+    expect(excel).toHaveBeenCalledOnce();
+    expect(excel.mock.lastCall![0].schedule.totals.extra).toBeGreaterThan(0);
+  });
 
   it('shows what an early repayment saves when the term is reduced', async () => {
     const { el } = await render(RepaymentPage);
@@ -285,7 +303,13 @@ describe('OffersPage', () => {
   it('downloads the comparison as a PDF report', async () => {
     const { button } = await render(OffersPage);
     const report = vi.spyOn(TestBed.inject(DownloadPdfService), 'downloadReport').mockResolvedValue();
+    const excel = vi.spyOn(TestBed.inject(DownloadXlsxService), 'downloadReport').mockResolvedValue();
     button('PDF').click();
+    button('Excel').click();
+    // The spreadsheet gets the same report, with the numbers behind the amounts.
+    expect(excel.mock.lastCall).toEqual(report.mock.lastCall);
+    const amount = report.mock.lastCall![2][0].details![0][1];
+    expect(typeof amount === 'object' && amount.format).toBe('money');
     expect(report).toHaveBeenCalledOnce();
     const [name, title, sections] = report.mock.lastCall!;
     expect([name, title]).toEqual(['offers', 'Compară oferte']);

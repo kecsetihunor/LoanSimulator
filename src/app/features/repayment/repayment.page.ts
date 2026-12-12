@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucidePiggyBank, LucidePlus, LucideX } from '@lucide/angular';
+import { LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucidePlus, LucideX } from '@lucide/angular';
 import { RepaymentEffect, RepaymentType, ScheduleRow, compareRepayment } from '@core/loan/loan-engine';
 import { LoanStore, MAX_REPAYMENTS, RepaymentEvery, RepaymentField, RepaymentItem, invalidRepaymentFields } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
+import { DownloadXlsxService } from '@core/services/download-xlsx.service';
 import { DurationPipe, MoneyPipe, PercentPipe, formatPaymentMonth } from '@app/shared/format/format';
 import { EmptyStateComponent } from '@app/shared/ui/empty-state.component';
 import { NumberFieldComponent } from '@app/shared/ui/number-field.component';
@@ -23,7 +24,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
-    EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucidePiggyBank,
+    EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank,
     LucidePlus, LucideX],
   template: `
     <app-page-header
@@ -218,10 +219,16 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
             <section class="card">
               <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
                 <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
-                <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
-                  <svg lucideFileDown></svg>
-                  <span>PDF</span>
-                </button>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
+                    <svg lucideFileDown></svg>
+                    <span>PDF</span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="downloadXlsx()">
+                    <svg lucideFileSpreadsheet></svg>
+                    <span>Excel</span>
+                  </button>
+                </div>
                 <div class="col-span-2">
                   <app-segmented [options]="whichOptions" [(value)]="which" i18n-label="@@repayment.whichSchedule" label="Scadențar afișat" />
                 </div>
@@ -244,6 +251,7 @@ export class RepaymentPage {
   protected readonly store = inject(LoanStore);
   protected readonly currency = inject(CurrencyService);
   private readonly pdf = inject(DownloadPdfService);
+  private readonly xlsx = inject(DownloadXlsxService);
   private readonly locale = inject(LOCALE_ID);
   protected readonly repayment = this.store.repayment;
   protected readonly which = signal<Which>('after');
@@ -327,13 +335,20 @@ export class RepaymentPage {
   });
 
   protected downloadPdf(): void {
+    this.pdf.download(this.exportRequest());
+  }
+
+  protected downloadXlsx(): void {
+    this.xlsx.download(this.exportRequest());
+  }
+
+  private exportRequest() {
     const result = this.result()!;
-    const which = this.which();
-    this.pdf.download({
+    return {
       terms: this.store.terms()!,
       type: this.repayment().type,
-      schedule: which === 'after' ? result.after : result.before,
+      schedule: this.which() === 'after' ? result.after : result.before,
       start: this.store.loan().startMonth
-    });
+    };
   }
 }

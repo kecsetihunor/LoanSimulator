@@ -27,8 +27,8 @@
   "about.offersMethodTitle": "Ajánlatok összehasonlítása",
   "about.offersText": "Legfeljebb négy banki ajánlat díjakkal együtt, és hogy melyik a legolcsóbb attól függően, meddig tartod meg a hitelt.",
   "about.offersTitle": "Ajánlatok összehasonlítása",
-  "about.pdfText": "Nézd meg hónapról hónapra vagy évente összesítve, és töltsd le az ütemtervet vagy az ajánlatok összehasonlítását PDF-ben.",
-  "about.pdfTitle": "Törlesztési ütemterv és PDF",
+  "about.pdfText": "Nézd meg hónapról hónapra vagy évente összesítve, és töltsd le az ütemtervet vagy az ajánlatok összehasonlítását PDF-ben vagy Excel-fájlként, amelyben a számokkal tovább lehet számolni.",
+  "about.pdfTitle": "Törlesztési ütemterv, PDF és Excel",
   "about.privacyLink": "A megosztási link tartalmazza a beírt értékeket. Bárki láthatja őket, akinél a link van, ezért csak annak küldd el, akinek szeretnéd.",
   "about.privacyLocal": "Minden számítás a böngésződben történik. Nincs felhasználói fiók, számítási szerver vagy látogatottsági statisztika.",
   "about.privacySaved": "Csak ha elfogadod a sütiket, akkor marad meg ebben a böngészőben az utolsó hitel és a beírt ajánlatok, hogy legközelebb is megtaláld őket. A böngésző beállításaiban törölheted őket.",
@@ -292,5 +292,7 @@
   "unit.year.few": "év",
   "unit.year.one": "év",
   "unit.year.other": "év",
-  "unit.yearsAndMonths": "{YEARS} és {MONTHS}"
+  "unit.yearsAndMonths": "{YEARS} és {MONTHS}",
+  "xlsx.scheduleSheetNote": "A teljes ütemterv a(z) „{SHEET}” munkalapon van.",
+  "xlsx.summarySheet": "Összefoglaló"
 }

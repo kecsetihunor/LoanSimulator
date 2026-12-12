@@ -114,12 +114,12 @@
         <target>Ajánlatok összehasonlítása</target>
       </trans-unit>
       <trans-unit id="about.pdfText" datatype="html">
-        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</source>
-        <target>Nézd meg hónapról hónapra vagy évente összesítve, és töltsd le az ütemtervet vagy az ajánlatok összehasonlítását PDF-ben.</target>
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF sau ca fișier Excel, cu cifrele gata de calcul.</source>
+        <target>Nézd meg hónapról hónapra vagy évente összesítve, és töltsd le az ütemtervet vagy az ajánlatok összehasonlítását PDF-ben vagy Excel-fájlként, amelyben a számokkal tovább lehet számolni.</target>
       </trans-unit>
       <trans-unit id="about.pdfTitle" datatype="html">
-        <source>Scadențar și PDF</source>
-        <target>Törlesztési ütemterv és PDF</target>
+        <source>Scadențar, PDF și Excel</source>
+        <target>Törlesztési ütemterv, PDF és Excel</target>
       </trans-unit>
       <trans-unit id="about.privacyLink" datatype="html">
         <source>Linkul de partajare conține valorile introduse. Oricine are linkul le poate vedea, așa că trimite-l doar cui vrei.</source>
@@ -1172,6 +1172,14 @@
       <trans-unit id="unit.yearsAndMonths" datatype="html">
         <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
         <target><x id="YEARS" equiv-text="y"/> és <x id="MONTHS" equiv-text="m"/></target>
+      </trans-unit>
+      <trans-unit id="xlsx.scheduleSheetNote" datatype="html">
+        <source>Scadențarul complet este pe foaia „<x id="SHEET" equiv-text="title"/>”.</source>
+        <target>A teljes ütemterv a(z) „<x id="SHEET" equiv-text="title"/>” munkalapon van.</target>
+      </trans-unit>
+      <trans-unit id="xlsx.summarySheet" datatype="html">
+        <source>Rezumat</source>
+        <target>Összefoglaló</target>
       </trans-unit>
     </body>
   </file>

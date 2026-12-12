@@ -1,27 +1,9 @@
 import { Injectable, LOCALE_ID, inject } from '@angular/core';
-import { LoanTerms, RepaymentType, Schedule } from '@core/loan/loan-engine';
-import { formatMonths, formatPaymentMonth } from '@app/shared/format/format';
 import { CurrencyService } from './currency.service';
+import { ReportCell, ReportSection, ScheduleRequest, cellText, scheduleReport } from './report';
 
-export interface PdfRequest {
-  terms: LoanTerms;
-  type: RepaymentType;
-  schedule: Schedule;
-  /** Month of the first payment ("2027-01"), for a date column. */
-  start?: string | null;
-}
-
-/**
- * A titled block of a report: label/value pairs, a line of text, or a table whose first column is text and the rest
- * numbers. `highlight` sets the text apart as the report's conclusion.
- */
-export interface PdfSection {
-  title: string;
-  text?: string;
-  highlight?: boolean;
-  details?: [string, string][];
-  table?: { headers: string[]; rows: string[][] };
-}
+export type PdfRequest = ScheduleRequest;
+export type PdfSection = ReportSection;
 
 /**
  * HunorLab colours (hunorlab-brand tokens). The page is the light theme, so it prints well; the band at the top is the
@@ -86,88 +68,33 @@ export class DownloadPdfService {
       if (section.details) content.push(this.detailGrid(section.details));
       if (section.table) {
         const { headers, rows } = section.table;
-        content.push(this.table(headers, rows.map(row => row.map((text, i) => this.cell(text, i === 0)))));
+        content.push(this.table(headers, rows.map(row => row.map((cell, i) => this.cell(cellText(cell), i === 0)))));
       }
     }
     return this.page(title, content);
   }
 
   /** The PDF content; separate from download() so it can be tested. */
-  definition({ terms, type, schedule, start }: PdfRequest): any {
-    const symbol = this.currencies.selected().symbol;
-    const number = new Intl.NumberFormat(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const n = (value: number) => number.format(value);
-    const money = (value: number) => `${n(value)} ${symbol}`;
-    const percent = (value: number) => `${value.toLocaleString(this.locale)}%`;
-    const months = (value: number) => formatMonths(value, this.locale);
-    const hasInsurance = terms.insuranceRate != null;
-    const hasExtra = schedule.rows.some(r => r.extra > 0) || schedule.totals.extra > 0;
-    const typeLabel = type === 'annuity' ? $localize`:@@type.annuity:Rate egale` : $localize`:@@type.linear:Rate descrescătoare`;
-    const apr = `${(schedule.totals.apr * 100).toLocaleString(this.locale, { maximumFractionDigits: 2 })}%`;
-
-    const tiles: [string, string][] = [
-      [$localize`:@@calculator.firstPayment:Prima rată`, money(schedule.totals.firstPayment)],
-      [$localize`:@@summary.interest:Dobândă totală`, money(schedule.totals.interest)],
-      [$localize`:@@summary.total:Total de plată`, money(schedule.totals.paid)],
-      [$localize`:@@summary.apr:DAE estimată`, apr]
-    ];
-
-    const details: [string, string][] = [
-      [$localize`:@@pdf.amount:Suma creditului`, money(terms.amount)],
-      [$localize`:@@pdf.period:Perioada`, months(terms.months)]
-    ];
-    if (terms.variable && terms.variable.fixedMonths < terms.months) {
-      details.push([$localize`:@@pdf.fixedRate:Dobândă fixă`, `${percent(terms.annualRate)} (${$localize`:@@pdf.firstMonths:primele ${months(terms.variable.fixedMonths)}:MONTHS:`})`]);
-      details.push([$localize`:@@pdf.variableRate:Dobândă variabilă`, `${percent(terms.variable.annualRate)} (${$localize`:@@pdf.restMonths:restul de ${months(terms.months - terms.variable.fixedMonths)}:MONTHS:`})`]);
-    } else {
-      details.push([$localize`:@@pdf.rate:Dobândă`, percent(terms.annualRate)]);
-    }
-    if (hasInsurance) {
-      details.push([$localize`:@@pdf.insurance:Asigurare de viață (lunar)`, percent(terms.insuranceRate!)]);
-    }
-    details.push([$localize`:@@pdf.type:Tip rate`, typeLabel]);
-    if (hasExtra) {
-      details.push([$localize`:@@pdf.extra:Rambursare anticipată`, money(schedule.totals.extra)]);
-    }
-
-    const headers = [
-      $localize`:@@schedule.month:Luna`,
-      ...(start ? [$localize`:@@schedule.date:Data`] : []),
-      $localize`:@@schedule.payment:Rată`, $localize`:@@schedule.principal:Principal`,
-      $localize`:@@schedule.interest:Dobândă`,
-      ...(hasInsurance ? [$localize`:@@schedule.insurance:Asigurare`] : []),
-      ...(hasExtra ? [$localize`:@@schedule.extra:Rambursare`] : []),
-      $localize`:@@schedule.balance:Sold rămas`
-    ];
-    /** Month, and the date when known, are text on the left; the rest are amounts. */
-    const textColumns = start ? 2 : 1;
-    const rows = schedule.rows.map(row => [
-      this.cell(String(row.month), true),
-      ...(start ? [this.cell(formatPaymentMonth(start, row.month, this.locale), true)] : []),
-      this.cell(n(row.payment)), this.cell(n(row.principal)), this.cell(n(row.interest)),
-      ...(hasInsurance ? [this.cell(n(row.insurance ?? 0))] : []),
+  definition(request: PdfRequest): any {
+    const report = scheduleReport(request, this.locale, this.currencies.selected().symbol);
+    const { textColumns, extraColumn } = report;
+    const cells = (row: ReportCell[]) => row.map((cell, i) => this.cell(cellText(cell), i < textColumns));
+    const rows = report.rows.map(row => {
+      const out = cells(row);
       // Early repayments stand out in the brand colour, as on the site.
-      ...(hasExtra ? [row.extra ? { ...this.cell(n(row.extra)), bold: true, color: C.amberText } : this.cell('')] : []),
-      this.cell(n(row.remainingBalance))
-    ]);
-    const t = schedule.totals;
-    const totals = [
-      this.cell($localize`:@@pdf.totalRow:Total`, true),
-      ...(start ? [this.cell('', true)] : []),
-      this.cell(n(t.payments)), this.cell(n(t.principal)), this.cell(n(t.interest)),
-      ...(hasInsurance ? [this.cell(n(t.insurance))] : []),
-      ...(hasExtra ? [this.cell(n(t.extra))] : []),
-      this.cell('')
-    ].map(cell => ({ ...cell, bold: true }));
+      if (extraColumn >= 0 && cellText(row[extraColumn])) out[extraColumn] = { ...out[extraColumn], bold: true, color: C.amberText };
+      return out;
+    });
+    const totals = cells(report.totals).map(cell => ({ ...cell, bold: true }));
 
     return this.page($localize`:@@calculator.scheduleTitle:Scadențar`, [
-      { text: typeLabel, font: 'Display', bold: true, fontSize: 20, color: C.ink, margin: [0, 0, 0, 2] },
-      { text: `${money(terms.amount)} · ${months(terms.months)}`, color: C.muted, fontSize: 10, margin: [0, 0, 0, 14] },
-      this.tiles(tiles),
+      { text: report.typeLabel, font: 'Display', bold: true, fontSize: 20, color: C.ink, margin: [0, 0, 0, 2] },
+      { text: report.summary, color: C.muted, fontSize: 10, margin: [0, 0, 0, 14] },
+      this.tiles(report.tiles),
       this.heading($localize`:@@pdf.title:Detalii credit`, true),
-      this.detailGrid(details),
+      this.detailGrid(report.details),
       this.heading($localize`:@@calculator.scheduleTitle:Scadențar`, true),
-      this.table(headers, rows, totals, textColumns)
+      this.table(report.headers, rows, totals, textColumns)
     ]);
   }
 
@@ -235,7 +162,7 @@ export class DownloadPdfService {
   }
 
   /** The key figures as tiles; the first one is filled with the brand amber. */
-  private tiles(items: [string, string][]): any {
+  private tiles(items: [string, ReportCell][]): any {
     return {
       columns: items.map(([label, value], i) => ({
         table: {
@@ -243,7 +170,7 @@ export class DownloadPdfService {
           body: [[{
             stack: [
               { text: label, fontSize: 7.5, color: i === 0 ? C.ink : C.muted },
-              { text: value, font: 'Mono', bold: true, fontSize: 11.5, noWrap: true, color: C.ink, margin: [0, 5, 0, 0] }
+              { text: cellText(value), font: 'Mono', bold: true, fontSize: 11.5, noWrap: true, color: C.ink, margin: [0, 5, 0, 0] }
             ],
             fillColor: i === 0 ? C.amber : C.ground,
             margin: [9, 8, 9, 9]
@@ -260,13 +187,13 @@ export class DownloadPdfService {
   }
 
   /** Label/value pairs in two columns, with hairlines between the lines. */
-  private detailGrid(details: [string, string][]): any {
+  private detailGrid(details: [string, ReportCell][]): any {
     const half = Math.ceil(details.length / 2);
-    const column = (pairs: [string, string][]) => ({
+    const column = (pairs: [string, ReportCell][]) => ({
       table: {
         widths: ['*', 'auto'],
         // Amounts and rates in the mono font, as on the site; words stay in Inter.
-        body: pairs.map(([label, value]) => [{ text: label, color: C.muted }, { text: value, alignment: 'right', ...(AMOUNT.test(value) ? { font: 'Mono' } : { bold: true }) }])
+        body: pairs.map(([label, value]) => [{ text: label, color: C.muted }, { text: cellText(value), alignment: 'right', ...(AMOUNT.test(cellText(value)) ? { font: 'Mono' } : { bold: true }) }])
       },
       layout: {
         hLineWidth: (i: number, node: any) => (i === 0 || i === node.table.body.length ? 0 : 0.5),

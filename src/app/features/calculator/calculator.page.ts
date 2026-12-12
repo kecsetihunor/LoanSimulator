@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucidePiggyBank, LucideTrendingDown } from '@lucide/angular';
+import { LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucideTrendingDown } from '@lucide/angular';
 import { RepaymentType, Schedule, buildSchedule } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
+import { DownloadXlsxService } from '@core/services/download-xlsx.service';
 import { DurationPipe, MoneyPipe, PercentPipe, formatPaymentMonth } from '@app/shared/format/format';
 import { ScheduleTableComponent } from '@app/shared/ui/schedule-table.component';
 import { SegmentedComponent, SegmentOption } from '@app/shared/ui/segmented.component';
@@ -28,7 +29,7 @@ interface Option {
   selector: 'app-calculator-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucideFileDown, LucidePiggyBank, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
+    LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
   template: `
     <app-page-header
       i18n-title="@@calculator.title" title="Calculator de credit"
@@ -116,10 +117,16 @@ interface Option {
                 </p>
               </div>
               @if (type() !== 'compare') {
-              <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
-                <svg lucideFileDown></svg>
-                <span>PDF</span>
-              </button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
+                  <svg lucideFileDown></svg>
+                  <span>PDF</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" (click)="downloadXlsx()">
+                  <svg lucideFileSpreadsheet></svg>
+                  <span>Excel</span>
+                </button>
+              </div>
               }
               <div class="col-span-2">
                 <app-segmented [options]="scheduleOptions" [(value)]="type" i18n-label="@@calculator.scheduleType" label="Tip de rate" />
@@ -143,6 +150,7 @@ interface Option {
 export class CalculatorPage {
   private readonly store = inject(LoanStore);
   private readonly pdf = inject(DownloadPdfService);
+  private readonly xlsx = inject(DownloadXlsxService);
   protected readonly currency = inject(CurrencyService);
 
   private readonly locale = inject(LOCALE_ID);
@@ -199,7 +207,15 @@ export class CalculatorPage {
   });
 
   protected downloadPdf(): void {
+    this.pdf.download(this.exportRequest());
+  }
+
+  protected downloadXlsx(): void {
+    this.xlsx.download(this.exportRequest());
+  }
+
+  private exportRequest() {
     const { type, schedule } = this.selected();
-    this.pdf.download({ terms: this.store.terms()!, type, schedule, start: this.start() });
+    return { terms: this.store.terms()!, type, schedule, start: this.start() };
   }
 }

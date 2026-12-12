@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, LOCALE_ID, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LucideCalculator, LucideChevronDown, LucideChevronUp, LucideFileDown, LucidePlus, LucideRotateCcw, LucideTrendingDown, LucideX } from '@lucide/angular';
-import { DownloadPdfService, PdfSection } from '@core/services/download-pdf.service';
+import { LucideCalculator, LucideChevronDown, LucideChevronUp, LucideFileDown, LucideFileSpreadsheet, LucidePlus, LucideRotateCcw, LucideTrendingDown, LucideX } from '@lucide/angular';
+import { DownloadPdfService } from '@core/services/download-pdf.service';
+import { DownloadXlsxService } from '@core/services/download-xlsx.service';
+import { ReportCell, ReportSection } from '@core/services/report';
 import { ShareButtonComponent } from '@app/shared/ui/share-button.component';
 import { RepaymentType } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
@@ -42,7 +44,7 @@ interface DetailRow {
   selector: 'app-offers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, ShareButtonComponent, MoneyPipe, PercentPipe, DurationPipe,
-    LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown, LucideChevronDown, LucideChevronUp, LucideCalculator, LucideFileDown],
+    LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown, LucideChevronDown, LucideChevronUp, LucideCalculator, LucideFileDown, LucideFileSpreadsheet],
   template: `
     <app-page-header
       i18n-title="@@offers.title" title="Compară oferte"
@@ -197,6 +199,10 @@ interface DetailRow {
                 <svg lucideFileDown></svg>
                 <span>PDF</span>
               </button>
+              <button type="button" class="btn btn-outline btn-sm" (click)="downloadXlsx()">
+                <svg lucideFileSpreadsheet></svg>
+                <span>Excel</span>
+              </button>
             </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span class="text-sm text-muted-foreground" i18n="@@offers.horizonQuestion">Cât timp păstrezi creditul?</span>
@@ -350,6 +356,7 @@ export class OffersPage {
   protected readonly fixedRateLabel = $localize`:@@form.fixedRate:Dobânda fixă`;
   private readonly router = inject(Router);
   private readonly pdf = inject(DownloadPdfService);
+  private readonly xlsx = inject(DownloadXlsxService);
   private readonly money = new MoneyPipe();
   private readonly percent = new PercentPipe();
   protected readonly expandLabel = $localize`:@@offers.expand:Arată câmpurile`;
@@ -423,15 +430,26 @@ export class OffersPage {
   }
 
   protected downloadPdf(): void {
+    this.pdf.downloadReport('offers', $localize`:@@offers.title:Compară oferte`, this.reportSections());
+  }
+
+  protected downloadXlsx(): void {
+    this.xlsx.downloadReport('offers', $localize`:@@offers.title:Compară oferte`, this.reportSections());
+  }
+
+  /** The comparison for the PDF and the spreadsheet; amounts and rates carry their numbers for Excel. */
+  private reportSections(): ReportSection[] {
     const items = this.ready();
     const symbol = this.currency.selected();
     const money = (v: number) => this.money.transform(v, symbol);
+    const moneyCell = (v: number): ReportCell => ({ text: money(v), value: v, format: 'money' });
+    const percentCell = (v: number): ReportCell => ({ text: this.percent.transform(v), value: v, format: 'percent' });
     const v = this.verdict();
-    const sections: PdfSection[] = [
+    return [
       {
         title: $localize`:@@offers.loanTitle:Creditul`,
         details: [
-          [$localize`:@@pdf.amount:Suma creditului`, money(this.loan().amount!)],
+          [$localize`:@@pdf.amount:Suma creditului`, moneyCell(this.loan().amount!)],
           [$localize`:@@pdf.period:Perioada`, formatDuration(this.months()!, this.locale)],
           [$localize`:@@pdf.type:Tip rate`, this.typeOptions.find(o => o.value === this.offers.type())!.label]
         ]
@@ -450,7 +468,7 @@ export class OffersPage {
         title: $localize`:@@offers.detailsTitle:Detalii`,
         table: {
           headers: ['', ...items.map(i => i.name)],
-          rows: this.details().map(r => [r.label, ...r.values.map(x => r.format === 'percent' ? this.percent.transform(x) : money(x))])
+          rows: this.details().map(r => [r.label, ...r.values.map(x => r.format === 'percent' ? percentCell(x) : moneyCell(x))])
         }
       },
       {
@@ -458,11 +476,10 @@ export class OffersPage {
         text: $localize`:@@offers.cost:Cost (dobândă, asigurare, comisioane)`,
         table: {
           headers: ['', ...items.map(i => i.name)],
-          rows: this.chart().map(g => [g.label, ...g.bars.map(b => money(b.cost))])
+          rows: this.chart().map(g => [g.label, ...g.bars.map(b => moneyCell(b.cost))])
         }
       }
     ];
-    this.pdf.downloadReport('offers', $localize`:@@offers.title:Compară oferte`, sections);
   }
 
   protected readonly missingText = $localize`:@@offers.missing:Obligatoriu ca să apară în rezultat.`;

@@ -526,6 +526,14 @@
         <source><x id="YEARS" equiv-text="y"/> și <x id="MONTHS" equiv-text="m"/></source>
         <target><x id="YEARS" equiv-text="y"/> and <x id="MONTHS" equiv-text="m"/></target>
       </trans-unit>
+      <trans-unit id="xlsx.scheduleSheetNote" datatype="html">
+        <source>Scadențarul complet este pe foaia „<x id="SHEET" equiv-text="title"/>”.</source>
+        <target>The full schedule is on the “<x id="SHEET" equiv-text="title"/>” sheet.</target>
+      </trans-unit>
+      <trans-unit id="xlsx.summarySheet" datatype="html">
+        <source>Rezumat</source>
+        <target>Summary</target>
+      </trans-unit>
       <trans-unit id="schedule.lastPayment" datatype="html">
         <source>ultima rată în <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></source>
         <target>last payment in <x id="INTERPOLATION" equiv-text="{{ lastPayment() }}"/></target>
@@ -931,12 +939,12 @@
         <target>Compare offers</target>
       </trans-unit>
       <trans-unit id="about.pdfText" datatype="html">
-        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</source>
-        <target>See every month or yearly totals, and download the schedule or the offer comparison as a PDF.</target>
+        <source>Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF sau ca fișier Excel, cu cifrele gata de calcul.</source>
+        <target>See every month or yearly totals, and download the schedule or the offer comparison as a PDF or as an Excel file, with numbers you can calculate with.</target>
       </trans-unit>
       <trans-unit id="about.pdfTitle" datatype="html">
-        <source>Scadențar și PDF</source>
-        <target>Schedule and PDF</target>
+        <source>Scadențar, PDF și Excel</source>
+        <target>Schedule, PDF and Excel</target>
       </trans-unit>
       <trans-unit id="about.privacyLink" datatype="html">
         <source>Linkul de partajare conține valorile introduse. Oricine are linkul le poate vedea, așa că trimite-l doar cui vrei.</source>

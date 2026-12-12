@@ -55,9 +55,9 @@ import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
       <div class="card gap-3">
         <div class="card-header">
           <svg lucideFileDown class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.pdfTitle">Scadențar și PDF</h2>
+          <h2 class="card-title" i18n="@@about.pdfTitle">Scadențar, PDF și Excel</h2>
         </div>
-        <p class="card-content text-sm text-muted-foreground" i18n="@@about.pdfText">Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF.</p>
+        <p class="card-content text-sm text-muted-foreground" i18n="@@about.pdfText">Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF sau ca fișier Excel, cu cifrele gata de calcul.</p>
       </div>
       <div class="card gap-3">
         <div class="card-header">
