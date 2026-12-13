@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page in Romanian (/), Hungarian (/hu/) and English (/en/); keep in step with src/app/app.routes.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://loan.hunorlab.com/calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/calculator"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/calculator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/calculator"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/hu/calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/calculator"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/calculator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/calculator"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/en/calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/calculator"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/calculator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/calculator"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/repayment</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/repayment"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/repayment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/repayment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/repayment"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/hu/repayment</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/repayment"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/repayment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/repayment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/repayment"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/en/repayment</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/repayment"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/repayment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/repayment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/repayment"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/offers</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/offers"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/offers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/offers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/offers"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/hu/offers</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/offers"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/offers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/offers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/offers"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/en/offers</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/offers"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/offers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/offers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/offers"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/refinance</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/refinance"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/refinance"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/refinance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/refinance"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/hu/refinance</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/refinance"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/refinance"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/refinance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/refinance"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/en/refinance</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/refinance"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/refinance"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/refinance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/refinance"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/about</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/about"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/hu/about</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/about"/>
+  </url>
+  <url>
+    <loc>https://loan.hunorlab.com/en/about</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://loan.hunorlab.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://loan.hunorlab.com/hu/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loan.hunorlab.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loan.hunorlab.com/about"/>
+  </url>
+</urlset>
