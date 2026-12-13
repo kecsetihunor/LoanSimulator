@@ -19,7 +19,7 @@
       </trans-unit>
       <trans-unit id="about.description" datatype="html">
         <source>Calculator de credit te ajută să înțelegi cât te costă un credit și cum îl poți plăti mai ieftin. Totul se calculează în browser; nu trimitem datele tale nicăieri.</source>
-        <target>A Hitelszimulátor segít megérteni, mennyibe kerül egy hitel, és hogyan fizetheted vissza olcsóbban. Minden a böngésződben számolódik; az adataidat nem küldjük el sehova.</target>
+        <target>A Hitelkalkulátor segít megérteni, mennyibe kerül egy hitel, és hogyan fizetheted vissza olcsóbban. Minden a böngésződben számolódik; az adataidat nem küldjük el sehova.</target>
       </trans-unit>
       <trans-unit id="about.differenceDates" datatype="html">
         <source>Data primei rate și a tragerii creditului pot face ca prima lună să aibă mai multe sau mai puține zile de dobândă.</source>
@@ -247,7 +247,7 @@
       </trans-unit>
       <trans-unit id="app.name" datatype="html">
         <source>Calculator de credit</source>
-        <target>Hitelszimulátor</target>
+        <target>Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="calculator.cheaper" datatype="html">
         <source>Mai ieftin</source>
@@ -1331,23 +1331,23 @@
       </trans-unit>
       <trans-unit id="title.about" datatype="html">
         <source>Despre · Calculator de credit</source>
-        <target>Rólunk · Hitelszimulátor</target>
+        <target>Rólunk · Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="title.calculator" datatype="html">
         <source>Calculator de credit</source>
-        <target>Hitelkalkulátor · Hitelszimulátor</target>
+        <target>Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="title.offers" datatype="html">
         <source>Compară oferte · Calculator de credit</source>
-        <target>Ajánlatok összehasonlítása · Hitelszimulátor</target>
+        <target>Ajánlatok összehasonlítása · Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="title.refinance" datatype="html">
         <source>Refinanțare · Calculator de credit</source>
-        <target>Hitelkiváltás · Hitelszimulátor</target>
+        <target>Hitelkiváltás · Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="title.repayment" datatype="html">
         <source>Rambursare anticipată · Calculator de credit</source>
-        <target>Előtörlesztés · Hitelszimulátor</target>
+        <target>Előtörlesztés · Hitelkalkulátor</target>
       </trans-unit>
       <trans-unit id="type.annuity" datatype="html">
         <source>Rate egale</source>

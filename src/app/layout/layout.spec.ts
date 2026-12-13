@@ -48,14 +48,14 @@ describe('HeaderComponent', () => {
     expect(languages[0].getAttribute('aria-current')).toBe('true');
   });
 
-  it('changes the currency from the mobile menu', async () => {
-    const { el, fixture, open } = await setup();
+  it('keeps the currency in the top bar on phones too, not repeated in the mobile menu', async () => {
+    const { el, open } = await setup();
+    const trigger = el.querySelector<HTMLButtonElement>('header button[aria-label="Monedă"]')!;
+    expect(trigger.closest('.hidden')).toBeNull();
+    expect(trigger.textContent).toContain(TestBed.inject(CurrencyService).selected().code);
     await open();
-    const eur = [...el.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(b => b.textContent!.trim() === 'EUR')!;
-    eur.click();
-    await fixture.whenStable();
-    expect(TestBed.inject(CurrencyService).selected().code).toBe('EUR');
-    expect(eur.getAttribute('aria-pressed')).toBe('true');
+    const codes = [...el.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].map(b => b.textContent!.trim());
+    expect(codes).not.toContain('EUR');
   });
 
   it('closes the mobile menu on Escape and after navigating', async () => {

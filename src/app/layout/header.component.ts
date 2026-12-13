@@ -16,7 +16,8 @@ interface NavLink {
   label: string;
 }
 
-/** Sticky top bar: pages on the left, currency, language and theme on the right; a slide-in menu on phones. */
+/** Sticky top bar: pages on the left, currency, language and theme on the right (on phones too, as on the finance
+ * dashboard); on phones the pages, the language and the theme are also in a slide-in menu. */
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,10 +32,10 @@ interface NavLink {
           <svg lucideMenu class="size-5"></svg>
         </button>
 
-        <a routerLink="/" class="mr-4 flex items-center gap-2 font-display font-bold">
+        <a routerLink="/" class="mr-1 flex min-w-0 items-center gap-1.5 font-display font-bold sm:mr-4 sm:gap-2">
           <!-- HunorLab app icon (hunorlab-brand): the amber mark on its ground tile, readable on both themes. -->
           <svg class="size-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E1116"/><g transform="translate(6.4 5.2) scale(0.8)" fill="none" stroke="#F2A541" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58 V30 L9 17"/><path d="M15.5 23.5 V9"/><path d="M22 30 V14"/><path d="M42 58 V30 L55 17"/><path d="M48.5 23.5 V9"/><path d="M42 30 V14"/><path d="M22 45 H42"/></g></svg>
-          <span i18n="@@app.name">Calculator de credit</span>
+          <span class="truncate" i18n="@@app.name">Calculator de credit</span>
         </a>
 
         <nav class="hidden items-center gap-1 lg:flex" i18n-aria-label="@@header.nav" aria-label="Pagini">
@@ -46,17 +47,17 @@ interface NavLink {
           }
         </nav>
 
-        <div class="ml-auto hidden items-center gap-1 lg:flex">
-          <button type="button" class="btn btn-ghost btn-sm" [cdkMenuTriggerFor]="currencyMenu"
+        <div class="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <button type="button" class="btn btn-ghost btn-sm px-1.5 sm:px-3" [cdkMenuTriggerFor]="currencyMenu"
                   i18n-aria-label="@@header.currency" aria-label="Monedă">
             <span class="num">{{ currency.selected().code }}</span>
-            <svg lucideChevronDown class="text-muted-foreground"></svg>
+            <svg lucideChevronDown class="hidden text-muted-foreground sm:block"></svg>
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" [cdkMenuTriggerFor]="languageMenu"
+          <button type="button" class="btn btn-ghost btn-sm gap-1 px-1.5 sm:gap-2 sm:px-3" [cdkMenuTriggerFor]="languageMenu"
                   i18n-aria-label="@@header.language" aria-label="Limbă">
             <svg lucideLanguages></svg>
             <span>{{ language.current.short }}</span>
-            <svg lucideChevronDown class="text-muted-foreground"></svg>
+            <svg lucideChevronDown class="hidden text-muted-foreground sm:block"></svg>
           </button>
           <button type="button" class="btn btn-ghost btn-icon" [cdkMenuTriggerFor]="themeMenu"
                   i18n-aria-label="@@header.theme" aria-label="Temă">
@@ -146,17 +147,6 @@ interface NavLink {
             </div>
           </div>
 
-          <div class="grid gap-2">
-            <p class="text-xs font-medium text-muted-foreground" i18n="@@header.currency">Monedă</p>
-            <div class="grid grid-cols-4 gap-2">
-              @for (c of currency.all; track c.code) {
-                <button type="button" class="btn btn-sm px-0" [class]="c.code === currency.selected().code ? 'btn-primary' : 'btn-outline'"
-                        [attr.aria-pressed]="c.code === currency.selected().code" (click)="currency.selected.set(c)">
-                  {{ c.code }}
-                </button>
-              }
-            </div>
-          </div>
 
           <div class="grid gap-2">
             <p class="text-xs font-medium text-muted-foreground" i18n="@@header.theme">Temă</p>
