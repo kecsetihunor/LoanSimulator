@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { CookieService } from '@core/services/cookie.service';
 
 const DISMISSED = 'cookie-consent-dismissed';
@@ -22,7 +23,10 @@ const DISMISSED = 'cookie-consent-dismissed';
 })
 export class CookieConsentComponent {
   private readonly cookies = inject(CookieService);
-  protected readonly visible = signal(!this.cookies.hasConsent() && !this.dismissedThisSession());
+  // Never part of the prerendered HTML: only the browser knows whether the visitor already answered.
+  protected readonly visible = signal(
+    isPlatformBrowser(inject(PLATFORM_ID)) && !this.cookies.hasConsent() && !this.dismissedThisSession()
+  );
 
   protected accept(): void {
     this.cookies.giveConsent();

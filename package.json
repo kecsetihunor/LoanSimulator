@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/finish-build.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -16,7 +16,9 @@
     "@angular/core": "^22.3.2",
     "@angular/forms": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
+    "@angular/platform-server": "^22.3.2",
     "@angular/router": "^22.3.2",
+    "@angular/ssr": "^22.3.0",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",

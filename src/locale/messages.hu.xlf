@@ -345,6 +345,26 @@
         <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
         <target>A hitel adatait egy sütiben megőrizhetjük, hogy a következő látogatáskor is megtaláld őket. Követő sütiket nem használunk.</target>
       </trans-unit>
+      <trans-unit id="description.about" datatype="html">
+        <source>Despre calculatorul de credit: cum calculează și de ce datele tale rămân în browser.</source>
+        <target>A hitelkalkulátorról: hogyan számol, és miért maradnak az adataid a böngésződben.</target>
+      </trans-unit>
+      <trans-unit id="description.calculator" datatype="html">
+        <source>Calculează rata lunară, dobânda totală și graficul de rambursare al creditului, cu dobândă fixă sau variabilă, rate egale sau descrescătoare.</source>
+        <target>Számold ki a havi törlesztőt, a teljes kamatot és a törlesztési ütemtervet fix vagy változó kamatozású hitelre, egyenlő vagy csökkenő részletekkel.</target>
+      </trans-unit>
+      <trans-unit id="description.offers" datatype="html">
+        <source>Compară ofertele de credit ale băncilor după costul total: dobândă, asigurare, comisioane și perioada cu dobândă fixă.</source>
+        <target>Hasonlítsd össze a bankok hitelajánlatait a teljes költség alapján: kamat, biztosítás, díjak és a fix kamatozású időszak.</target>
+      </trans-unit>
+      <trans-unit id="description.refinance" datatype="html">
+        <source>Află dacă merită să refinanțezi creditul: costul total de azi până la ultima rată, cu tot cu costurile mutării.</source>
+        <target>Tudd meg, megéri-e kiváltani a hiteledet: a teljes költség mától az utolsó részletig, a váltás költségeivel együtt.</target>
+      </trans-unit>
+      <trans-unit id="description.repayment" datatype="html">
+        <source>Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.</source>
+        <target>Nézd meg, mennyit spórolsz előtörlesztéssel: hamarabb végzel vagy kisebb lesz a részlet, egyszeri, havi vagy éves befizetésekkel.</target>
+      </trans-unit>
       <trans-unit id="effect.payment" datatype="html">
         <source>Rata lunară</source>
         <target>Havi részlet</target>

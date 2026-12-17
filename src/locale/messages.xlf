@@ -32,6 +32,21 @@
       <trans-unit id="cookies.text" datatype="html">
         <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
       </trans-unit>
+      <trans-unit id="description.about" datatype="html">
+        <source>Despre calculatorul de credit: cum calculează și de ce datele tale rămân în browser.</source>
+      </trans-unit>
+      <trans-unit id="description.calculator" datatype="html">
+        <source>Calculează rata lunară, dobânda totală și graficul de rambursare al creditului, cu dobândă fixă sau variabilă, rate egale sau descrescătoare.</source>
+      </trans-unit>
+      <trans-unit id="description.offers" datatype="html">
+        <source>Compară ofertele de credit ale băncilor după costul total: dobândă, asigurare, comisioane și perioada cu dobândă fixă.</source>
+      </trans-unit>
+      <trans-unit id="description.refinance" datatype="html">
+        <source>Află dacă merită să refinanțezi creditul: costul total de azi până la ultima rată, cu tot cu costurile mutării.</source>
+      </trans-unit>
+      <trans-unit id="description.repayment" datatype="html">
+        <source>Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.</source>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
       </trans-unit>

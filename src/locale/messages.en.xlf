@@ -42,6 +42,26 @@
         <source>Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</source>
         <target>We can keep your loan details in a cookie so they are here on your next visit. We do not use tracking cookies.</target>
       </trans-unit>
+      <trans-unit id="description.about" datatype="html">
+        <source>Despre calculatorul de credit: cum calculează și de ce datele tale rămân în browser.</source>
+        <target>About the loan calculator: how it calculates and why your data stays in your browser.</target>
+      </trans-unit>
+      <trans-unit id="description.calculator" datatype="html">
+        <source>Calculează rata lunară, dobânda totală și graficul de rambursare al creditului, cu dobândă fixă sau variabilă, rate egale sau descrescătoare.</source>
+        <target>Work out the monthly payment, total interest and repayment schedule of a loan, with fixed or variable rate and equal or decreasing payments.</target>
+      </trans-unit>
+      <trans-unit id="description.offers" datatype="html">
+        <source>Compară ofertele de credit ale băncilor după costul total: dobândă, asigurare, comisioane și perioada cu dobândă fixă.</source>
+        <target>Compare banks' loan offers by total cost: interest, insurance, fees and the fixed-rate period.</target>
+      </trans-unit>
+      <trans-unit id="description.refinance" datatype="html">
+        <source>Află dacă merită să refinanțezi creditul: costul total de azi până la ultima rată, cu tot cu costurile mutării.</source>
+        <target>Find out whether refinancing your loan pays off: the total cost from today to the last payment, including the cost of switching.</target>
+      </trans-unit>
+      <trans-unit id="description.repayment" datatype="html">
+        <source>Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.</source>
+        <target>See how much an early repayment saves: finish sooner or pay less each month, with one-off, monthly or yearly payments.</target>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
         <target>About</target>

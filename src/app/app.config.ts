@@ -2,6 +2,7 @@ import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChange
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { LoanStore } from '@core/loan/loan-store';
 import { OfferStore } from '@core/loan/offer-store';
+import { SeoService } from '@core/settings/seo.service';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -9,6 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     // A shared link carries the loan in its query; load it, then drop the query so later edits don't leave a stale address.
     provideAppInitializer(() => {
+      if (typeof location === 'undefined') return; // prerendering at build time
       const params = new URLSearchParams(location.search);
       const loan = inject(LoanStore).applyLink(params);
       const offers = inject(OfferStore).applyLink(params);
@@ -16,6 +18,7 @@ export const appConfig: ApplicationConfig = {
         history.replaceState(history.state, '', location.pathname + location.hash);
       }
     }),
+    provideAppInitializer(() => inject(SeoService).start()),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' }))
   ]
 };
