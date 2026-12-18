@@ -28,7 +28,7 @@ type View = 'months' | 'years';
       <p class="hint">
         <ng-container i18n="@@schedule.currency">Sume în {{ currency.selected().code }}</ng-container>
         @if (hasInsurance()) {
-          <span class="max-sm:block"><span class="max-sm:hidden"> · </span><ng-container i18n="@@schedule.includesInsurance">Ratele includ asigurarea</ng-container></span>
+          <span class="max-sm:block"><span class="max-sm:hidden">. </span><ng-container i18n="@@schedule.includesInsurance">Ratele includ asigurarea</ng-container></span>
         }
       </p>
     </div>

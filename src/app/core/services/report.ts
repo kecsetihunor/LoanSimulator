@@ -118,7 +118,7 @@ export function scheduleReport({ terms, type, schedule, start }: ScheduleRequest
 
   return {
     typeLabel,
-    summary: `${n(terms.amount)} ${symbol} · ${months(terms.months)}`,
+    summary: `${n(terms.amount)} ${symbol}, ${months(terms.months)}`,
     tiles,
     details,
     headers,

@@ -59,7 +59,7 @@ describe('CalculatorPage', () => {
     store.update({ startMonth: '2027-01' });
     await settle();
     expect(text(el.querySelector('app-schedule-table tbody tr')!)).toMatch(/^1 ian. 2027/);
-    expect(text(el)).toContain('25 de ani · ultima rată în decembrie 2051');
+    expect(text(el)).toContain('25 de ani, ultima rată în decembrie 2051');
   });
 
   it('shows the schedule and switches it to decreasing payments', async () => {
@@ -364,7 +364,7 @@ describe('OffersPage', () => {
     const first = () => el.querySelector('[data-test="offer-0"]')!;
     [...first().querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Ascunde câmpurile')!.click();
     await settle();
-    expect(text(first().querySelector('[data-test="summary"]')!)).toBe('5,4% fixă 3 ani, apoi 7,6% · asigurare 0,03%');
+    expect(text(first().querySelector('[data-test="summary"]')!)).toBe('5,4% fixă 3 ani, apoi 7,6%; asigurare 0,03%');
     expect(first().querySelector('app-number-field')).toBeNull();
     button('Arată câmpurile').click();
     await settle();

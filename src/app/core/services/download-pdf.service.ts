@@ -106,7 +106,7 @@ export class DownloadPdfService {
     return {
       pageSize: 'A4',
       pageMargins: MARGINS,
-      info: { title: `${title} · ${appName}`, author: 'HunorLab', creator: 'HunorLab' },
+      info: { title: `${title} | ${appName}`, author: 'HunorLab', creator: 'HunorLab' },
       background: (_page: number, size: { width: number; height: number }) => ({
         canvas: [
           { type: 'rect', x: 0, y: 0, w: size.width, h: BAND, color: C.night },
@@ -141,7 +141,7 @@ export class DownloadPdfService {
         fontSize: 7.5,
         color: C.muted,
         columns: [
-          { text: [{ text: appName, bold: true, color: C.ink }, site ? ` · ${site}` : ''] },
+          { text: [{ text: appName, bold: true, color: C.ink }, site ? `, ${site}` : ''] },
           { text: `${current} / ${count}`, font: 'Mono', alignment: 'right', width: 'auto' }
         ]
       }),

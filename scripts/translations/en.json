@@ -131,7 +131,7 @@
   "target.summary": "{INTERPOLATION} payments, {INTERPOLATION_1} in total. You finish in {INTERPOLATION_2}, {INTERPOLATION_3} early, and save {INTERPOLATION_4} in interest and insurance.",
   "target.title": "When do you want to be done?",
   "target.year": "Target year",
-  "title.refinance": "Refinance · Loan calculator",
+  "title.refinance": "Refinance | Loan calculator",
   "xlsx.scheduleSheetNote": "The full schedule is on the “{SHEET}” sheet.",
   "xlsx.summarySheet": "Summary",
   "description.calculator": "Work out the monthly payment, total interest and repayment schedule of a loan, with fixed or variable rate and equal or decreasing payments.",

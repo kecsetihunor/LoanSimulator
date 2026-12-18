@@ -112,7 +112,7 @@ interface Option {
               <div class="grid gap-1.5">
                 <h2 class="card-title"><svg lucideListOrdered></svg><span i18n="@@calculator.scheduleTitle">Scadențar</span></h2>
                 <p class="card-description">
-                  {{ selected().schedule.totals.months | duration }} ·
+                  {{ selected().schedule.totals.months | duration }},
                   <ng-container i18n="@@schedule.lastPayment">ultima rată în {{ lastPayment() }}</ng-container>
                 </p>
               </div>

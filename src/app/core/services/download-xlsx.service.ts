@@ -195,7 +195,7 @@ export class DownloadXlsxService {
   }
 
   private footer(sheet: XlsxSheet, row: number): void {
-    const site = typeof location === 'undefined' ? '' : ` · ${location.host}`;
+    const site = typeof location === 'undefined' ? '' : `, ${location.host}`;
     sheet.set(row, 2, `${$localize`:@@app.name:Calculator de credit`}${site}`, { font: { size: 9, color: C.muted } });
   }
 

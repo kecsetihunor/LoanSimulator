@@ -14,25 +14,25 @@ export const routes: Routes = [
   {
     path: 'repayment',
     loadComponent: () => import('@app/features/repayment/repayment.page').then(m => m.RepaymentPage),
-    title: $localize`:@@title.repayment:Rambursare anticipată · Calculator de credit`,
+    title: $localize`:@@title.repayment:Rambursare anticipată | Calculator de credit`,
     data: { description: $localize`:@@description.repayment:Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.` }
   },
   {
     path: 'offers',
     loadComponent: () => import('@app/features/offers/offers.page').then(m => m.OffersPage),
-    title: $localize`:@@title.offers:Compară oferte · Calculator de credit`,
+    title: $localize`:@@title.offers:Compară oferte | Calculator de credit`,
     data: { description: $localize`:@@description.offers:Compară ofertele de credit ale băncilor după costul total: dobândă, asigurare, comisioane și perioada cu dobândă fixă.` }
   },
   {
     path: 'refinance',
     loadComponent: () => import('@app/features/refinance/refinance.page').then(m => m.RefinancePage),
-    title: $localize`:@@title.refinance:Refinanțare · Calculator de credit`,
+    title: $localize`:@@title.refinance:Refinanțare | Calculator de credit`,
     data: { description: $localize`:@@description.refinance:Află dacă merită să refinanțezi creditul: costul total de azi până la ultima rată, cu tot cu costurile mutării.` }
   },
   {
     path: 'about',
     loadComponent: () => import('@app/features/about/about.page').then(m => m.AboutPage),
-    title: $localize`:@@title.about:Despre · Calculator de credit`,
+    title: $localize`:@@title.about:Despre | Calculator de credit`,
     data: { description: $localize`:@@description.about:Despre calculatorul de credit: cum calculează și de ce datele tale rămân în browser.` }
   },
   // Addresses of the previous version.

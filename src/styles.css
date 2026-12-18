@@ -158,16 +158,6 @@
   }
   .menu-label { @apply px-2 py-1.5 text-xs font-medium text-muted-foreground; }
 
-  /* On/off switch: a button with role="switch" and aria-checked, holding a .switch-thumb span. Amber when on, with the
-     on-amber (dark) thumb on it. */
-  .switch {
-    @apply inline-flex h-6 w-11 shrink-0 items-center rounded-full border bg-accent p-0.5 transition-colors
-      disabled:pointer-events-none disabled:opacity-50
-      aria-checked:border-primary aria-checked:bg-primary;
-  }
-  .switch-thumb { @apply block size-[18px] rounded-full bg-muted-foreground transition-transform; }
-  .switch[aria-checked="true"] .switch-thumb { @apply translate-x-5 bg-primary-foreground; }
-
   /* Segmented control: a row of buttons with aria-pressed, the pressed one lifted onto the background. */
   .segmented { @apply inline-flex rounded-lg bg-muted p-1 text-sm; }
   .segmented-item {
@@ -177,24 +167,6 @@
       [&_svg]:size-4 [&_svg]:shrink-0;
   }
 
-  /* Toggle pill (aria-pressed), filled with the brand colour when on. */
-  .chip {
-    @apply inline-flex h-8 items-center rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors
-      hover:text-foreground disabled:pointer-events-none disabled:opacity-40
-      aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground;
-  }
-
-  /* Input with a unit (%, RON, nap) inside on the right: wrap the .input and a .input-unit span in .input-group. */
-  .input-group { @apply relative; }
-  .input-group > .input { @apply pr-14; }
-  .input-unit { @apply pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground; }
-
-  /* Spreadsheet-like cell: looks like text until hovered or focused. */
-  .cell {
-    @apply h-8 w-full min-w-0 rounded-md border border-transparent bg-transparent px-2 text-sm
-      hover:border-input focus:border-ring;
-  }
-  .cell-num { @apply text-right tabular-nums; }
 
 }
 
@@ -226,7 +198,3 @@ input[type="range"]::-moz-range-thumb {
   .segmented-item[aria-current="true"] { @apply bg-card text-foreground ring-1 ring-border dark:bg-background; }
 }
 
-/* Drag-and-drop rows (budget tables): the row being dragged keeps its cells' layout and floats on a line, not a shadow. */
-.cdk-drag-preview { display: table; table-layout: fixed; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; }
-.cdk-drag-placeholder { opacity: 0.35; }
-.cdk-drag-animating, .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) { transition: transform 200ms cubic-bezier(0, 0, 0.2, 1); }

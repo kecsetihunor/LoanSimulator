@@ -394,7 +394,7 @@ export class OffersPage {
     this.resultsRef()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /** One line for a collapsed offer: "5,4% fixă 3 ani, apoi 7,6% · asigurare 0,03% · comisioane 500 lei + 15 lei/lună". */
+  /** One line for a collapsed offer: "5,4% fixă 3 ani, apoi 7,6%; asigurare 0,03%; comisioane 500 lei + 15 lei/lună". */
   protected summary(form: OfferForm): string {
     const n = (v: number) => v.toLocaleString(this.locale);
     const symbol = this.currency.selected().symbol;
@@ -411,7 +411,7 @@ export class OffersPage {
       parts.push($localize`:@@offers.summaryFees:comisioane ${n(upfront)}:UPFRONT: ${symbol}:SYMBOL: + ${n(monthly)}:MONTHLY: ${symbol}:SYMBOL:/lună`);
     }
     if (form.earlyFee) parts.push($localize`:@@offers.summaryEarly:rambursare anticipată ${n(form.earlyFee)}:RATE:%`);
-    return parts.join(' · ') || $localize`:@@offers.summaryEmpty:Necompletată`;
+    return parts.join('; ') || $localize`:@@offers.summaryEmpty:Necompletată`;
   }
 
   /** Puts this offer's rates and insurance into the calculator (fees have no place there) and opens it. */
