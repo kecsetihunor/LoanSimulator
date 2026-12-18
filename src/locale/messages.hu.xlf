@@ -537,6 +537,10 @@
         <source>Temă</source>
         <target>Téma</target>
       </trans-unit>
+      <trans-unit id="header.settings" datatype="html">
+        <source>Setări</source>
+        <target>Beállítások</target>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
         <target>Rólunk</target>

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, LOCALE_ID, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LucideCalculator, LucideChevronDown, LucideChevronUp, LucideFileDown, LucideFileSpreadsheet, LucidePlus, LucideRotateCcw, LucideTrendingDown, LucideX } from '@lucide/angular';
+import { LucideBuilding2, LucideCalculator, LucideChartLine, LucideChevronDown, LucideChevronUp, LucideFileDown, LucideFileSpreadsheet, LucideLandmark, LucidePlus, LucideRotateCcw, LucideTable, LucideTrendingDown, LucideX } from '@lucide/angular';
 import { DownloadPdfService } from '@core/services/download-pdf.service';
 import { DownloadXlsxService } from '@core/services/download-xlsx.service';
 import { ReportCell, ReportSection } from '@core/services/report';
@@ -43,7 +43,7 @@ interface DetailRow {
 @Component({
   selector: 'app-offers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, ShareButtonComponent, MoneyPipe, PercentPipe, DurationPipe,
+  imports: [LucideBuilding2, LucideLandmark, LucideTable, LucideChartLine, PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, ShareButtonComponent, MoneyPipe, PercentPipe, DurationPipe,
     LucidePlus, LucideX, LucideRotateCcw, LucideTrendingDown, LucideChevronDown, LucideChevronUp, LucideCalculator, LucideFileDown, LucideFileSpreadsheet],
   template: `
     <app-page-header
@@ -57,7 +57,7 @@ interface DetailRow {
       <section class="card">
         <div class="card-header grid-cols-[1fr_auto] items-start">
           <div class="grid gap-1.5">
-            <h2 class="card-title" i18n="@@offers.loanTitle">Creditul</h2>
+            <h2 class="card-title"><svg lucideLandmark></svg><span i18n="@@offers.loanTitle">Creditul</span></h2>
             <p class="card-description">
               <ng-container i18n="@@offers.loanDescription">La fel pentru toate ofertele, și aceleași valori ca în calculator.</ng-container>
               <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
@@ -221,7 +221,7 @@ interface DetailRow {
                     <ng-container i18n="@@offers.cheapestFor">Cea mai ieftină dacă păstrezi creditul {{ horizonText() }}: <strong class="text-foreground">{{ v.winner }}</strong>. Față de {{ v.second }} economisești</ng-container>
                   }
                 </p>
-                <p class="num text-3xl font-semibold tracking-tight text-success">{{ v.saving | money: currency.selected() }}</p>
+                <p class="figure text-success">{{ v.saving | money: currency.selected() }}</p>
               </div>
             </section>
           } @else {
@@ -233,9 +233,9 @@ interface DetailRow {
               <section class="card gap-4" [class.ring-2]="isWinner(item)" [class.ring-primary]="isWinner(item)">
                 <div class="card-header">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="card-title truncate">{{ item.name }}</h3>
+                    <h3 class="card-title min-w-0"><svg lucideBuilding2></svg><span class="truncate">{{ item.name }}</span></h3>
                     @if (isWinner(item)) {
-                      <span class="badge border-transparent bg-primary text-primary-foreground">
+                      <span class="badge badge-brand">
                         <svg lucideTrendingDown class="size-3"></svg>
                         <ng-container i18n="@@calculator.cheaper">Mai ieftin</ng-container>
                       </span>
@@ -246,7 +246,7 @@ interface DetailRow {
                 <div class="card-content grid gap-4">
                   <div>
                     <p class="text-sm text-muted-foreground" i18n="@@offers.cost">Cost (dobândă, asigurare, comisioane)</p>
-                    <p class="num text-2xl font-semibold tracking-tight">{{ item.cost | money: currency.selected() }}</p>
+                    <p class="figure-sm">{{ item.cost | money: currency.selected() }}</p>
                     @if (isWinner(item)) {
                       <p class="hint text-success" i18n="@@offers.lowest">cel mai mic</p>
                     } @else {
@@ -273,7 +273,7 @@ interface DetailRow {
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title" i18n="@@offers.detailsTitle">Detalii</h2>
+              <h2 class="card-title"><svg lucideTable></svg><span i18n="@@offers.detailsTitle">Detalii</span></h2>
               <p class="card-description" i18n="@@offers.detailsDescription">Pentru tot creditul. Cea mai bună valoare din fiecare rând e marcată cu verde.</p>
             </div>
             <div class="card-content overflow-x-auto max-sm:px-4">
@@ -304,7 +304,7 @@ interface DetailRow {
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title" i18n="@@offers.chartTitle">Costul în timp</h2>
+              <h2 class="card-title"><svg lucideChartLine></svg><span i18n="@@offers.chartTitle">Costul în timp</span></h2>
               <p class="card-description" i18n="@@offers.chartDescription">Cât te costă fiecare ofertă dacă păstrezi creditul atât timp.</p>
             </div>
             <div class="card-content grid gap-5" data-test="chart">
@@ -330,7 +330,7 @@ interface DetailRow {
       <!-- On small screens the result is far below the offers: a shortcut while it is still below the screen. -->
       @if (verdict(); as v) {
         @if (resultsBelow()) {
-          <div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur lg:hidden" data-test="shortcut">
+          <div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t bg-background px-4 py-3 lg:hidden" data-test="shortcut">
             <p class="min-w-0 truncate text-sm">
               <ng-container i18n="@@offers.shortcut">Cea mai ieftină: <strong>{{ v.winner }}</strong></ng-container>
             </p>

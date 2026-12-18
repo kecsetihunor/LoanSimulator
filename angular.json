@@ -95,7 +95,6 @@
             "styles": [
               "node_modules/@fontsource-variable/inter/index.css",
               "node_modules/@fontsource-variable/space-grotesk/index.css",
-              "node_modules/@fontsource-variable/jetbrains-mono/index.css",
               "node_modules/@angular/cdk/overlay-prebuilt.css",
               "src/styles.css"
             ],
@@ -130,7 +129,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "620kB",
+                  "maximumWarning": "650kB",
                   "maximumError": "1mb"
                 },
                 {

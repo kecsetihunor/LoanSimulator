@@ -23,7 +23,7 @@ import { OfferStore } from '@core/loan/offer-store';
 
     <!-- When the browser does not allow copying, the link is shown selected, to copy by hand. -->
     @if (manual(); as link) {
-      <div class="absolute right-0 z-30 mt-2 grid w-[min(28rem,calc(100vw-2rem))] gap-2 rounded-lg border bg-popover p-3 text-popover-foreground shadow-md">
+      <div class="absolute right-0 z-30 mt-2 grid w-[min(28rem,calc(100vw-2rem))] gap-2 rounded-2xl border bg-popover p-3 text-popover-foreground">
         <label class="text-sm" [for]="'share-link'" i18n="@@share.manual">Copiază linkul de aici:</label>
         <input #field id="share-link" class="input text-xs" readonly [value]="link" (blur)="manual.set(null)" (keydown.escape)="manual.set(null)" />
       </div>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from '@angular/core';
-import { LucideFileDown, LucideFileSpreadsheet, LucideRotateCcw, LucideScale } from '@lucide/angular';
+import { LucideArrowRightLeft, LucideFileDown, LucideFileSpreadsheet, LucideLandmark, LucideRotateCcw, LucideScale, LucideWallet } from '@lucide/angular';
 import { RepaymentType } from '@core/loan/loan-engine';
 import { compareRefinance, refinanceCostAt } from '@core/loan/refinance';
 import { RefinanceField, RefinanceLoanForm, RefinanceStore, invalidRefinanceFields, refinanceInput } from '@core/loan/refinance-store';
@@ -26,7 +26,7 @@ interface CompareRow {
 @Component({
   selector: 'app-refinance-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, MoneyPipe, PercentPipe, DurationPipe,
+  imports: [LucideLandmark, LucideArrowRightLeft, LucideWallet, PageHeaderComponent, NumberFieldComponent, SegmentedComponent, SwitchComponent, MoneyPipe, PercentPipe, DurationPipe,
     LucideRotateCcw, LucideScale, LucideFileDown, LucideFileSpreadsheet],
   template: `
     <app-page-header
@@ -38,7 +38,7 @@ interface CompareRow {
       <section class="card">
         <div class="card-header grid-cols-[1fr_auto] items-start">
           <div class="grid gap-1.5">
-            <h2 class="card-title" i18n="@@refinance.balanceTitle">Ce mai ai de plătit</h2>
+            <h2 class="card-title"><svg lucideWallet></svg><span i18n="@@refinance.balanceTitle">Ce mai ai de plătit</span></h2>
             <p class="card-description">
               <ng-container i18n="@@refinance.balanceDescription">Din ultimul extras sau din aplicația băncii: soldul rămas și câte rate mai sunt.</ng-container>
               <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
@@ -75,7 +75,7 @@ interface CompareRow {
         @for (side of sides; track side) {
           <section class="card gap-4" [attr.data-test]="side">
             <div class="card-header">
-              <h2 class="card-title">{{ side === 'current' ? currentTitle : nextTitle }}</h2>
+              <h2 class="card-title">@if (side === 'current') { <svg lucideLandmark></svg> } @else { <svg lucideArrowRightLeft></svg> }<span>{{ side === 'current' ? currentTitle : nextTitle }}</span></h2>
               <p class="card-description">{{ side === 'current' ? currentDescription : nextDescription }}</p>
             </div>
             <div class="card-content grid gap-4">
@@ -191,13 +191,13 @@ interface CompareRow {
               <div class="grid gap-1">
                 @if (r.saving > 0.005) {
                   <p class="text-sm text-muted-foreground" i18n="@@refinance.worth">Merită să muți creditul. Economisești în total</p>
-                  <p class="num text-3xl font-semibold tracking-tight text-success">{{ r.saving | money: currency.selected() }}</p>
+                  <p class="figure text-success">{{ r.saving | money: currency.selected() }}</p>
                   @if (r.breakEven !== null) {
                     <p class="text-sm text-muted-foreground" i18n="@@refinance.breakEven">Costurile mutării, {{ r.oneOff | money: currency.selected() }}, se recuperează după {{ r.breakEven | duration }}. Dacă vinzi sau închizi creditul mai devreme, pierzi.</p>
                   }
                 } @else {
                   <p class="text-sm text-muted-foreground" i18n="@@refinance.notWorth">Nu merită să muți creditul. Te-ar costa în plus</p>
-                  <p class="num text-3xl font-semibold tracking-tight">{{ -r.saving | money: currency.selected() }}</p>
+                  <p class="figure">{{ -r.saving | money: currency.selected() }}</p>
                   @if (r.breakEven !== null) {
                     <p class="text-sm text-muted-foreground" i18n="@@refinance.earlyOnly">Noul credit iese mai ieftin doar o vreme, din luna {{ r.breakEven }}; pe toată perioada costă mai mult.</p>
                   }
@@ -208,7 +208,7 @@ interface CompareRow {
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title" i18n="@@refinance.compareTitle">Rămâi sau muți</h2>
+              <h2 class="card-title"><svg lucideScale></svg><span i18n="@@refinance.compareTitle">Rămâi sau muți</span></h2>
               <p class="card-description" i18n="@@refinance.compareDescription">De azi până la ultima rată. Costul este tot ce plătești peste sold.</p>
             </div>
             <div class="card-content overflow-x-auto max-sm:px-4">

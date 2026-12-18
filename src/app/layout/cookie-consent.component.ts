@@ -11,7 +11,7 @@ const DISMISSED = 'cookie-consent-dismissed';
   template: `
     @if (visible()) {
       <div role="region" i18n-aria-label="@@cookies.label" aria-label="Cookie-uri"
-           class="fixed inset-x-4 bottom-4 z-50 grid gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg sm:left-auto sm:max-w-sm">
+           class="fixed inset-x-4 bottom-4 z-50 grid gap-3 rounded-2xl border bg-popover p-4 text-popover-foreground sm:left-auto sm:max-w-sm">
         <p class="text-sm" i18n="@@cookies.text">Putem păstra datele creditului într-un cookie, ca să le regăsești la următoarea vizită. Nu folosim cookie-uri de urmărire.</p>
         <div class="flex justify-end gap-2">
           <button type="button" class="btn btn-ghost btn-sm" (click)="dismiss()" i18n="@@cookies.later">Nu acum</button>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucidePlus, LucideX } from '@lucide/angular';
+import { LucideFileDown, LucideFileSpreadsheet, LucideListOrdered, LucidePiggyBank, LucidePlus, LucideScale, LucideTrendingDown, LucideX } from '@lucide/angular';
 import { RepaymentEffect, RepaymentType, ScheduleRow, compareRepayment } from '@core/loan/loan-engine';
 import { LoanStore, MAX_REPAYMENTS, RepaymentEvery, RepaymentField, RepaymentItem, invalidRepaymentFields } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
@@ -24,7 +24,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
 @Component({
   selector: 'app-repayment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
+  imports: [LucideScale, LucideTrendingDown, LucideListOrdered, LoanFormComponent, NumberFieldComponent, SegmentedComponent, ScheduleTableComponent, PageHeaderComponent,
     EmptyStateComponent, BalanceChartComponent, ShareButtonComponent, MoneyPipe, DurationPipe, PercentPipe, LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank,
     LucidePlus, LucideX, TargetPlanComponent],
   template: `
@@ -42,7 +42,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
       <div class="grid gap-6 lg:col-start-1 lg:row-start-2">
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title" i18n="@@repayment.formTitle">Rambursarea</h2>
+            <h2 class="card-title"><svg lucidePiggyBank></svg><span i18n="@@repayment.formTitle">Rambursarea</span></h2>
             <p class="card-description">
               <ng-container i18n="@@repayment.formDescriptionMany">Ce plătești în plus și când: o dată, lunar, la câteva luni sau anual. Poți adăuga mai multe rambursări.</ng-container>
               <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>
@@ -131,7 +131,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
               </div>
               <div class="grid gap-1">
                 <p class="text-sm text-muted-foreground" i18n="@@repayment.saved">Economisești</p>
-                <p class="num text-3xl font-semibold tracking-tight">{{ result.saved | money: currency.selected() }}</p>
+                <p class="figure">{{ result.saved | money: currency.selected() }}</p>
                 <p class="text-sm text-muted-foreground">
                   @if (result.after.totals.months === 0) {
                     <ng-container i18n="@@repayment.paidOff">Creditul este achitat integral. Felicitări!</ng-container>
@@ -156,7 +156,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
 
           <section class="card gap-4">
             <div class="card-header">
-              <h2 class="card-title" i18n="@@repayment.compare">Înainte și după</h2>
+              <h2 class="card-title"><svg lucideScale></svg><span i18n="@@repayment.compare">Înainte și după</span></h2>
             </div>
             <div class="card-content overflow-x-auto max-sm:px-4">
               <table class="w-full text-xs sm:text-sm">
@@ -212,7 +212,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title" i18n="@@repayment.chartTitle">Cum scade datoria</h2>
+              <h2 class="card-title"><svg lucideTrendingDown></svg><span i18n="@@repayment.chartTitle">Cum scade datoria</span></h2>
               <p class="card-description" i18n="@@repayment.chartDescription">Cât mai datorezi, lună de lună, fără și cu rambursare.</p>
             </div>
             <div class="card-content">
@@ -223,7 +223,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
           @if (result.after.rows.length) {
             <section class="card">
               <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
-                <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
+                <h2 class="card-title"><svg lucideListOrdered></svg><span i18n="@@calculator.scheduleTitle">Scadențar</span></h2>
                 <div class="flex flex-wrap gap-2">
                   <button type="button" class="btn btn-outline btn-sm" (click)="downloadPdf()">
                     <svg lucideFileDown></svg>

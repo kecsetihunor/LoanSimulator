@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject } from '@angular/core';
-import { LucideRotateCcw } from '@lucide/angular';
+import { LucideRotateCcw, LucideSlidersHorizontal } from '@lucide/angular';
 import { LoanField, LoanForm, LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
 import { DurationPipe, formatPaymentMonth } from '@app/shared/format/format';
@@ -10,12 +10,12 @@ import { SwitchComponent } from '@app/shared/ui/switch.component';
 @Component({
   selector: 'app-loan-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NumberFieldComponent, SwitchComponent, DurationPipe, LucideRotateCcw],
+  imports: [LucideSlidersHorizontal, NumberFieldComponent, SwitchComponent, DurationPipe, LucideRotateCcw],
   template: `
     <section class="card">
       <div class="card-header grid-cols-[1fr_auto] items-start">
         <div class="grid gap-1.5">
-          <h2 class="card-title" i18n="@@form.title">Detalii credit</h2>
+          <h2 class="card-title"><svg lucideSlidersHorizontal></svg><span i18n="@@form.title">Detalii credit</span></h2>
           <p class="card-description">
             <ng-container i18n="@@form.description">Rezultatele se actualizează pe măsură ce scrii.</ng-container>
             <span class="block"><span class="text-brand-text" aria-hidden="true">*</span> <ng-container i18n="@@offers.requiredLegend">câmp obligatoriu</ng-container></span>

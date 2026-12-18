@@ -1,33 +1,23 @@
 @import "tailwindcss";
+@import "./hunorlab-tokens.css";
 
 /* Dark mode follows the .dark class on <html> (set by ThemeService and the script in index.html). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * HunorLab design system (hunorlab-brand/ds/project/tokens.json). Dark is the default theme.
- * The brand tokens come first; the shadcn-style names below them map onto those, so the templates keep working.
- * Brand rules: one brand colour (amber) for fills, focus and the mark, always with dark text on it (on-amber);
- * teal for success; danger only for state; hairlines (line) instead of shadows.
+ * HunorLab design system v2 (hunorlab-brand/ds/project/tokens.json). Dark is the default theme.
+ * The --hl-* tokens come from hunorlab-tokens.css, generated from tokens.json and copied here unchanged; the shadcn-style
+ * names below map onto them, so the templates keep working. Brand rules: one brand colour (amber) for fills, focus and
+ * the active mark, always with dark text on it (on-amber); teal for success; danger only for state; colour only where it
+ * means something; hairlines (line) instead of shadows, everywhere.
  */
-:root {
-  --hl-ground: #F7F5F0;
-  --hl-surface: #FFFFFF;
-  --hl-raised: #EFEBE3;
-  --hl-line: #DDD8CE;
-  --hl-ink: #14181F;
-  --hl-muted: #5A6370;
-  --hl-amber: #F2A541;
-  --hl-amber-text: #8A4B0F;
-  --hl-amber-soft: #F6D9A8;
-  --hl-on-amber: #14181F;
-  --hl-teal: #1F7F73;
-  --hl-danger: #B3261E;
-
-  /* Chart series, checked for colour-blind separation and contrast against the surface (dataviz validator). */
-  --series-blue: #2F6FD0;
-  --series-amber: #B8650F;
-  --series-teal: #0B8A78;
-  --series-violet: #8E4EC6;
+/* Also on .dark, so a subtree forced dark (the fault screen) maps onto the dark tokens. */
+:root,
+.dark {
+  --series-blue: var(--hl-series-blue);
+  --series-amber: var(--hl-series-amber);
+  --series-teal: var(--hl-series-teal);
+  --series-violet: var(--hl-series-violet);
 
   --radius: 10px;
   --background: var(--hl-ground);
@@ -47,32 +37,14 @@
   --accent: var(--hl-raised);
   --accent-foreground: var(--hl-ink);
   --destructive: var(--hl-danger);
+  --destructive-soft: var(--hl-danger-soft);
   --border: var(--hl-line);
   --input: var(--hl-line);
   --ring: var(--hl-amber);
   --success: var(--hl-teal);
+  --success-soft: var(--hl-teal-soft);
   --chart-1: var(--series-teal);
   --chart-2: var(--series-blue);
-  color-scheme: light;
-}
-
-.dark {
-  --hl-ground: #0E1116;
-  --hl-surface: #161B22;
-  --hl-raised: #1E252F;
-  --hl-line: #262E3A;
-  --hl-ink: #E9EDF2;
-  --hl-muted: #9AA4B2;
-  --hl-amber-text: #F2A541;
-  --hl-amber-soft: #4A3418;
-  --hl-teal: #3CC2B0;
-  --hl-danger: #F0766B;
-
-  --series-blue: #5B9CF5;
-  --series-amber: #D4862A;
-  --series-teal: #27A897;
-  --series-violet: #B77FE0;
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -102,23 +74,30 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     @apply scroll-smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans text-[15px] leading-[22px] antialiased;
+    @apply bg-background text-foreground font-sans text-[15px] leading-6 antialiased;
+  }
+  /* One focus mark on every site: 2px amber outline, 2px away. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   h1, h2, h3 {
     @apply font-display;
@@ -131,18 +110,27 @@
 /* Small set of shadcn-like building blocks used across templates. */
 @layer components {
   .btn {
-    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-all outline-none select-none
-      focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0;
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-colors select-none
+      disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0;
   }
   .btn-primary { @apply bg-primary font-semibold text-primary-foreground hover:bg-primary/85; }
-  .btn-outline { @apply border bg-background hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50; }
-  .btn-ghost { @apply hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50; }
+  .btn-outline { @apply border bg-card hover:bg-accent hover:text-accent-foreground; }
+  .btn-lg { @apply h-11 px-5 text-[15px]; }
+  .btn-ghost { @apply hover:bg-accent hover:text-accent-foreground; }
   .btn-sm { @apply h-8 gap-1.5 rounded-md px-3; }
   .btn-icon { @apply size-9 px-0; }
 
   .card { @apply flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground; }
   .card-header { @apply grid gap-1.5 px-6; }
-  .card-title { @apply font-display text-lg leading-6 font-semibold; }
+  /* Headings, one rule for every page:
+     section-title  a group of cards (display face, larger, icon);
+     card-title     every card, number tiles included, always with a leading icon;
+     stat-label     the small grey label above a figure inside a card, never an icon. */
+  .section-title { @apply mt-10 mb-4 flex items-center gap-2 font-display text-xl leading-7 font-semibold; }
+  .section-title > svg { @apply size-5 shrink-0 text-muted-foreground; }
+  .card-title { @apply flex items-center gap-2 font-display text-lg leading-6 font-semibold; }
+  .card-title > svg { @apply size-4 shrink-0 text-muted-foreground; }
+  .stat-label { @apply text-sm text-muted-foreground; }
   .card-description { @apply text-sm text-muted-foreground; }
   .card-content { @apply px-6; }
 
@@ -151,27 +139,75 @@
   .error { @apply text-[0.8rem] text-destructive; }
 
   .input {
-    @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base transition-[color,box-shadow] outline-none
-      placeholder:text-muted-foreground md:text-sm dark:bg-input/30
-      focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
-      aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40;
+    @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base bg-card transition-colors
+      placeholder:text-muted-foreground md:text-sm
+      focus-visible:border-ring aria-invalid:border-destructive;
   }
 
-  .badge { @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+  .badge { @apply inline-flex h-[22px] items-center gap-1.5 rounded-md border bg-muted px-2 text-xs font-semibold whitespace-nowrap; }
+  .badge-brand { @apply border-transparent bg-brand-soft text-brand-text; }
+  .badge-success { @apply border-transparent bg-success-soft text-success; }
+  .badge-danger { @apply border-transparent bg-destructive-soft text-destructive; }
 
   .menu {
-    @apply z-50 min-w-40 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md;
+    @apply z-50 min-w-40 overflow-hidden rounded-2xl border bg-popover p-1.5 text-popover-foreground;
   }
   .menu-item {
-    @apply relative flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none
+    @apply relative flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm outline-none select-none
       hover:bg-accent focus:bg-accent focus:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0;
   }
   .menu-label { @apply px-2 py-1.5 text-xs font-medium text-muted-foreground; }
 
+  /* On/off switch: a button with role="switch" and aria-checked, holding a .switch-thumb span. Amber when on, with the
+     on-amber (dark) thumb on it. */
+  .switch {
+    @apply inline-flex h-6 w-11 shrink-0 items-center rounded-full border bg-accent p-0.5 transition-colors
+      disabled:pointer-events-none disabled:opacity-50
+      aria-checked:border-primary aria-checked:bg-primary;
+  }
+  .switch-thumb { @apply block size-[18px] rounded-full bg-muted-foreground transition-transform; }
+  .switch[aria-checked="true"] .switch-thumb { @apply translate-x-5 bg-primary-foreground; }
+
+  /* Segmented control: a row of buttons with aria-pressed, the pressed one lifted onto the background. */
+  .segmented { @apply inline-flex rounded-lg bg-muted p-1 text-sm; }
+  .segmented-item {
+    @apply inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-muted-foreground transition-colors sm:flex-none
+      hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground
+      aria-pressed:ring-1 aria-pressed:ring-border dark:aria-pressed:bg-background
+      [&_svg]:size-4 [&_svg]:shrink-0;
+  }
+
+  /* Toggle pill (aria-pressed), filled with the brand colour when on. */
+  .chip {
+    @apply inline-flex h-8 items-center rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors
+      hover:text-foreground disabled:pointer-events-none disabled:opacity-40
+      aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground;
+  }
+
+  /* Input with a unit (%, RON, nap) inside on the right: wrap the .input and a .input-unit span in .input-group. */
+  .input-group { @apply relative; }
+  .input-group > .input { @apply pr-14; }
+  .input-unit { @apply pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground; }
+
+  /* Spreadsheet-like cell: looks like text until hovered or focused. */
+  .cell {
+    @apply h-8 w-full min-w-0 rounded-md border border-transparent bg-transparent px-2 text-sm
+      hover:border-input focus:border-ring;
+  }
+  .cell-num { @apply text-right tabular-nums; }
+
 }
 
+/* Every number: Inter with tabular figures, so columns line up. JetBrains Mono is for code only. */
 @utility num {
-  @apply font-mono tabular-nums;
+  font-variant-numeric: tabular-nums;
+}
+/* The headline figure of a card (36/40 on wide screens) and a smaller one beside it. */
+@utility figure {
+  @apply font-display text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl;
+}
+@utility figure-sm {
+  @apply font-display text-2xl font-semibold tracking-tight tabular-nums;
 }
 
 /* Range slider in the brand palette */
@@ -179,8 +215,18 @@ input[type="range"] {
   @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary;
 }
 input[type="range"]::-webkit-slider-thumb {
-  @apply size-4 appearance-none rounded-full border border-primary bg-background shadow-sm;
+  @apply size-4 appearance-none rounded-full border border-primary bg-background;
 }
 input[type="range"]::-moz-range-thumb {
-  @apply size-4 rounded-full border border-primary bg-background shadow-sm;
+  @apply size-4 rounded-full border border-primary bg-background;
 }
+
+/* A segmented row of links (language): the current one looks pressed. */
+@layer components {
+  .segmented-item[aria-current="true"] { @apply bg-card text-foreground ring-1 ring-border dark:bg-background; }
+}
+
+/* Drag-and-drop rows (budget tables): the row being dragged keeps its cells' layout and floats on a line, not a shadow. */
+.cdk-drag-preview { display: table; table-layout: fixed; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; }
+.cdk-drag-placeholder { opacity: 0.35; }
+.cdk-drag-animating, .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) { transition: transform 200ms cubic-bezier(0, 0, 0.2, 1); }

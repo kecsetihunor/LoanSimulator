@@ -138,5 +138,6 @@
   "description.repayment": "See how much an early repayment saves: finish sooner or pay less each month, with one-off, monthly or yearly payments.",
   "description.offers": "Compare banks' loan offers by total cost: interest, insurance, fees and the fixed-rate period.",
   "description.refinance": "Find out whether refinancing your loan pays off: the total cost from today to the last payment, including the cost of switching.",
-  "description.about": "About the loan calculator: how it calculates and why your data stays in your browser."
+  "description.about": "About the loan calculator: how it calculates and why your data stays in your browser.",
+  "header.settings": "Settings"
 }

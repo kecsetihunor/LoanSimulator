@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, signal } from '@angular/core';
-import { LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucideTrendingDown } from '@lucide/angular';
+import { LucideEqual, LucideFileDown, LucideFileSpreadsheet, LucideListOrdered, LucidePiggyBank, LucideTrendingDown } from '@lucide/angular';
 import { RepaymentType, Schedule, buildSchedule } from '@core/loan/loan-engine';
 import { LoanStore } from '@core/loan/loan-store';
 import { CurrencyService } from '@core/services/currency.service';
@@ -28,7 +28,7 @@ interface Option {
 @Component({
   selector: 'app-calculator-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
+  imports: [LucideEqual, LucideListOrdered, LoanFormComponent, ScheduleTableComponent, SegmentedComponent, MoneyPipe, PercentPipe, DurationPipe,
     LucideFileDown, LucideFileSpreadsheet, LucidePiggyBank, LucideTrendingDown, PageHeaderComponent, EmptyStateComponent, CompareTableComponent, ShareButtonComponent],
   template: `
     <app-page-header
@@ -54,11 +54,11 @@ interface Option {
                 </div>
                 <div class="grid gap-1">
                   <p class="text-sm text-muted-foreground" i18n="@@calculator.savingTitle">Cu rate descrescătoare plătești în total mai puțin cu</p>
-                  <p class="num text-3xl font-semibold tracking-tight text-success">{{ difference() | money: currency.selected() }}</p>
+                  <p class="figure text-success">{{ difference() | money: currency.selected() }}</p>
                 </div>
                 <div class="grid gap-1 border-t pt-4 sm:ml-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
                   <p class="text-sm text-muted-foreground" i18n="@@calculator.firstHigher">dar prima rată este mai mare cu</p>
-                  <p class="num text-xl font-semibold text-brand-text">{{ firstDifference() | money: currency.selected() }}</p>
+                  <p class="figure-sm">{{ firstDifference() | money: currency.selected() }}</p>
                 </div>
               </div>
             </section>
@@ -69,9 +69,9 @@ interface Option {
               <section class="card gap-4" [class.ring-2]="option.type === cheaper()" [class.ring-primary]="option.type === cheaper()">
                 <div class="card-header">
                   <div class="flex items-center justify-between gap-2">
-                    <h2 class="card-title">{{ option.title }}</h2>
+                    <h2 class="card-title">@if (option.type === 'annuity') { <svg lucideEqual></svg> } @else { <svg lucideTrendingDown></svg> }<span>{{ option.title }}</span></h2>
                     @if (option.type === cheaper()) {
-                      <span class="badge border-transparent bg-primary text-primary-foreground">
+                      <span class="badge badge-brand">
                         <svg lucideTrendingDown class="size-3"></svg>
                         <ng-container i18n="@@calculator.cheaper">Mai ieftin</ng-container>
                       </span>
@@ -82,7 +82,7 @@ interface Option {
                 <div class="card-content grid gap-4">
                   <div>
                     <p class="text-sm text-muted-foreground" i18n="@@calculator.firstPayment">Prima rată</p>
-                    <p class="num text-3xl font-semibold tracking-tight">{{ option.schedule.totals.firstPayment | money: currency.selected() }}</p>
+                    <p class="figure">{{ option.schedule.totals.firstPayment | money: currency.selected() }}</p>
                     @if (option.schedule.totals.lastPayment < option.schedule.totals.firstPayment - 0.005) {
                       <p class="hint" i18n="@@calculator.lastPayment">scade până la {{ option.schedule.totals.lastPayment | money: currency.selected() }}</p>
                     } @else if (option.schedule.totals.highestPayment > option.schedule.totals.firstPayment + 0.005) {
@@ -110,7 +110,7 @@ interface Option {
           <section class="card">
             <div class="card-header grid-cols-[1fr_auto] items-center gap-y-3">
               <div class="grid gap-1.5">
-                <h2 class="card-title" i18n="@@calculator.scheduleTitle">Scadențar</h2>
+                <h2 class="card-title"><svg lucideListOrdered></svg><span i18n="@@calculator.scheduleTitle">Scadențar</span></h2>
                 <p class="card-description">
                   {{ selected().schedule.totals.months | duration }} ·
                   <ng-container i18n="@@schedule.lastPayment">ultima rată în {{ lastPayment() }}</ng-container>

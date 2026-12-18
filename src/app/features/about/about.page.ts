@@ -26,57 +26,49 @@ import { PageHeaderComponent } from '@app/shared/ui/page-header.component';
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <a routerLink="/calculator" class="card gap-3 transition-colors hover:bg-accent/50">
         <div class="card-header">
-          <svg lucideCalculator class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.calculatorTitle">Calculator de credit</h2>
+          <h2 class="card-title"><svg lucideCalculator></svg><span i18n="@@about.calculatorTitle">Calculator de credit</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.calculatorText">Rata lunară, dobânda totală și DAE estimată, cu rate egale și descrescătoare puse față în față.</p>
       </a>
       <a routerLink="/repayment" class="card gap-3 transition-colors hover:bg-accent/50">
         <div class="card-header">
-          <svg lucidePiggyBank class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.repaymentTitle">Rambursare anticipată</h2>
+          <h2 class="card-title"><svg lucidePiggyBank></svg><span i18n="@@about.repaymentTitle">Rambursare anticipată</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.repaymentText">Plătește în plus în orice lună și compară: perioadă mai scurtă sau rată mai mică.</p>
       </a>
       <a routerLink="/offers" class="card gap-3 transition-colors hover:bg-accent/50">
         <div class="card-header">
-          <svg lucideScale class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.offersTitle">Compară oferte</h2>
+          <h2 class="card-title"><svg lucideScale></svg><span i18n="@@about.offersTitle">Compară oferte</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.offersText">Până la patru oferte de la bănci diferite, cu comisioane, și cea mai ieftină în funcție de cât timp păstrezi creditul.</p>
       </a>
       <div class="card gap-3">
         <div class="card-header">
-          <svg lucideTrendingDown class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.variableTitle">Dobândă fixă, apoi variabilă</h2>
+          <h2 class="card-title"><svg lucideTrendingDown></svg><span i18n="@@about.variableTitle">Dobândă fixă, apoi variabilă</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.variableText">Ca la creditele ipotecare din România: rata se recalculează pe soldul rămas când se schimbă dobânda.</p>
       </div>
       <div class="card gap-3">
         <div class="card-header">
-          <svg lucideFileDown class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.pdfTitle">Scadențar, PDF și Excel</h2>
+          <h2 class="card-title"><svg lucideFileDown></svg><span i18n="@@about.pdfTitle">Scadențar, PDF și Excel</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.pdfText">Vezi fiecare lună sau totalurile pe an și descarcă scadențarul sau comparația ofertelor ca PDF sau ca fișier Excel, cu cifrele gata de calcul.</p>
       </div>
       <div class="card gap-3">
         <div class="card-header">
-          <svg lucideLink class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.shareTitle">Link de partajare</h2>
+          <h2 class="card-title"><svg lucideLink></svg><span i18n="@@about.shareTitle">Link de partajare</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.shareText">Copiază un link cu valorile introduse și trimite-l cuiva: se deschide exact același calcul.</p>
       </div>
       <div class="card gap-3">
         <div class="card-header">
-          <svg lucideLanguages class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.languagesTitle">Trei limbi, cinci monede</h2>
+          <h2 class="card-title"><svg lucideLanguages></svg><span i18n="@@about.languagesTitle">Trei limbi, cinci monede</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.languagesText">Română, maghiară și engleză; lei, euro, forinți, dolari sau lire. Schimbă din meniu oricând; datele introduse rămân.</p>
       </div>
       <div class="card gap-3">
         <div class="card-header">
-          <svg lucideSunMoon class="size-5 text-muted-foreground"></svg>
-          <h2 class="card-title" i18n="@@about.themeTitle">Temă luminoasă sau întunecată</h2>
+          <h2 class="card-title"><svg lucideSunMoon></svg><span i18n="@@about.themeTitle">Temă luminoasă sau întunecată</span></h2>
         </div>
         <p class="card-content text-sm text-muted-foreground" i18n="@@about.themeText">Urmează automat setarea sistemului sau alege tu tema.</p>
       </div>

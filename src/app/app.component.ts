@@ -14,9 +14,12 @@ import { CookieConsentComponent } from '@app/layout/cookie-consent.component';
         <router-outlet />
       </main>
       <footer class="border-t">
-        <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
-          <p i18n="@@footer.note">Rezultate orientative, calculate în browserul tău.</p>
-          <p>© 2025 Hunor Kecseti · <a class="underline underline-offset-4 hover:text-foreground" href="https://github.com/kecsetihunor/LoanSimulator" target="_blank" rel="noopener">GitHub</a></p>
+        <!-- The shared HunorLab footer: the wordmark, links, then this site's own note. -->
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-6 text-sm text-muted-foreground sm:px-6">
+          <a href="https://hunorlab.com" class="font-display font-bold text-foreground">Hunor<span class="font-medium text-brand-text">Lab</span></a>
+          <a href="https://hunorlab.com" class="hover:text-foreground">hunorlab.com</a>
+          <a href="https://github.com/kecsetihunor/LoanSimulator" class="hover:text-foreground" target="_blank" rel="noopener">GitHub</a>
+          <p class="sm:ml-auto" i18n="@@footer.note">Rezultate orientative, calculate în browserul tău.</p>
         </div>
       </footer>
       <app-cookie-consent />

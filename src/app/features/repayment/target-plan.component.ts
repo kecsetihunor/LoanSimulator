@@ -20,8 +20,8 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
   template: `
     <section class="card" data-test="target-plan">
       <div class="card-header">
-        <h2 class="card-title flex items-center gap-2">
-          <svg lucideTarget class="size-5 text-brand-text"></svg>
+        <h2 class="card-title">
+          <svg lucideTarget></svg>
           <span i18n="@@target.title">Până când vrei să termini?</span>
         </h2>
         <p class="card-description" i18n="@@target.description">Alege luna în care vrei să achiți creditul și cât de des poți plăti în plus. Calculăm suma necesară, cu perioada redusă.</p>
@@ -72,7 +72,7 @@ type Repeat = 'once' | 'monthly' | 'custom' | 'yearly';
               @if (okResult(); as r) {
                 <div class="grid gap-3 rounded-lg border border-primary/60 bg-brand-soft/30 p-4" role="status" data-test="target-result">
                   <p class="text-sm text-muted-foreground">{{ amountIntro() }}</p>
-                  <p class="num text-3xl font-semibold tracking-tight">{{ r.amount | money: currency.selected() }}</p>
+                  <p class="figure">{{ r.amount | money: currency.selected() }}</p>
                   <p class="text-sm" i18n="@@target.summary">{{ r.count }} plăți, în total {{ r.total | money: currency.selected() }}. Termini în {{ endDate(r.comparison.after.totals.months) }}, cu {{ r.comparison.monthsSaved | duration }} mai devreme, și economisești {{ r.comparison.saved | money: currency.selected() }} la dobândă și asigurare.</p>
                   <button type="button" class="btn btn-primary btn-sm justify-self-start" (click)="apply()">
                     <span i18n="@@target.apply">Folosește acest plan</span>

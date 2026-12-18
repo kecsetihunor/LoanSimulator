@@ -47,6 +47,9 @@
       <trans-unit id="description.repayment" datatype="html">
         <source>Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.</source>
       </trans-unit>
+      <trans-unit id="header.settings" datatype="html">
+        <source>Setări</source>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
       </trans-unit>

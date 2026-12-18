@@ -62,6 +62,10 @@
         <source>Vezi cât economisești cu o rambursare anticipată: termini mai devreme sau plătești o rată mai mică, cu plăți o dată, lunar sau anual.</source>
         <target>See how much an early repayment saves: finish sooner or pay less each month, with one-off, monthly or yearly payments.</target>
       </trans-unit>
+      <trans-unit id="header.settings" datatype="html">
+        <source>Setări</source>
+        <target>Settings</target>
+      </trans-unit>
       <trans-unit id="nav.about" datatype="html">
         <source>Despre</source>
         <target>About</target>

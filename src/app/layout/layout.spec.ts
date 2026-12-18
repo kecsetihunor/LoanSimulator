@@ -48,9 +48,9 @@ describe('HeaderComponent', () => {
     expect(languages[0].getAttribute('aria-current')).toBe('true');
   });
 
-  it('keeps the currency in the top bar on phones too, not repeated in the mobile menu', async () => {
+  it('shows the currency on the settings button on phones too, not repeated in the mobile menu', async () => {
     const { el, open } = await setup();
-    const trigger = el.querySelector<HTMLButtonElement>('header button[aria-label="Monedă"]')!;
+    const trigger = el.querySelector<HTMLButtonElement>('header button[aria-label="Setări"]')!;
     expect(trigger.closest('.hidden')).toBeNull();
     expect(trigger.textContent).toContain(TestBed.inject(CurrencyService).selected().code);
     await open();

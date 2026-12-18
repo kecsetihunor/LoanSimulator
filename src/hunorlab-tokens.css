@@ -1,0 +1,62 @@
+/* HunorLab design tokens, generated from hunorlab-brand/ds/project/tokens.json (v2). Do not edit by hand:
+   change tokens.json and run node hunorlab-brand/web/build-tokens.mjs, then copy this file into each site unchanged. */
+:root {
+  --hl-ground: #F4F6F8;
+  --hl-surface: #FFFFFF;
+  --hl-raised: #EBEEF2;
+  --hl-line: #D8DDE4;
+  --hl-ink: #14181F;
+  --hl-muted: #566170;
+  --hl-amber: #F2A541;
+  --hl-amber-text: #8A4B0F;
+  --hl-amber-soft: #FBE6C4;
+  --hl-on-amber: #14181F;
+  --hl-teal: #18736A;
+  --hl-teal-soft: #E3F3F0;
+  --hl-danger: #B3261E;
+  --hl-danger-soft: #F8E1DF;
+  --hl-night: #0B0E13;
+  --hl-series-blue: #2F6FD0;
+  --hl-series-amber: #B8650F;
+  --hl-series-teal: #0B8A78;
+  --hl-series-violet: #8E4EC6;
+  --hl-space-1: 4px;
+  --hl-space-2: 8px;
+  --hl-space-3: 12px;
+  --hl-space-4: 16px;
+  --hl-space-6: 24px;
+  --hl-space-8: 32px;
+  --hl-space-12: 48px;
+  --hl-space-16: 64px;
+  --hl-radius-sm: 6px;
+  --hl-radius-md: 10px;
+  --hl-radius-lg: 14px;
+  --hl-radius-full: 999px;
+  --hl-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --hl-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hl-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  color-scheme: light;
+}
+
+.dark {
+  --hl-ground: #0E1116;
+  --hl-surface: #161B22;
+  --hl-raised: #1E252F;
+  --hl-line: #262E3A;
+  --hl-ink: #E9EDF2;
+  --hl-muted: #9AA4B2;
+  --hl-amber: #F2A541;
+  --hl-amber-text: #F2A541;
+  --hl-amber-soft: #3A2A14;
+  --hl-on-amber: #14181F;
+  --hl-teal: #3CC2B0;
+  --hl-teal-soft: #12302D;
+  --hl-danger: #F0766B;
+  --hl-danger-soft: #3A1D1B;
+  --hl-night: #0B0E13;
+  --hl-series-blue: #5B9CF5;
+  --hl-series-amber: #D4862A;
+  --hl-series-teal: #27A897;
+  --hl-series-violet: #B77FE0;
+  color-scheme: dark;
+}
